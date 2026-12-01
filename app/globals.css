@@ -899,3 +899,33 @@ h1, h2, h3, p { margin: 0; }
 .tool-directory-group > header p {margin:.3rem 0 0}
 
 .tool-directory-group.group-empty:not(:target) { display:none; }
+
+/* Clickable app categories share the existing theme and accent settings. */
+.category-browser { margin-bottom: 28px; scroll-margin-top: 100px; }
+.category-browser-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
+.category-browser-heading h2 { margin: 0 0 8px; color: var(--text); font-size: clamp(24px, 3vw, 32px); line-height: 1.45; }
+.category-browser-heading p { max-width: 660px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
+.category-all { flex-shrink: 0; min-height: 48px; display: inline-flex; align-items: center; gap: 9px; padding: 11px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); font-size: 16px; font-weight: 700; }
+.category-all span { font-weight: 500; }
+.category-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.category-tile { display: flex; flex-direction: column; align-items: stretch; gap: 8px; min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); color: var(--text); text-align: left; cursor: pointer; }
+.category-tile-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--cyan); }
+.category-total { color: var(--muted); font-size: 14px; line-height: 1.6; }
+.category-tile strong { font-size: 18px; line-height: 1.6; }
+.category-description { font-size: 14px; line-height: 1.7; color: var(--muted); }
+.category-tile:hover, .category-all:hover { border-color: var(--cyan); }
+.category-tile.active, .category-all.active { border-color: var(--cyan); background: var(--cyan-soft); box-shadow: inset 0 0 0 1px var(--cyan); }
+.category-tile:focus-visible, .category-all:focus-visible, .directory-actions a:focus-visible, .directory-actions button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+.directory-heading { margin-top: 24px; }
+.directory-heading h2 { scroll-margin-top: 110px; }
+.directory-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 0 0 20px; font-size: 14px; }
+.directory-actions a, .directory-actions button { min-height: 44px; display: inline-flex; align-items: center; color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+.directory-actions button { background: none; border: 0; padding: 0; font-size: inherit; }
+@media (max-width: 900px) { .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 540px) {
+  .category-browser-heading { flex-direction: column; gap: 14px; }
+  .category-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .category-tile { padding: 16px; gap: 4px; }
+  .category-tile strong { font-size: 17px; }
+  .directory-heading { align-items: flex-start; flex-direction: column; }
+}

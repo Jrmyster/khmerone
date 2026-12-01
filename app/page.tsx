@@ -7,6 +7,8 @@ import { useRouter } from "next/navigation";
 import { ArrowUpRight, Baby, BookOpenText, Check, ClipboardCheck, Coins, Cpu, Globe2, GraduationCap, HeartPulse, Languages, Search, SlidersHorizontal, Sparkles, TriangleAlert, WifiOff, X, Zap, type LucideIcon } from "lucide-react";
 import { toolGroups, toolGroupId } from "@/lib/tool-groups";
 import { apps, gradeLabels } from "@/data/apps";
+import { DirectoryCategories } from "@/components/DirectoryCategories";
+import { directoryCategoryFor, directoryLabel, type DirectorySelection } from "@/lib/directory-categories";
 import { crewConcepts, pathways } from "@/data/engagement";
 import { searchCrewConcepts, searchSkillPathways } from "@/utils/search";
 import { AppCategory, type AppEntry, type FilterKey, type GradeLevel, type Locale } from "@/types/app";
@@ -130,6 +132,7 @@ export default function Home() {
   const [searchFocused, setSearchFocused] = useState(false);
   const { searchOpen, openSearch, closeSearch, dismissSearch } = useSearchDismissal(query, setQuery, setSearchFocused);
   const [filter, setFilter] = useState<FilterKey>("all");
+  const [category, setCategory] = useState<DirectorySelection>("all");
   const [grade, setGrade] = useState<GradeLevel | "all">("all");
   const [promoDismissed, setPromoDismissed] = useState(false);
   const [bottomPosterInView, setBottomPosterInView] = useState(false);
@@ -206,16 +209,27 @@ export default function Home() {
   const indexedMatches = useMemo(() => searchSite(deferredQuery, [...siteSearchDocuments, ...publishedSearch.documents]), [deferredQuery, publishedSearch.documents]);
   const contentMatches = useMemo(() => indexedMatches
     .filter(item => !['app', 'pathway', 'crew'].includes(item.kind))
-    .filter(item => (filter === 'all' || !item.category || item.category === filter || (filter === AppCategory.Simulations && item.category === AppCategory.SocialStudies)) && (grade === 'all' || !item.grades || item.grades.includes(grade))), [indexedMatches, filter, grade]);
+    .filter(item => category === 'all' || apps.some(app => directoryCategoryFor(app) === category && app.url && (item.href === app.url || item.href.startsWith(app.url + '?') || item.href.startsWith(app.url + '#') || item.href.startsWith(app.url + '/'))))
+    .filter(item => (filter === 'all' || !item.category || item.category === filter || (filter === AppCategory.Simulations && item.category === AppCategory.SocialStudies)) && (grade === 'all' || !item.grades || item.grades.includes(grade))), [indexedMatches, filter, grade, category]);
   const results = useMemo(() => {
     return searchSiteApps(deferredQuery, apps, indexedMatches).filter((app) =>
-      matchesFilter(app, filter) && (grade === "all" || app.grades.includes(grade)));
-  }, [deferredQuery, indexedMatches, filter, grade]);
+      (category === "all" || directoryCategoryFor(app) === category) && matchesFilter(app, filter) && (grade === "all" || app.grades.includes(grade)));
+  }, [deferredQuery, indexedMatches, filter, grade, category]);
   const pathwayMatches = useMemo(() => query.trim() ? searchSkillPathways(pathways, query) : [], [query]);
   const crewMatches = useMemo(() => query.trim() ? searchCrewConcepts(crewConcepts, query) : [], [query]);
   const showRelatedSearch = searchOpen && (pathwayMatches.length > 0 || crewMatches.length > 0);
 
-  const reset = () => { setQuery(""); setFilter("all"); setGrade("all"); };
+  const reset = () => { setQuery(""); setFilter("all"); setGrade("all"); setCategory("all"); };
+  const selectCategory = (nextCategory: DirectorySelection) => {
+    reset();
+    setCategory(nextCategory);
+    closeSearch();
+    requestAnimationFrame(() => {
+      const heading = document.getElementById("directory-title");
+      heading?.focus({ preventScroll: true });
+      heading?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    });
+  };
   const openBrandHome = () => {
     reset();
     router.push("/");
@@ -224,6 +238,7 @@ export default function Home() {
   const selectSearchPrompt = (selected: SearchPrompt) => {
     openSearch();
     setQuery(selected.query);
+    setCategory("all");
     setFilter("all");
     setGrade("all");
     document.getElementById("directory")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -258,6 +273,7 @@ export default function Home() {
 
       <section id="directory" className="directory wrap" aria-labelledby="directory-title">
         <span id="apps" className="section-anchor" aria-hidden="true" />
+        <DirectoryCategories apps={apps} locale={locale} selected={category} onSelect={selectCategory} />
         <div className="directory-toolbar">
           <div className="search-field" data-search-surface>
             <button type="button" className="search-focus-button" aria-label={t.searchLabel} onClick={() => searchRef.current?.focus()}><Search size={21} aria-hidden="true" /></button>
@@ -276,15 +292,17 @@ export default function Home() {
           </div>
           <label className="grade-field"><SlidersHorizontal size={18} aria-hidden="true" /><select aria-label={t.grade} value={grade} onChange={(e) => setGrade(e.target.value as GradeLevel | "all")}><option value="all">{t.grade}</option>{(Object.keys(gradeLabels) as GradeLevel[]).map((key) => <option key={key} value={key}>{gradeLabels[key][locale]}</option>)}</select></label>
         </div>
-        <div className="filter-row" role="group" aria-label={t.browse}>{filters.map(({ key, label }) => <button key={key} type="button" className={`filter-chip ${filter === key ? "active" : ""}`} aria-pressed={filter === key} onClick={() => setFilter(key)}>{label[locale]}</button>)}</div>
-        <div className="directory-heading"><div><span className="section-index">03 / {t.browse}</span><h2 id="directory-title">{t.all}</h2></div><span className="result-count" aria-live="polite">{results.length} {results.length === 1 ? t.app : t.apps}</span></div>
+        <div className="directory-heading"><div><span className="section-index">03 / {t.browse}</span><h2 id="directory-title" tabIndex={-1}>{filter !== "all" ? filters.find(item => item.key === filter)?.label[locale] : directoryLabel(category, locale)}</h2></div><span className="result-count" aria-live="polite">{results.length} {results.length === 1 ? t.app : t.apps}</span></div>
+        <div className="directory-actions"><a href="#app-categories">{locale === "en" ? "Choose another category" : "ជ្រើសរើសប្រភេទផ្សេង"}</a>{(query || grade !== "all" || filter !== "all") && <button type="button" onClick={() => { setQuery(""); setGrade("all"); setFilter("all"); }}>{t.reset}</button>}</div>
+        <div id="directory-results">
         {showRelatedSearch && <div className="related-search-results" data-search-surface onClick={(event) => { if (event.target instanceof Element && event.target.closest("a")) closeSearch(); }} aria-live="polite">
           {pathwayMatches.length > 0 && <div><h3>{t.matchingPaths}</h3><div className="related-search-links">{pathwayMatches.map((pathway) => <a href={`#pathway-${pathway.id}`} key={pathway.id}>{pathway.title[locale]} <ArrowUpRight size={15} aria-hidden="true" /></a>)}</div></div>}
           {crewMatches.length > 0 && <div><h3>{t.matchingCrews}</h3><div className="related-search-links">{crewMatches.map((crew) => <a href={`#crew-${crew.id}`} key={crew.id}>{crew.title[locale]} <ArrowUpRight size={15} aria-hidden="true" /></a>)}</div></div>}
         </div>}
-        {query.trim() && <section className="site-search-inline" data-search-surface aria-label={locale === 'en' ? 'Matching content' : 'មាតិកាត្រូវគ្នា'}><h2>{locale === 'en' ? 'Words, lessons & pages' : 'ពាក្យ មេរៀន និងទំព័រ'}</h2><SearchResourceStatus status={publishedSearch.status} locale={locale}/><SearchResults key={query + filter + grade} results={contentMatches} query={query} locale={locale} preview/><a className="site-search-more" href={`/search?q=${encodeURIComponent(query)}`}>{locale === 'en' ? 'Search everything in Khmer One' : 'ស្វែងរកក្នុងខ្មែរ វ័នទាំងមូល'} <ArrowUpRight size={16}/></a></section>}
+        {query.trim() && <section className="site-search-inline" data-search-surface aria-label={locale === 'en' ? 'Matching content' : 'មាតិកាត្រូវគ្នា'}><h2>{locale === 'en' ? 'Words, lessons & pages' : 'ពាក្យ មេរៀន និងទំព័រ'}</h2><SearchResourceStatus status={publishedSearch.status} locale={locale}/><SearchResults key={query + filter + grade + category} results={contentMatches} query={query} locale={locale} preview/><a className="site-search-more" href={`/search?q=${encodeURIComponent(query)}`}>{locale === 'en' ? 'Search everything in Khmer One' : 'ស្វែងរកក្នុងខ្មែរ វ័នទាំងមូល'} <ArrowUpRight size={16}/></a></section>}
         {toolGroups.map(group => {
           const cards = results.filter(app => toolGroupId(app.url) === group.id);
+          if (!cards.length && category !== "all") return null;
           return <section key={group.id} id={group.id} className={cards.length ? "tool-directory-group" : "tool-directory-group group-empty"} aria-labelledby={group.id + "-title"}>
             <header><h3 id={group.id + "-title"}>{group.title[locale]}</h3><p>{group.description[locale]}</p></header>
             {!cards.length && <p>{t.empty} <button onClick={reset}>{t.reset}</button></p>}
@@ -301,6 +319,7 @@ export default function Home() {
           </section>;
         })}
         {!results.length && (showRelatedSearch || contentMatches.length > 0 ? <p className="related-only-note">{t.noAppMatches}</p> : <div className="empty-state"><Search size={27} /><p>{t.empty}</p><button onClick={reset}>{t.reset}</button></div>)}
+        </div>
       </section>
 
       <PowerSkillsDashboard locale={locale} progress={cyber.progress} status={cyber.status} ready={cyber.ready} onToggleStep={cyber.toggleStep} onExploreApp={cyber.exploreApp} />
@@ -329,9 +348,9 @@ export default function Home() {
       </section>
       <DonationNotice locale={locale} />
     </main>
-    <MascotBot locale={locale} query={query} resultCount={results.length} onSelectFilter={(nextFilter) => { setQuery(""); setGrade("all"); setFilter(nextFilter); document.getElementById("directory")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} onFocusSearch={() => { searchRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); searchRef.current?.focus(); }} />
+    <MascotBot locale={locale} query={query} resultCount={results.length} onSelectFilter={(nextFilter) => { setCategory("all"); setQuery(""); setGrade("all"); setFilter(nextFilter); document.getElementById("directory")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} onFocusSearch={() => { searchRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); searchRef.current?.focus(); }} />
     <footer className="footer wrap"><div className="footer-rule" /><div><span className="footer-brand">KhmerOne<span>.com</span></span><p>{t.footer}</p></div><span className="footer-note"><Check size={16} />{t.network}</span></footer>
-    <BottomFloatingSearch locale={locale} query={query} prompt={prompt} fading={fading} searchFocused={searchFocused} searchOpen={searchOpen} onDismiss={dismissSearch} onFocusChange={(focused) => { setSearchFocused(focused); if (focused) openSearch(); }} onSelectPrompt={selectSearchPrompt} onBrandAlias={openBrandHome} onQueryChange={(value) => { setQuery(value); openSearch(); if (value) { setFilter("all"); setGrade("all"); } }} />
+    <BottomFloatingSearch locale={locale} query={query} prompt={prompt} fading={fading} searchFocused={searchFocused} searchOpen={searchOpen} onDismiss={dismissSearch} onFocusChange={(focused) => { setSearchFocused(focused); if (focused) openSearch(); }} onSelectPrompt={selectSearchPrompt} onBrandAlias={openBrandHome} onQueryChange={(value) => { setQuery(value); openSearch(); if (value) { setCategory("all"); setFilter("all"); setGrade("all"); } }} />
     <BackToTopButton locale={locale} />
     <CambodiaTomorrowBanner locale={locale} visible={promoVisible} onDismiss={() => setPromoDismissed(true)} />
   </div>;
