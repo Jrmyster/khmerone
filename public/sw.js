@@ -1,4 +1,4 @@
-const CACHE = "khmerone-public-v42";
+const CACHE = "khmerone-public-v43-directory";
 const TOOLKIT_CACHE = "khmerone-teacher-toolkit-v1";
 const isToolkitAsset = (path) => /^(\/assets\/|\/_next\/static\/).+\.(js|css|woff2?|ttf)$/.test(path);
 const PUBLIC_IMAGES = new Set([
@@ -19,7 +19,7 @@ self.addEventListener("activate", (event) => {
     const names = await caches.keys();
     await Promise.all(
       names
-        .filter((name) => name.startsWith("khmerone-") && name !== CACHE && name !== TOOLKIT_CACHE)
+        .filter((name) => name.startsWith("khmerone-public-") && name !== CACHE)
         .map((name) => caches.delete(name))
     );
     await self.clients.claim();

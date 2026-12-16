@@ -1,0 +1,80 @@
+import type { AppEntry, GradeLevel } from '../types/app';
+import { directoryCategories, directoryCategoryFor, type DirectorySelection } from './directory-categories';
+import { matchesSearchFields } from './search';
+
+export type Audience = 'student' | 'teacher' | 'family' | 'girls';
+export type Connectivity = 'download' | 'partial' | 'online' | 'external';
+export const connectionLabels = {
+  download: { en: 'Download first', km: 'ទាញយកជាមុន' },
+  partial: { en: 'Some features offline', km: 'មុខងារខ្លះប្រើក្រៅបណ្ដាញ' },
+  online: { en: 'Internet required', km: 'ត្រូវការអ៊ីនធឺណិត' },
+  external: { en: 'Internet to open · check provider', km: 'ប្រើអ៊ីនធឺណិតដើម្បីបើក · ពិនិត្យអ្នកផ្ដល់' },
+};
+const teaching = new Set(['teacher-toolkit', 'teacher-audio', 'learning-quiz-maker', 'learning-announcements', 'learning-translation', 'learning-live-quiz', 'learning-exchange']);
+const anatomy = new Set(['anatomykh', 'human-atlas', 'khmer-ear-anatomy']);
+const simulations = new Set(['engine-lab', 'computer-engineering', 'world-game', 'khmer-lab-tech', ...anatomy]);
+export function directoryMeta(app: AppEntry) {
+  const external = Boolean(app.url?.startsWith('https://'));
+  const categories: DirectorySelection[] = [directoryCategoryFor(app)];
+  if (anatomy.has(app.id)) categories.push('health-family');
+  if (app.id === 'khmer-vocation') categories.push('work-money-skills');
+  if (app.id === 'srey-enterprise' || app.id === 'school-connect-cambodia') categories.push('science-math-computing');
+  const audiences: Audience[] = teaching.has(app.id) ? ['teacher'] : ['student', 'teacher'];
+  if (['chhouk-baby', 'khmercancer', 'school-connect-cambodia', 'finlitkh', 'learning-stories'].includes(app.id)) audiences.push('family');
+  if (app.id === 'srey-enterprise') audiences.push('girls');
+  const connection: Connectivity = app.id === 'teacher-toolkit' ? 'download' : ['learning-dictionary', 'learning-stories', 'learning-quiz-maker', 'learning-translation', 'teacher-audio', 'learning-announcements'].includes(app.id) ? 'partial' : external ? 'external' : 'online';
+  const languages = ['human-atlas', 'khmer-history-guide'].includes(app.id) ? ['en'] : ['en', 'km'];
+  return { categories, audiences, connection, languages, format: simulations.has(app.id) ? 'simulation' : 'activity', external,
+    provider: external && app.url ? new URL(app.url).hostname : 'Khmer One',
+    // A source review is not a live service check or endorsement.
+    sourceReviewed: '2026-12-16', lastLiveChecked: null as string | null,
+  };
+}
+export const initialFilters = { q: '', category: 'all' as DirectorySelection, audience: 'all', grade: 'all' as GradeLevel | 'all', language: 'all', connection: 'all', format: 'all', saved: false, shared: [] as string[] };
+export type DirectoryFilters = typeof initialFilters;
+const allowed = (v: string | null, options: readonly string[], fallback = 'all') => v && options.includes(v) ? v : fallback;
+export function parseDirectoryState(search: string, ids: readonly string[]): DirectoryFilters {
+  const p = new URLSearchParams(search);
+  return { q: (p.get('q') || '').slice(0, 240),
+    category: allowed(p.get('category'), directoryCategories.map(x => x.id)) as DirectorySelection,
+    audience: allowed(p.get('audience'), ['student', 'teacher', 'family', 'girls']),
+    grade: allowed(p.get('grade'), ['primary', 'lower-secondary', 'high-school', 'vocational-adult']) as DirectoryFilters['grade'],
+    language: allowed(p.get('language'), ['en', 'km']), connection: allowed(p.get('connection'), Object.keys(connectionLabels)),
+    format: allowed(p.get('format'), ['simulation']), saved: p.get('saved') === '1',
+    shared: [...new Set((p.get('tools') || '').split(',').filter(id => ids.includes(id)))].slice(0, 100),
+  };
+}
+export function directoryQuery(f: DirectoryFilters): string {
+  const p = new URLSearchParams();
+  if (f.q) p.set('q', f.q);
+  for (const key of ['category', 'audience', 'grade', 'language', 'connection', 'format'] as const) if (f[key] !== 'all') p.set(key, f[key]);
+  if (f.saved) p.set('saved', '1');
+  if (f.shared.length) p.set('tools', f.shared.join(','));
+  return p.size ? '?' + p.toString() : '';
+}
+export function filterDirectory(apps: AppEntry[], f: DirectoryFilters, saved: string[]) {
+  return apps.filter(app => {
+    const m = directoryMeta(app);
+    return (f.category === 'all' || m.categories.includes(f.category)) &&
+      (f.audience === 'all' || m.audiences.includes(f.audience as Audience)) &&
+      (f.grade === 'all' || app.grades.includes(f.grade)) &&
+      (f.language === 'all' || m.languages.includes(f.language)) &&
+      (f.connection === 'all' || m.connection === f.connection) &&
+      (f.format === 'all' || m.format === f.format) &&
+      (!f.saved || saved.includes(app.id)) && (!f.shared.length || f.shared.includes(app.id)) &&
+      matchesSearchFields([...Object.values(app.title), ...Object.values(app.tagline), ...Object.values(app.description), ...(app.tags || []), app.category, ...m.categories, ...Object.values(app.audience)], f.q);
+  });
+}
+export function parseSavedTools(raw: string | null, ids: readonly string[]): string[] {
+  if (!raw) return [];
+  const value = JSON.parse(raw);
+  const list = Array.isArray(value) ? value : value?.version === 1 ? value.tools : null;
+  if (!Array.isArray(list) || list.length > 100 || list.some(id => typeof id !== 'string')) throw new Error('Invalid saved tools');
+  return [...new Set(list.filter(id => ids.includes(id)))];
+}
+export const collections = [
+  { id: 'lesson', title: { en: 'Prepare a lesson', km: 'រៀបចំមេរៀន' }, summary: { en: 'Choose words → make audio → print a worksheet → check understanding.', km: 'ជ្រើសពាក្យ → បង្កើតសំឡេង → បោះពុម្ពសន្លឹកកិច្ចការ → ពិនិត្យការយល់ដឹង។' }, ids: ['learning-dictionary', 'teacher-audio', 'teacher-toolkit', 'learning-quiz-maker'] },
+  { id: 'science', title: { en: 'Start learning science', km: 'ចាប់ផ្ដើមរៀនវិទ្យាសាស្ត្រ' }, summary: { en: 'Learn key words, explore a model, then explain what changed.', km: 'រៀនពាក្យសំខាន់ៗ ស្វែងយល់គំរូ រួចពន្យល់អ្វីដែលបានផ្លាស់ប្ដូរ។' }, ids: ['learning-dictionary', 'computer-engineering', 'engine-lab', 'anatomykh'] },
+  { id: 'slow', title: { en: 'Use with a slow connection', km: 'ប្រើជាមួយអ៊ីនធឺណិតយឺត' }, summary: { en: 'Prepare text packs and printable materials while connected. Audio needs a separate download.', km: 'រៀបចំកញ្ចប់អត្ថបទ និងឯកសារបោះពុម្ពពេលមានអ៊ីនធឺណិត។ សំឡេងត្រូវទាញយកដាច់ដោយឡែក។' }, ids: ['teacher-toolkit', 'learning-dictionary', 'learning-stories'] },
+  { id: 'girls', title: { en: 'Girls building their future', km: 'ក្មេងស្រីកសាងអនាគត' }, summary: { en: 'STEM, money skills and entrepreneurship for girls and young women.', km: 'ស្ទែម ហិរញ្ញវត្ថុ និងសហគ្រិនភាពសម្រាប់ក្មេងស្រី និងស្ត្រីវ័យក្មេង។' }, ids: ['srey-enterprise', 'computer-engineering', 'finlitkh'] },
+];

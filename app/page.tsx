@@ -1,330 +1,112 @@
-"use client";
+'use client';
+/* Native navigation deliberately restores URL filters and browser-local state, without speculative route downloads. */
+/* eslint-disable @next/next/no-html-link-for-pages */
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowUpRight, Bookmark, Search, Download, Upload, Printer, Link as LinkIcon } from 'lucide-react';
+import { apps, gradeLabels } from '@/data/apps';
+import { PortalHeader } from '@/components/PortalHeader';
+import { DirectoryCategories } from '@/components/DirectoryCategories';
+import { MascotBot } from '@/components/MascotBot';
+import { usePortalSettings } from '@/hooks/usePortalSettings';
+import { useCyberProgress } from '@/hooks/useCyberProgress';
+import { collections, connectionLabels, directoryMeta, directoryQuery, filterDirectory, initialFilters, parseDirectoryState, parseSavedTools, type DirectoryFilters } from '@/lib/directory';
+import { directoryCategoryFor, directoryLabel } from '@/lib/directory-categories';
+import type { AppEntry } from '@/types/app';
 
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { ArrowUpRight, Baby, BookOpenText, Check, ClipboardCheck, Coins, Cpu, Globe2, GraduationCap, HeartPulse, Languages, Search, SlidersHorizontal, Sparkles, TriangleAlert, WifiOff, X, Zap, type LucideIcon } from "lucide-react";
-import { apps, gradeLabels } from "@/data/apps";
-import { crewConcepts, pathways } from "@/data/engagement";
-import { searchCrewConcepts, searchSkillPathways } from "@/utils/search";
-import { AppCategory, type AppEntry, type FilterKey, type GradeLevel, type Locale } from "@/types/app";
-import { KhmerOneBar } from "@/components/KhmerOneBar";
-import { MascotBot } from "@/components/MascotBot";
-import { CambodiaTomorrowBanner } from "@/components/CambodiaTomorrowBanner";
-import { BottomFloatingSearch } from "@/components/BottomFloatingSearch";
-import { DynamicSearchPrompt, useRotatingSearchPrompt, useSearchDismissal } from "@/components/DynamicSearchBar";
-import type { SearchPrompt } from "@/data/searchPrompts";
-import { PowerSkillsDashboard } from "@/components/PowerSkillsDashboard";
-import { KhmerHistoryGuideCard } from "@/components/KhmerHistoryGuideCard";
-import { CrewDirectory } from "@/components/CrewDirectory";
-import { DonationNotice } from "@/components/DonationNotice";
-import { FuturePerspectiveBanner } from "@/components/FuturePerspectiveBanner";
-import { DengueHealthNotice } from "@/components/DengueHealthNotice";
-import { ThemeSwitcher } from "@/components/ThemeSwitcher";
-import { AngkorWatIcon } from "@/components/AngkorWatIcon";
-import { BackToTopButton } from "@/components/BackToTopButton";
-import { rainbowAccents, themeColor, themePresets, type AccentId, type ThemeId } from "@/data/themes";
-import { useCyberProgress } from "@/hooks/useCyberProgress";
-import { isKhmerOneAlias } from "@/lib/khmerUtils";
-import { searchSite, searchSiteApps, siteSearchDocuments } from "@/data/siteSearch";
-import { SearchResults, SearchResourceStatus, usePublishedSearch } from "@/components/SiteSearch";
-
-function readSetting(key: string): string | null {
-  try {
-    return localStorage.getItem(key);
-  } catch {
-    return null;
-  }
+const ids = apps.map(a => a.id);
+const savedKey = 'khmerone-saved-tools-v1';
+function saveFile(filename: string, contents: string) {
+  const url = URL.createObjectURL(new Blob([contents], { type: 'application/json;charset=utf-8' }));
+  const a = document.createElement('a'); a.href = url; a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-
-const icons: Record<AppEntry["icon"], LucideIcon> = {
-  school: GraduationCap, anatomy: HeartPulse, finance: Coins, language: Languages,
-  exam: ClipboardCheck, baby: Baby, world: Globe2, peace: BookOpenText, speed: Zap, cancer: HeartPulse, lab: Cpu, enterprise: Sparkles,
-};
-
-const filters: { key: FilterKey; label: Record<Locale, string> }[] = [
-  { key: "all", label: { en: "All", km: "ទាំងអស់" } },
-  { key: AppCategory.Stem, label: { en: "STEM", km: "ស្ទែម" } },
-  { key: AppCategory.Health, label: { en: "Health", km: "សុខភាព" } },
-  { key: AppCategory.Languages, label: { en: "Languages", km: "ភាសា" } },
-  { key: AppCategory.Finance, label: { en: "Financial literacy", km: "ហិរញ្ញវត្ថុ" } },
-  { key: AppCategory.Simulations, label: { en: "Simulations", km: "ការក្លែងធ្វើ" } },
-  { key: AppCategory.SocialStudies, label: { en: "History & society", km: "ប្រវត្តិសាស្ត្រ និងសង្គម" } },
-  { key: AppCategory.Utilities, label: { en: "Utilities", km: "ឧបករណ៍សិក្សា" } },
-  { key: AppCategory.WomenEnterprise, label: { en: "Women & enterprise", km: "ស្ត្រី និងសហគ្រិនភាព" } },
-];
-
-const copy = {
-  en: {
-    eyebrow: "FREE LEARNING. CAMBODIAN POSSIBILITIES.",
-    title: "Khmer One: Free Digital Education & STEM Tools for Cambodia",
-    intro: "Khmer One is a centralized, offline-ready educational portal delivering bilingual tools in STEM, health, computer engineering, financial literacy, and women's enterprise. Designed specifically for Cambodian teenagers, students, and educators to learn, build, and thrive.",
-    explore: "Explore Educational Apps", mission: "About the Mission",
-    missionBody: "Our mission is to make practical education easier to access across Cambodia. Khmer One brings specialized learning apps together in one place, so students and educators can discover a subject, practice a skill, and build something useful for their community.",
-    missionOffline: "Look for the Offline ready badge in the directory to find tools that support learning without a connection.",
-    search: "Search apps, words, stories or lessons", searchLabel: "Search Khmer One content",
-    clear: "Clear search", grade: "Any grade level", browse: "Explore the network",
-    apps: "apps", app: "app", all: "All learning apps",
-    empty: "No apps match your search.", reset: "Clear filters",
-    offline: "Offline ready", launch: "Open app", pending: "Link pending",
-    linkInfo: "A public link has not been added yet.",
-    network: "Learning tools. One starting point.",
-    healthNotice: "Health notice",
-    matchingPaths: "Matching skill paths", matchingCrews: "Matching crews",
-    noAppMatches: "No app cards match this search. Explore the related results above.",
-    museumConcept: "Museum of Obsolete Systems · concept artwork", fullArtwork: "View full image",
-    museumAlt: "Fictional KHMER ONE Museum of Obsolete Systems webpage with a futuristic atrium, clocks, periodic table, graph and engine exhibits",
-    tomorrowConcept: "Cambodia Tomorrow (2061) · concept poster",
-    tomorrowAlt: "Cambodia Tomorrow poster: four Cambodian student engineers overlooking a green futuristic Phnom Penh; directed and produced by Jared Wright",
-    footer: "Learning should be easy to find, wherever you are.",
-    themeDark: "Switch to dark mode", themeLight: "Switch to light mode", language: "Switch language",
-  },
-  km: {
-    eyebrow: "ការសិក្សាឥតគិតថ្លៃ។ ឱកាសសម្រាប់កម្ពុជា។",
-    title: "ខ្មែរវ័ន៖ មជ្ឈមណ្ឌលសិក្សាឌីជីថល និងបច្ចេកវិទ្យាសម្រាប់យុវជនកម្ពុជា",
-    intro: "ខ្មែរវ័ន គឺជាច្រកទ្វារអប់រំឌីជីថលដែលផ្តល់នូវឧបករណ៍សិក្សាពីភាសា វិទ្យាសាស្ត្រ សុខភាព វិស្វកម្មកុំព្យូទ័រ និងការអប់រំអាជីវកម្ម។ ត្រូវបានបង្កើតឡើងជាពិសេសសម្រាប់សិស្សានុសិស្ស និងគ្រូបង្រៀននៅកម្ពុជា។",
-    explore: "ស្វែងរកកម្មវិធីសិក្សា", mission: "អំពីបេសកកម្ម",
-    missionBody: "បេសកកម្មរបស់យើងគឺធ្វើឱ្យការអប់រំជាក់ស្ដែងកាន់តែងាយស្រួលទទួលបាននៅទូទាំងកម្ពុជា។ ខ្មែរវ័ន ប្រមូលផ្ដុំកម្មវិធីសិក្សាជំនាញនៅកន្លែងតែមួយ ដើម្បីឱ្យសិស្ស និងគ្រូបង្រៀនអាចស្វែងយល់មុខវិជ្ជា អនុវត្តជំនាញ និងបង្កើតអ្វីដែលមានប្រយោជន៍សម្រាប់សហគមន៍។",
-    missionOffline: "សូមរកមើលស្លាក «អាចប្រើក្រៅបណ្ដាញ» ក្នុងបញ្ជីកម្មវិធី ដើម្បីស្វែងរកឧបករណ៍ដែលគាំទ្រការសិក្សាដោយគ្មានអ៊ីនធឺណិត។",
-    search: "ស្វែងរកកម្មវិធី ប្រធានបទ ឬកម្រិតថ្នាក់", searchLabel: "ស្វែងរកកម្មវិធីសិក្សា",
-    clear: "លុបពាក្យស្វែងរក", grade: "គ្រប់កម្រិតថ្នាក់", browse: "ស្វែងយល់ពីបណ្ដាញ",
-    apps: "កម្មវិធី", app: "កម្មវិធី", all: "កម្មវិធីសិក្សាទាំងអស់",
-    empty: "រកមិនឃើញកម្មវិធីដែលត្រូវនឹងការស្វែងរកទេ។", reset: "លុបតម្រង",
-    offline: "អាចប្រើក្រៅបណ្ដាញ", launch: "បើកកម្មវិធី", pending: "រង់ចាំតំណ",
-    linkInfo: "មិនទាន់មានតំណសាធារណៈទេ។",
-    network: "ឧបករណ៍សិក្សា។ ចាប់ផ្ដើមពីទីនេះ។",
-    healthNotice: "សេចក្ដីជូនដំណឹងអំពីសុខភាព",
-    matchingPaths: "ជំនាញដែលត្រូវនឹងការស្វែងរក", matchingCrews: "ក្រុមដែលត្រូវនឹងការស្វែងរក",
-    noAppMatches: "គ្មានកម្មវិធីដែលត្រូវនឹងការស្វែងរកទេ។ សូមមើលលទ្ធផលពាក់ព័ន្ធខាងលើ។",
-    museumConcept: "សារមន្ទីរប្រព័ន្ធហួសសម័យ · រូបភាពគំនិត", fullArtwork: "មើលរូបភាពពេញ",
-    museumAlt: "រូបភាពគេហទំព័រ KHMER ONE សារមន្ទីរប្រព័ន្ធហួសសម័យ មានសាលអនាគត នាឡិកា តារាងធាតុ ក្រាប និងម៉ាស៊ីន",
-    tomorrowConcept: "កម្ពុជាថ្ងៃស្អែក (២០៦១) · ផ្ទាំងរូបភាពគំនិត",
-    tomorrowAlt: "ផ្ទាំងរូបភាពកម្ពុជាថ្ងៃស្អែក៖ សិស្សវិស្វករកម្ពុជាបួននាក់មើលភ្នំពេញបៃតងអនាគត។ ដឹកនាំ និងផលិតដោយ Jared Wright",
-    footer: "ការសិក្សាគួរតែងាយស្រួលស្វែងរក ទោះអ្នកនៅទីណាក៏ដោយ។",
-    themeDark: "ប្ដូរទៅផ្ទៃងងឹត", themeLight: "ប្ដូរទៅផ្ទៃភ្លឺ", language: "ប្ដូរភាសា",
-  },
-};
-
-const heroBadges = [
-  { symbol: "🇰🇭", en: "Bilingual (Khmer / English)", km: "ពីរភាសា (ខ្មែរ / អង់គ្លេស)" },
-  { symbol: "⚡", en: "Offline-Ready Tools", km: "ឧបករណ៍អាចប្រើក្រៅបណ្ដាញ" },
-  { symbol: "🔬", en: "STEM & Computer Engineering", km: "ស្ទែម និងវិស្វកម្មកុំព្យូទ័រ" },
-  { symbol: "🏥", en: "Community Health & Literacy", km: "សុខភាព និងចំណេះដឹងសហគមន៍" },
-  { symbol: "💡", en: "Women's Enterprise", km: "សហគ្រិនភាពស្ត្រី" },
-];
-
-function matchesFilter(app: AppEntry, filter: FilterKey) {
-  return filter === "all" || app.category === filter ||
-    (filter === AppCategory.Simulations && app.category === AppCategory.SocialStudies);
-}
-
 export default function Home() {
-  const router = useRouter();
-  const [locale, setLocale] = useState<Locale>("en");
-  const [theme, setTheme] = useState<ThemeId>("cyberpunk");
-  const [accent, setAccent] = useState<AccentId>("default");
-  const [settingsReady, setSettingsReady] = useState(false);
-  const [query, setQuery] = useState("");
-  const deferredQuery = useDeferredValue(query);
-  const [searchFocused, setSearchFocused] = useState(false);
-  const { searchOpen, openSearch, closeSearch, dismissSearch } = useSearchDismissal(query, setQuery, setSearchFocused);
-  const [filter, setFilter] = useState<FilterKey>("all");
-  const [grade, setGrade] = useState<GradeLevel | "all">("all");
-  const [promoDismissed, setPromoDismissed] = useState(false);
-  const [bottomPosterInView, setBottomPosterInView] = useState(false);
-  const [nearPageEnd, setNearPageEnd] = useState(false);
-  const searchRef = useRef<HTMLInputElement>(null);
-  const bottomPosterRef = useRef<HTMLElement>(null);
+  const settings = usePortalSettings(); const { locale } = settings; const en = locale === 'en';
   const cyber = useCyberProgress();
-  const promoVisible = !promoDismissed && !bottomPosterInView && !nearPageEnd;
-  const { prompt, fading } = useRotatingSearchPrompt(query, searchFocused);
-
+  const [filters, setFilters] = useState<DirectoryFilters>(initialFilters);
+  const [saved, setSaved] = useState<string[]>([]);
+  const [notice, setNotice] = useState('');
+  const [offline, setOffline] = useState(false);
+  const resultsHeading = useRef<HTMLHeadingElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const importRef = useRef<HTMLInputElement>(null);
+  const [storageReady, setStorageReady] = useState(false);
   useEffect(() => {
-    const savedLocale = readSetting("khmerone-locale");
-    const savedTheme = readSetting("khmerone-theme-v3") ?? readSetting("khmerone-theme-v2");
-    const savedAccent = readSetting("khmerone-accent-v2") ?? readSetting("khmerone-accent-v1");
+    const readUrl = () => setFilters(parseDirectoryState(window.location.search, ids));
+    const updateConnection = () => setOffline(!navigator.onLine);
     const frame = requestAnimationFrame(() => {
-      if (savedLocale === "km" || savedLocale === "en") setLocale(savedLocale);
-      if (savedTheme === "dark") setTheme("cyberpunk");
-      else if (themePresets.some((item) => item.id === savedTheme)) setTheme(savedTheme as ThemeId);
-      if (savedAccent === "cyan") setAccent("blue");
-      else if (savedAccent === "pink") setAccent("violet");
-      else if (rainbowAccents.some((item) => item.id === savedAccent)) setAccent(savedAccent as AccentId);
-      setSettingsReady(true);
+    readUrl(); updateConnection();
+    try { setSaved(parseSavedTools(localStorage.getItem(savedKey), ids)); }
+    catch { setNotice('Saved tools could not be read. Your other drafts have not been changed. Export this session before closing it.'); }
+    setStorageReady(true);
     });
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
-    return () => cancelAnimationFrame(frame);
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+    const oldAnchor = window.location.hash.slice(1);
+    if (oldAnchor === 'power-skills' || oldAnchor.startsWith('pathway-')) window.location.replace('/pathways#' + oldAnchor);
+    else if (oldAnchor === 'crew-directory' || oldAnchor.startsWith('crew-')) window.location.replace('/community#' + oldAnchor);
+    window.addEventListener('popstate', readUrl); window.addEventListener('online', updateConnection); window.addEventListener('offline', updateConnection);
+    const sync = (event: StorageEvent) => { if (event.key === savedKey) { try { setSaved(parseSavedTools(event.newValue, ids)); } catch { /* Keep the current list. */ } } };
+    window.addEventListener('storage', sync);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('popstate', readUrl); window.removeEventListener('online', updateConnection); window.removeEventListener('offline', updateConnection); window.removeEventListener('storage', sync); };
   }, []);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setPromoDismissed(true), 5000);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.lang = locale;
-    document.documentElement.dataset.theme = theme;
-    document.documentElement.dataset.accent = accent;
-    if (settingsReady) {
-      try {
-        localStorage.setItem("khmerone-locale", locale);
-        localStorage.setItem("khmerone-theme-v3", theme);
-        localStorage.setItem("khmerone-accent-v2", accent);
-      } catch {
-        // Keep settings usable for the current session when storage is unavailable.
-      }
-    }
-  }, [locale, theme, accent, settingsReady]);
-
-  useEffect(() => {
-    const poster = bottomPosterRef.current;
-    if (!poster || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(([entry]) => setBottomPosterInView(entry.isIntersecting), {
-      rootMargin: "0px 0px -12% 0px", threshold: 0.05,
-    });
-    observer.observe(poster);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const updateNearPageEnd = () => {
-      const remaining = document.documentElement.scrollHeight - window.scrollY - window.innerHeight;
-      setNearPageEnd(remaining < Math.max(700, window.innerHeight * .8));
-    };
-    window.addEventListener("scroll", updateNearPageEnd, { passive: true });
-    window.addEventListener("resize", updateNearPageEnd);
-    updateNearPageEnd();
-    return () => {
-      window.removeEventListener("scroll", updateNearPageEnd);
-      window.removeEventListener("resize", updateNearPageEnd);
-    };
-  }, []);
-
-  const t = copy[locale];
-  const publishedSearch = usePublishedSearch(Boolean(query.trim()));
-  const indexedMatches = useMemo(() => searchSite(deferredQuery, [...siteSearchDocuments, ...publishedSearch.documents]), [deferredQuery, publishedSearch.documents]);
-  const contentMatches = useMemo(() => indexedMatches
-    .filter(item => !['app', 'pathway', 'crew'].includes(item.kind))
-    .filter(item => (filter === 'all' || !item.category || item.category === filter || (filter === AppCategory.Simulations && item.category === AppCategory.SocialStudies)) && (grade === 'all' || !item.grades || item.grades.includes(grade))), [indexedMatches, filter, grade]);
-  const results = useMemo(() => {
-    return searchSiteApps(deferredQuery, apps, indexedMatches).filter((app) =>
-      matchesFilter(app, filter) && (grade === "all" || app.grades.includes(grade)));
-  }, [deferredQuery, indexedMatches, filter, grade]);
-  const pathwayMatches = useMemo(() => query.trim() ? searchSkillPathways(pathways, query) : [], [query]);
-  const crewMatches = useMemo(() => query.trim() ? searchCrewConcepts(crewConcepts, query) : [], [query]);
-  const showRelatedSearch = searchOpen && (pathwayMatches.length > 0 || crewMatches.length > 0);
-
-  const reset = () => { setQuery(""); setFilter("all"); setGrade("all"); };
-  const openBrandHome = () => {
-    reset();
-    router.push("/");
-    window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  const results = useMemo(() => filterDirectory(apps, filters, saved), [filters, saved]);
+  const update = (patch: Partial<DirectoryFilters>, focus = false, replace = false) => {
+    const next = { ...filters, ...patch }; setFilters(next);
+    window.history[replace ? 'replaceState' : 'pushState']({}, '', '/' + directoryQuery(next) + '#directory');
+    if (focus) requestAnimationFrame(() => resultsHeading.current?.focus());
   };
-  const selectSearchPrompt = (selected: SearchPrompt) => {
-    openSearch();
-    setQuery(selected.query);
-    setFilter("all");
-    setGrade("all");
-    document.getElementById("directory")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const reset = () => update({ ...initialFilters, shared: [] }, true);
+  const storeSaved = (list: string[]) => {
+    const unique = [...new Set(list)].filter(id => ids.includes(id)); setSaved(unique);
+    try { localStorage.setItem(savedKey, JSON.stringify({ version: 1, tools: unique })); setNotice(en ? 'Saved on this browser. Export a backup to use on another device.' : 'បានរក្សាក្នុងកម្មវិធីរុករកនេះ។ នាំចេញច្បាប់ចម្លងសម្រាប់ឧបករណ៍ផ្សេង។'); }
+    catch { setNotice(en ? 'Browser storage is unavailable. Your list works for this session; export it before leaving.' : 'មិនអាចរក្សាទុកក្នុងកម្មវិធីរុករកបានទេ។ សូមនាំចេញបញ្ជីមុនចាកចេញ។'); }
   };
-
-  return <div className={`site-shell has-floating-search ${locale === "km" ? "khmer" : "english"} ${promoVisible ? "promo-active" : ""}`}>
-    <KhmerOneBar locale={locale} dark={themePresets.find((item) => item.id === theme)?.mode === "dark"} accentColor={themeColor(theme, accent)} homeUrl="/#directory" />
-    <header className="main-header wrap">
-      <Link className="brand" href="/" aria-label="KhmerOne home"><AngkorWatIcon /><span className="brand-lockup"><span className="brand-title">Khmer<span className="brand-accent">One</span><small>.com</small></span><span className="brand-khmer" lang="km">ខ្មែរ វ័ន</span></span></Link>
-      <div className="header-actions">
-        <div id="background-audio-controls" className="audio-header-slot" />
-        <ThemeSwitcher locale={locale} theme={theme} accent={accent} onAccentChange={setAccent} onThemeChange={setTheme} />
-        <button className="language-button" aria-label={t.language} onClick={() => setLocale(locale === "en" ? "km" : "en")}><Languages size={17} aria-hidden="true" /><span className="language-label-full">{locale === "en" ? "ភាសាខ្មែរ" : "English"}</span><span className="language-label-short">{locale === "en" ? "ខ្មែរ" : "EN"}</span></button>
-      </div>
-    </header>
-
-    <main>
-      <section className="hero wrap" aria-labelledby="hero-title">
-        <div className="hero-panel">
-          <div className="hero-copy">
-            <div className="eyebrow"><span className="eyebrow-line" aria-hidden="true" />{t.eyebrow}</div>
-            <h1 id="hero-title">{t.title}</h1>
-            <p>{t.intro}</p>
-            <ul className="hero-badges">{heroBadges.map((badge) => <li key={badge.en}><span aria-hidden="true">{badge.symbol}</span><span>{badge[locale]}</span></li>)}</ul>
-            <div className="hero-actions">
-              <a className="hero-primary" href="#apps">{t.explore}<ArrowUpRight size={18} aria-hidden="true" /></a>
-              <a className="hero-secondary" href="#mission">{t.mission}</a>
-            </div>
-          </div>
-        </div>
+  const share = async () => {
+    const url = new URL('/', window.location.origin); url.searchParams.set('tools', results.map(a => a.id).join(',')); url.hash = 'directory';
+    try { await navigator.clipboard.writeText(url.href); setNotice(en ? 'Copied a link containing only public tool IDs. No drafts or personal information are included.' : 'បានចម្លងតំណឧបករណ៍សាធារណៈ។ មិនមានសេចក្ដីព្រាង ឬព័ត៌មានឯកជនទេ។'); }
+    catch { setNotice(url.href); }
+  };
+  const importSaved = async (file?: File) => {
+    if (!file) return;
+    try { if (file.size > 20000) throw new Error(); const list = parseSavedTools(await file.text(), ids); storeSaved([...saved, ...list]); }
+    catch { setNotice(en ? 'Use a Khmer One saved-tools JSON export smaller than 20 KB. Your current list is unchanged.' : 'សូមប្រើឯកសារ JSON របស់ខ្មែរវ័នតូចជាង 20 KB។ បញ្ជីបច្ចុប្បន្នមិនបានផ្លាស់ប្ដូរ។'); }
+    if (importRef.current) importRef.current.value = '';
+  };
+  const connectionDetail = (app: AppEntry) => {
+    if (app.id === 'teacher-toolkit') return en ? 'Open online and select Make available offline. Wait for confirmation, then test airplane mode. Drafts remain on this browser.' : 'បើកពេលមានអ៊ីនធឺណិត រួចជ្រើសប្រើក្រៅបណ្ដាញ។ រង់ចាំបញ្ជាក់ ហើយសាកល្បងបិទអ៊ីនធឺណិត។ សេចក្ដីព្រាងនៅលើកម្មវិធីរុករកនេះ។';
+    if (['learning-dictionary', 'learning-stories'].includes(app.id)) return en ? 'Download the offline text pack first. The downloaded HTML file contains reading text; voice generation needs internet.' : 'ទាញយកកញ្ចប់អត្ថបទជាមុន។ ឯកសារ HTML មានអត្ថបទអាន។ ការបង្កើតសំឡេងត្រូវការអ៊ីនធឺណិត។';
+    if (directoryMeta(app).connection === 'partial') return en ? 'Creating speech or translating requires the online service. Download generated audio or export/print your work before disconnecting.' : 'ការបង្កើតសំឡេង ឬបកប្រែត្រូវការអ៊ីនធឺណិត។ ទាញយកសំឡេង ឬបោះពុម្ពការងារមុនផ្ដាច់អ៊ីនធឺណិត។';
+    return en ? 'Open with internet access. A listing does not include this site in Khmer One’s offline downloads. Check the destination’s own availability and permissions.' : 'បើកដោយមានអ៊ីនធឺណិត។ តំណនេះមិនបញ្ចូលគេហទំព័រនោះក្នុងការទាញយកក្រៅបណ្ដាញរបស់ខ្មែរវ័នទេ។';
+  };
+  return <div className={`site-shell directory-release ${locale === 'km' ? 'khmer' : 'english'}`}><PortalHeader settings={settings}/>
+    <main id="main">
+      <section className="directory-intro wrap"><span className="eyebrow">{en ? 'FREE TOOLS · ONE STARTING POINT' : 'ឧបករណ៍ឥតគិតថ្លៃ · ចាប់ផ្ដើមពីទីនេះ'}</span><h1>{en ? 'What will you learn today?' : 'តើអ្នកចង់រៀនអ្វីថ្ងៃនេះ?'}</h1><p>{en ? 'Find the right tool for your lesson, your next skill or your family. Start with a word or a category.' : 'ស្វែងរកឧបករណ៍សម្រាប់មេរៀន ជំនាញថ្មី ឬគ្រួសារ។ ចាប់ផ្ដើមដោយពាក្យ ឬប្រភេទ។'}</p></section>
+      <section id="directory" className="wrap directory-workspace" aria-label={en ? 'Tool directory' : 'បញ្ជីឧបករណ៍'}><span id="apps"/>
+        <label className="directory-search"><Search aria-hidden="true" size={23}/><span className="sr-only">{en ? 'Search tools in English or Khmer' : 'ស្វែងរកឧបករណ៍ជាខ្មែរ ឬអង់គ្លេស'}</span><input ref={searchRef} type="search" maxLength={240} value={filters.q} placeholder={en ? 'Search tools in English or Khmer…' : 'ស្វែងរកឧបករណ៍ជាខ្មែរ ឬអង់គ្លេស…'} onChange={e => update({ q: e.target.value }, false, true)}/>{filters.q && <button onClick={() => { update({q:''}, false, true); searchRef.current?.focus(); }} aria-label={en ? 'Clear search' : 'លុបពាក្យស្វែងរក'}>×</button>}</label>
+        <DirectoryCategories apps={apps} locale={locale} selected={filters.category} onSelect={category => update({ ...initialFilters, category, shared: [] }, true)}/>
+        <details className="directory-filters" open><summary>{en ? 'Refine your results' : 'តម្រងលទ្ធផល'}</summary><div className="directory-filter-grid">
+          <label>{en ? 'Audience' : 'អ្នកប្រើ'}<select value={filters.audience} onChange={e => update({ audience: e.target.value })}><option value="all">{en ? 'Everyone' : 'គ្រប់គ្នា'}</option><option value="student">{en ? 'Students' : 'សិស្ស'}</option><option value="teacher">{en ? 'Teachers' : 'គ្រូ'}</option><option value="family">{en ? 'Families' : 'គ្រួសារ'}</option><option value="girls">{en ? 'Girls & young women' : 'ក្មេងស្រី និងស្ត្រីវ័យក្មេង'}</option></select></label>
+          <label>{en ? 'Level' : 'កម្រិត'}<select value={filters.grade} onChange={e => update({ grade: e.target.value as DirectoryFilters['grade'] })}><option value="all">{en ? 'All levels' : 'គ្រប់កម្រិត'}</option>{Object.entries(gradeLabels).map(([id, label]) => <option key={id} value={id}>{label[locale]}</option>)}</select></label>
+          <label>{en ? 'Language listed' : 'ភាសាក្នុងបញ្ជី'}<select value={filters.language} onChange={e => update({ language: e.target.value })}><option value="all">{en ? 'Any language' : 'គ្រប់ភាសា'}</option><option value="km">ខ្មែរ</option><option value="en">English</option></select></label>
+          <label>{en ? 'Connection' : 'ការតភ្ជាប់'}<select value={filters.connection} onChange={e => update({ connection: e.target.value })}><option value="all">{en ? 'Any connection' : 'គ្រប់ប្រភេទ'}</option>{Object.entries(connectionLabels).map(([id, label]) => <option key={id} value={id}>{label[locale]}</option>)}</select></label>
+          <label>{en ? 'Format' : 'ទម្រង់'}<select value={filters.format} onChange={e => update({ format: e.target.value })}><option value="all">{en ? 'All formats' : 'គ្រប់ទម្រង់'}</option><option value="simulation">{en ? 'Simulation / model' : 'ការក្លែងធ្វើ / គំរូ'}</option></select></label>
+        </div></details>
+        <div className="directory-results-head"><div><h2 ref={resultsHeading} tabIndex={-1} id="directory-results-title">{filters.shared.length ? (en ? 'Shared collection' : 'កម្រងដែលបានចែករំលែក') : filters.saved ? (en ? 'Your saved tools' : 'ឧបករណ៍បានរក្សារបស់អ្នក') : directoryLabel(filters.category, locale)}</h2><p aria-live="polite" aria-atomic="true">{results.length} {en ? 'tools' : 'ឧបករណ៍'}</p></div><div className="directory-actions"><button className="directory-button" aria-pressed={filters.saved} onClick={() => update({ saved: !filters.saved }, true)}><Bookmark size={16}/>{en ? 'Saved' : 'បានរក្សា'} ({saved.length})</button><button className="directory-button" onClick={reset}>{en ? 'Clear all filters' : 'លុបតម្រងទាំងអស់'}</button></div></div>
+        {offline && <p role="status" className="directory-notice">{en ? 'You are offline. Saved links are a shortlist, not downloaded apps. Open a previously downloaded pack or reconnect.' : 'អ្នកនៅក្រៅបណ្ដាញ។ តំណបានរក្សាមិនមែនជាកម្មវិធីបានទាញយកទេ។ សូមបើកកញ្ចប់បានទាញយក ឬភ្ជាប់អ៊ីនធឺណិត។'}</p>}
+        {(filters.saved || filters.shared.length > 0) && <div className="collection-controls"><p>{en ? 'Saved on this browser only. Export a backup before moving to another device or web address.' : 'រក្សាលើកម្មវិធីរុករកនេះតែប៉ុណ្ណោះ។ នាំចេញមុនផ្លាស់ឧបករណ៍ ឬអាសយដ្ឋានគេហទំព័រ។'}</p><div className="directory-actions"><button className="directory-button" disabled={!results.length} onClick={share}><LinkIcon size={16}/>{en ? 'Copy public links' : 'ចម្លងតំណសាធារណៈ'}</button><button className="directory-button" onClick={() => saveFile('Khmer-One-Saved-Tools.json', JSON.stringify({ version: 1, tools: saved }, null, 2))}><Download size={16}/>{en ? 'Export saved tools' : 'នាំចេញឧបករណ៍បានរក្សា'}</button><button className="directory-button" onClick={() => importRef.current?.click()}><Upload size={16}/>{en ? 'Import' : 'នាំចូល'}</button><button className="directory-button" onClick={() => window.print()}><Printer size={16}/>{en ? 'Print this list' : 'បោះពុម្ពបញ្ជីនេះ'}</button>{filters.shared.length > 0 && <button className="directory-button" onClick={() => storeSaved([...saved, ...filters.shared])}>{en ? 'Save this collection' : 'រក្សាកម្រងនេះ'}</button>}{saved.length > 0 && <button className="directory-button" onClick={() => { if (window.confirm(en ? 'Clear saved tool links? Your lesson drafts and downloads will stay untouched.' : 'លុបតំណដែលបានរក្សា? សេចក្ដីព្រាង និងការទាញយកនៅដដែល។')) storeSaved([]); }}>{en ? 'Clear saved tools' : 'លុបឧបករណ៍បានរក្សា'}</button>}</div></div>}
+        <input ref={importRef} type="file" accept=".json,application/json" hidden aria-label="Import saved tools" onChange={e => void importSaved(e.target.files?.[0])}/>
+        <p className="directory-status" role="status">{notice}</p>
+        <div id="directory-results" className="compact-tool-grid">{results.map(app => { const meta = directoryMeta(app); const selected = saved.includes(app.id); return <article className="compact-tool-card" key={app.id} id={`tool-${app.id}`}>
+          <div className="tool-type">{meta.external ? (en ? 'Separate website ↗' : 'គេហទំព័រផ្សេង ↗') : (en ? 'Khmer One tool' : 'ឧបករណ៍ខ្មែរវ័ន')}</div><h3>{app.title[locale]}</h3><p className="tool-summary">{app.tagline[locale]}</p><div className="tool-badges"><span>{meta.languages.includes('km') ? 'ខ្មែរ / English' : 'English'}</span><span>{connectionLabels[meta.connection][locale]}</span></div>
+          <div className="tool-actions">{app.url && <a href={app.url} className="tool-open" onClick={() => cyber.exploreApp(app.id)} {...(meta.external ? {target:'_blank', rel:'noopener noreferrer'} : {})} aria-label={`${en ? 'Open' : 'បើក'} ${app.title[locale]}${meta.external ? (en ? ' (new tab)' : ' (ផ្ទាំងថ្មី)') : ''}`}>{en ? 'Open' : 'បើក'}<ArrowUpRight size={17}/></a>}<button className="directory-button" disabled={!storageReady} aria-pressed={selected} aria-label={`${selected ? (en ? 'Unsave' : 'ដកចេញ') : (en ? 'Save' : 'រក្សា')} ${app.title[locale]}`} onClick={() => storeSaved(selected ? saved.filter(id => id !== app.id) : [...saved, app.id])}><Bookmark size={16} fill={selected ? 'currentColor' : 'none'}/>{selected ? (en ? 'Saved' : 'បានរក្សា') : (en ? 'Save' : 'រក្សា')}</button></div>
+          <details className="tool-details"><summary aria-label={`${en ? 'Details for' : 'ព័ត៌មាន'} ${app.title[locale]}`}>{en ? 'Details' : 'ព័ត៌មានលម្អិត'}</summary><p>{app.description[locale]}</p><p>{connectionDetail(app)}</p><dl><dt>{en ? 'Provider / destination' : 'អ្នកផ្ដល់ / គោលដៅ'}</dt><dd>{meta.provider}</dd><dt>{en ? 'Level' : 'កម្រិត'}</dt><dd>{app.grades.map(g => gradeLabels[g][locale]).join(' · ')}</dd><dt>{en ? 'Catalog source reviewed' : 'បានពិនិត្យប្រភពបញ្ជី'}</dt><dd>{meta.sourceReviewed}</dd><dt>{en ? 'Live interactions verified' : 'បានពិនិត្យមុខងារផ្ទាល់'}</dt><dd>{en ? 'Not yet recorded for this release' : 'មិនទាន់បានកត់ត្រាសម្រាប់កំណែនេះ'}</dd></dl>{app.notice && <p className="directory-notice">{app.notice[locale]}</p>}<p className="tool-fine">{en ? 'Language and features follow the project listing. Khmer text needs qualified review. A listing does not establish ownership, partnership or endorsement.' : 'ភាសា និងមុខងារផ្អែកលើបញ្ជីគម្រោង។ អត្ថបទខ្មែរត្រូវការអ្នកជំនាញពិនិត្យ។ បញ្ជីនេះមិនបញ្ជាក់ភាពជាម្ចាស់ ដៃគូ ឬការគាំទ្រទេ។'}</p><a href={`https://github.com/Jrmyster/khmerone/issues/new?title=${encodeURIComponent('Directory problem: ' + app.title.en)}`} target="_blank" rel="noopener noreferrer">{en ? 'Report a problem (GitHub)' : 'រាយការណ៍បញ្ហា (GitHub)'}</a></details>
+        </article>; })}</div>
+        {!results.length && <div className="empty-state"><Search size={28}/><h3>{en ? 'No tools match yet' : 'មិនទាន់មានឧបករណ៍ត្រូវគ្នា'}</h3><p>{en ? 'Try fewer filters, another word, or save a tool from All apps.' : 'សាកតម្រងតិចជាងនេះ ពាក្យផ្សេង ឬរក្សាឧបករណ៍ពីកម្មវិធីទាំងអស់។'}</p><button onClick={reset}>{en ? 'Show all tools' : 'បង្ហាញឧបករណ៍ទាំងអស់'}</button></div>}
+        {filters.q && <p className="directory-more"><a href={`/search?q=${encodeURIComponent(filters.q)}`}>{en ? 'Looking for a word, story or lesson? Search all content →' : 'ចង់រកពាក្យ រឿង ឬមេរៀន? ស្វែងរកមាតិកាទាំងអស់ →'}</a></p>}
       </section>
-
-      <PowerSkillsDashboard locale={locale} progress={cyber.progress} status={cyber.status} ready={cyber.ready} onToggleStep={cyber.toggleStep} onExploreApp={cyber.exploreApp} />
-      <KhmerHistoryGuideCard locale={locale} onExploreApp={cyber.exploreApp} />
-      <CrewDirectory locale={locale} selectedId={cyber.progress.crewInterestId} onSelect={cyber.selectCrew} />
-
-      <DengueHealthNotice locale={locale} />
-
-      <section id="directory" className="directory wrap" aria-labelledby="directory-title">
-        <span id="apps" className="section-anchor" aria-hidden="true" />
-        <div className="directory-toolbar">
-          <div className="search-field" data-search-surface>
-            <button type="button" className="search-focus-button" aria-label={t.searchLabel} onClick={() => searchRef.current?.focus()}><Search size={21} aria-hidden="true" /></button>
-            <div className="search-input-wrap">
-              <input ref={searchRef} type="search" maxLength={240} aria-label={t.searchLabel} placeholder={searchFocused ? t.search : ""} value={query}
-                onChange={(e) => { setQuery(e.target.value); openSearch(); }}
-                onKeyDown={(e) => {
-                  if (e.key !== "Enter") return;
-                  if (!query.trim()) { e.preventDefault(); dismissSearch(); }
-                  else if (isKhmerOneAlias(query)) { e.preventDefault(); dismissSearch(); openBrandHome(); }
-                }}
-                onFocus={() => { setSearchFocused(true); openSearch(); }} onBlur={() => setSearchFocused(false)} />
-              {!query && !searchFocused && <DynamicSearchPrompt locale={locale} prompt={prompt} fading={fading} onSelect={selectSearchPrompt} />}
-            </div>
-            {(query || searchFocused || searchOpen) && <button type="button" className="clear-button" aria-label={t.clear} onClick={dismissSearch}><X size={17} aria-hidden="true" /></button>}
-          </div>
-          <label className="grade-field"><SlidersHorizontal size={18} aria-hidden="true" /><select aria-label={t.grade} value={grade} onChange={(e) => setGrade(e.target.value as GradeLevel | "all")}><option value="all">{t.grade}</option>{(Object.keys(gradeLabels) as GradeLevel[]).map((key) => <option key={key} value={key}>{gradeLabels[key][locale]}</option>)}</select></label>
-        </div>
-        <div className="filter-row" role="group" aria-label={t.browse}>{filters.map(({ key, label }) => <button key={key} type="button" className={`filter-chip ${filter === key ? "active" : ""}`} aria-pressed={filter === key} onClick={() => setFilter(key)}>{label[locale]}</button>)}</div>
-        <div className="directory-heading"><div><span className="section-index">03 / {t.browse}</span><h2 id="directory-title">{t.all}</h2></div><span className="result-count" aria-live="polite">{results.length} {results.length === 1 ? t.app : t.apps}</span></div>
-        {showRelatedSearch && <div className="related-search-results" data-search-surface onClick={(event) => { if (event.target instanceof Element && event.target.closest("a")) closeSearch(); }} aria-live="polite">
-          {pathwayMatches.length > 0 && <div><h3>{t.matchingPaths}</h3><div className="related-search-links">{pathwayMatches.map((pathway) => <a href={`#pathway-${pathway.id}`} key={pathway.id}>{pathway.title[locale]} <ArrowUpRight size={15} aria-hidden="true" /></a>)}</div></div>}
-          {crewMatches.length > 0 && <div><h3>{t.matchingCrews}</h3><div className="related-search-links">{crewMatches.map((crew) => <a href={`#crew-${crew.id}`} key={crew.id}>{crew.title[locale]} <ArrowUpRight size={15} aria-hidden="true" /></a>)}</div></div>}
-        </div>}
-        {query.trim() && <section className="site-search-inline" data-search-surface aria-label={locale === 'en' ? 'Matching content' : 'មាតិកាត្រូវគ្នា'}><h2>{locale === 'en' ? 'Words, lessons & pages' : 'ពាក្យ មេរៀន និងទំព័រ'}</h2><SearchResourceStatus status={publishedSearch.status} locale={locale}/><SearchResults key={query + filter + grade} results={contentMatches} query={query} locale={locale} preview/><a className="site-search-more" href={`/search?q=${encodeURIComponent(query)}`}>{locale === 'en' ? 'Search everything in Khmer One' : 'ស្វែងរកក្នុងខ្មែរ វ័នទាំងមូល'} <ArrowUpRight size={16}/></a></section>}
-        {results.length ? <div className="app-grid">{results.map((app, index) => {
-          const Icon = icons[app.icon];
-          return <article className="app-card" key={app.id}>
-            <div className="card-top"><span className={`app-icon icon-${app.icon}`}><Icon size={28} strokeWidth={1.8} aria-hidden="true" /></span><span className="card-number">{String(index + 1).padStart(2, "0")}</span></div>
-            <div className="card-content"><span className="category-label">{app.categoryLabel[locale]}</span><h3>{app.title[locale]}</h3><p className="card-tagline">{app.tagline[locale]}</p><p className="card-description">{app.description[locale]}</p></div>
-            <div className="card-meta"><div className="grade-badges">{app.gradeBadge ? <span className="grade-badge">{app.gradeBadge[locale]}</span> : app.grades.map((g) => <span className="grade-badge" key={g}>{gradeLabels[g][locale]}</span>)}</div><div className="card-status">{app.offlineReady && <span className="offline-status"><WifiOff size={14} />{t.offline}</span>}</div></div>
-            {app.notice && <aside className="health-notice" aria-label={t.healthNotice}><TriangleAlert size={18} aria-hidden="true" /><div><strong>{t.healthNotice}</strong><p>{app.notice[locale]}</p></div></aside>}
-            <div className="card-bottom">{app.url ? <a className="launch-button" href={app.url} target="_blank" rel="noopener noreferrer" onClick={() => cyber.exploreApp(app.id)} aria-label={`${t.launch}: ${app.title[locale]}`}>{t.launch}<ArrowUpRight size={18} aria-hidden="true" /></a> : <span className="pending-button" title={t.linkInfo} aria-label={`${app.title[locale]}: ${t.linkInfo}`}>{t.pending}</span>}</div>
-          </article>;
-        })}</div> : showRelatedSearch || contentMatches.length > 0 ? <p className="related-only-note">{t.noAppMatches}</p> : <div className="empty-state"><Search size={27} /><p>{t.empty}</p><button onClick={reset}>{t.reset}</button></div>}
-      </section>
-      <section id="mission" className="mission-section wrap" aria-labelledby="mission-title">
-        <div className="mission-card">
-          <span className="mission-icon" aria-hidden="true"><GraduationCap size={28} /></span>
-          <div><h2 id="mission-title">{t.mission}</h2><p>{t.missionBody}</p><p className="mission-offline"><WifiOff size={18} aria-hidden="true" /><span>{t.missionOffline}</span></p></div>
-        </div>
-      </section>
-      <FuturePerspectiveBanner locale={locale} />
-      <section className="museum-feature wrap" aria-label={t.museumConcept}>
-        <figure>
-          <Image src="/museum-of-obsolete-systems.webp" alt={t.museumAlt} width={1448} height={1086} sizes="(max-width: 680px) calc(100vw - 36px), (max-width: 1232px) calc(100vw - 48px), 1232px" loading="lazy" unoptimized />
-          <figcaption><span>{t.museumConcept}</span><a href="/museum-of-obsolete-systems.webp" target="_blank" rel="noopener noreferrer">{t.fullArtwork} <ArrowUpRight size={15} aria-hidden="true" /></a></figcaption>
-        </figure>
-      </section>
-      <section ref={bottomPosterRef} className="tomorrow-feature wrap" aria-label={t.tomorrowConcept}>
-        <figure>
-          <Image src="/cambodia-tomorrow-poster-896.webp" alt={t.tomorrowAlt} width={896} height={1200} sizes="(max-width: 680px) calc(100vw - 36px), 550px" loading="lazy" unoptimized />
-          <figcaption><span>{t.tomorrowConcept}</span><a href="/cambodia-tomorrow-poster-896.webp" target="_blank" rel="noopener noreferrer">{t.fullArtwork} <ArrowUpRight size={15} aria-hidden="true" /></a></figcaption>
-        </figure>
-      </section>
-      <DonationNotice locale={locale} />
-    </main>
-    <MascotBot locale={locale} query={query} resultCount={results.length} onSelectFilter={(nextFilter) => { setQuery(""); setGrade("all"); setFilter(nextFilter); document.getElementById("directory")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} onFocusSearch={() => { searchRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); searchRef.current?.focus(); }} />
-    <footer className="footer wrap"><div className="footer-rule" /><div><span className="footer-brand">KhmerOne<span>.com</span></span><p>{t.footer}</p></div><span className="footer-note"><Check size={16} />{t.network}</span></footer>
-    <BottomFloatingSearch locale={locale} query={query} prompt={prompt} fading={fading} searchFocused={searchFocused} searchOpen={searchOpen} onDismiss={dismissSearch} onFocusChange={(focused) => { setSearchFocused(focused); if (focused) openSearch(); }} onSelectPrompt={selectSearchPrompt} onBrandAlias={openBrandHome} onQueryChange={(value) => { setQuery(value); openSearch(); if (value) { setFilter("all"); setGrade("all"); } }} />
-    <BackToTopButton locale={locale} />
-    <CambodiaTomorrowBanner locale={locale} visible={promoVisible} onDismiss={() => setPromoDismissed(true)} />
+      <section id="collections" className="wrap directory-collections"><span className="eyebrow">{en ? 'A GOOD PLACE TO START' : 'កន្លែងល្អសម្រាប់ចាប់ផ្ដើម'}</span><h2>{en ? 'Turn tools into a learning journey' : 'ប្រើឧបករណ៍សម្រាប់ដំណើរសិក្សា'}</h2><p>{en ? 'Suggested sequences to adapt with your class. Teacher review is still pending.' : 'លំដាប់សកម្មភាពដែលអ្នកអាចកែសម្រួលសម្រាប់ថ្នាក់។ ការពិនិត្យដោយគ្រូនៅរង់ចាំ។'}</p><div className="learning-collection-grid">{collections.map(c => <article key={c.id}><h3>{c.title[locale]}</h3><p>{c.summary[locale]}</p><ol>{c.ids.map(id => { const app = apps.find(a => a.id === id)!; return <li key={id}><a href={app.url!}>{app.title[locale]}</a></li>; })}</ol><div className="directory-actions"><button className="directory-button" onClick={() => update({ ...initialFilters, shared: c.ids }, true)}>{en ? 'View tools' : 'មើលឧបករណ៍'}</button><button className="directory-button" disabled={!storageReady} onClick={() => storeSaved([...saved, ...c.ids])}>{en ? 'Save collection' : 'រក្សាកម្រង'}</button></div></article>)}</div></section>
+      <section id="mission" className="wrap directory-mission"><h2>{en ? 'Learning should be easy to find.' : 'ការសិក្សាគួរតែងាយស្រួលស្វែងរក។'}</h2><p>{en ? 'Khmer One brings learning tools together for Cambodian students, teachers and families. Choose a useful activity, practise a skill and share what you learn.' : 'ខ្មែរវ័នប្រមូលឧបករណ៍សម្រាប់សិស្ស គ្រូ និងគ្រួសារកម្ពុជា។ ជ្រើសសកម្មភាព ហាត់ជំនាញ និងចែករំលែកចំណេះដឹង។'}</p><div className="directory-actions"><a href="/pathways">{en ? 'Skill pathways' : 'ផ្លូវជំនាញ'}</a><a href="/community">{en ? 'Community ideas & health links' : 'គំនិតសហគមន៍ និងតំណសុខភាព'}</a><a href="/cambodia-tomorrow">{en ? 'Cambodia Tomorrow & future concepts' : 'កម្ពុជាថ្ងៃស្អែក និងគំនិតអនាគត'}</a></div></section>
+    </main><footer className="wrap directory-footer">Khmer One · {en ? 'Public tools. Local saved lists. No account required to browse.' : 'ឧបករណ៍សាធារណៈ។ បញ្ជីរក្សាលើឧបករណ៍។ មិនត្រូវការគណនីសម្រាប់មើល។'}</footer>
+    <MascotBot locale={locale} query={filters.q} resultCount={results.length} onSelectFilter={f => { const app = apps.find(a => a.category === f); update({ ...initialFilters, category: app ? directoryCategoryFor(app) : 'all' }, true); }} onFocusSearch={() => searchRef.current?.focus()}/>
   </div>;
 }

@@ -76,7 +76,7 @@ export const apps: AppEntry[] = [
     category: AppCategory.Stem,
     categoryLabel: { en: "STEM & general education", km: "ស្ទែម និងការអប់រំទូទៅ" },
     tagline: { en: "A bilingual learning hub for school and home.", km: "មជ្ឈមណ្ឌលសិក្សាពីរភាសាសម្រាប់សាលា និងផ្ទះ។" },
-    description: { en: "Offline-ready STEM, English and life-skills lessons with activities for students and teachers.", km: "មេរៀនស្ទែម ភាសាអង់គ្លេស និងបំណិនជីវិតដែលត្រៀមប្រើក្រៅបណ្ដាញ សម្រាប់សិស្ស និងគ្រូ។" },
+    description: { en: "STEM, English and life-skills lessons with activities for students and teachers. Check the separate site for current offline support.", km: "មេរៀនស្ទែម ភាសាអង់គ្លេស និងបំណិនជីវិតដែលត្រៀមប្រើក្រៅបណ្ដាញ សម្រាប់សិស្ស និងគ្រូ។" },
     audience: { en: "K–12 students & teachers", km: "សិស្សពីបឋមដល់វិទ្យាល័យ និងគ្រូ" },
     grades: ["primary", "lower-secondary", "high-school"],
     features: [
@@ -203,8 +203,8 @@ export const apps: AppEntry[] = [
     ],
     tags: ["maternal", "infant", "baby", "development", "ទារក"],
     notice: {
-      en: "Medical information is pending government review. Consult a licensed doctor about your baby's health.",
-      km: "ព័ត៌មានវេជ្ជសាស្ត្រកំពុងរង់ចាំការពិនិត្យពីរដ្ឋាភិបាល។ សូមពិគ្រោះជាមួយវេជ្ជបណ្ឌិតមានអាជ្ញាបណ្ណអំពីសុខភាពទារករបស់អ្នក។",
+      en: "Health education only; government review or endorsement has not been verified. Consult a licensed clinician about your baby's health.",
+      km: "ព័ត៌មាននេះសម្រាប់ការអប់រំប៉ុណ្ណោះ។ មិនទាន់បានបញ្ជាក់ការពិនិត្យ ឬការគាំទ្រដោយរដ្ឋាភិបាលទេ។ សូមពិគ្រោះជាមួយវេជ្ជបណ្ឌិតមានអាជ្ញាបណ្ណអំពីសុខភាពទារករបស់អ្នក។",
     },
     icon: "baby", url: "https://chhoukbaby.netlify.app/", offlineReady: false,
   },
@@ -230,7 +230,7 @@ export const apps: AppEntry[] = [
     category: AppCategory.Utilities,
     categoryLabel: { en: "Educational utility / skill building", km: "ឧបករណ៍សិក្សា និងការអភិវឌ្ឍជំនាញ" },
     tagline: { en: "Interactive speed practice, typing fluency, and rapid skill-building for Cambodian learners.", km: "ហាត់ល្បឿន វាយអត្ថបទឱ្យស្ទាត់ និងអភិវឌ្ឍជំនាញរហ័សសម្រាប់អ្នកសិក្សាកម្ពុជា។" },
-    description: { en: "Practice with speed drills and instant feedback in a lightweight tool that works offline.", km: "អនុវត្តលំហាត់ហាត់ល្បឿន និងទទួលមតិកែលម្អភ្លាមៗក្នុងឧបករណ៍ស្រាលដែលអាចប្រើក្រៅបណ្ដាញ។" },
+    description: { en: "Practice with speed drills and instant feedback. Check the separate site before relying on offline use.", km: "អនុវត្តលំហាត់ហាត់ល្បឿន និងទទួលមតិកែលម្អភ្លាមៗក្នុងឧបករណ៍ស្រាលដែលអាចប្រើក្រៅបណ្ដាញ។" },
     audience: { en: "All grades & learners", km: "គ្រប់កម្រិតថ្នាក់ និងអ្នកសិក្សាទាំងអស់" },
     grades: ["primary", "lower-secondary", "high-school", "vocational-adult"],
     gradeBadge: { en: "All grades", km: "គ្រប់កម្រិតថ្នាក់" },

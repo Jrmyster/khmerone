@@ -35,6 +35,13 @@ export const siteSearchDocuments: SearchDocument[] = [
   { id: 'page-home', href: '/', kind: 'page', title: bi('Khmer One', 'ខ្មែរ វ័ន'), summary: bi('Free bilingual learning tools for Cambodia.', 'ឧបករណ៍សិក្សាឥតគិតថ្លៃសម្រាប់កម្ពុជា។'), fields: ['KhmerOne Khmer One Cambodia education school students teachers offline STEM health finance enterprise'] },
   { id: 'page-learning', href: '/learning', kind: 'page', title: bi('Learning studio', 'កន្លែងសិក្សា'), summary: bi('Eight tools to listen, learn, create and share.', 'ឧបករណ៍ប្រាំបីសម្រាប់ស្តាប់ រៀន បង្កើត និងចែករំលែក។'), fields: ['learning studio tools dictionary speaking quizzes stories announcements translation classroom exchange'] },
   { id: 'page-search', href: '/search', kind: 'page', title: bi('Search Khmer One', 'ស្វែងរកក្នុងខ្មែរ វ័ន'), summary: bi('Find apps, words, stories, lessons and school resources.', 'ស្វែងរកកម្មវិធី ពាក្យ រឿង មេរៀន និងធនធានសាលា។'), fields: ['search find browse discover ស្វែងរក'] },
+  ...[
+    ['pathways', 'Skill pathways', 'ផ្លូវជំនាញ', 'Local practice progress and learning challenges'],
+    ['community', 'Community ideas', 'គំនិតសហគមន៍', 'Proposed crews, history and health resources'],
+    ['cambodia-tomorrow', 'Cambodia Tomorrow', 'កម្ពុជាថ្ងៃស្អែក', 'Future concepts, film trailer and artwork'],
+    ['offline-guide', 'Offline download guide', 'មគ្គុទ្ទេសក៍ក្រៅបណ្ដាញ', 'Prepare downloads, recover interrupted downloads and protect local drafts'],
+    ['school-connect', 'School Connect Cambodia', 'School Connect Cambodia', 'Separate website; distinct from School Connect Exchange'],
+  ].map(([path, en, km, summary]): SearchDocument => ({ id: `page-${path}`, href: '/' + path, kind: 'page', title: bi(en, km), summary: bi(summary, km), fields: [en, km, summary] })),
   ...apps.map((app): SearchDocument => ({ id: `app-${app.id}`, href: app.url || '/#directory', kind: 'app', title: app.title, summary: app.description,
     fields: [...textValues(app), ...app.grades.flatMap(grade => textValues(gradeLabels[grade]))], category: app.category, grades: app.grades })),
   ...terms.map(term => withParent('learning-dictionary', { id: `term-${term.id}`, href: `/learning/dictionary?term=${term.id}`, kind: 'term', title: term.term, summary: term.definition,
@@ -48,8 +55,8 @@ export const siteSearchDocuments: SearchDocument[] = [
     }))] })),
   ...Object.entries(gateLessons).map(([gate, lesson]) => withParent('computer-engineering', { id: `gate-${gate}`, href: `/computer-engineering?gate=${gate}`, kind: 'lesson', title: lesson.name, summary: lesson.rule, fields: textValues(lesson) })),
   ...Object.entries(codingLessons).map(([language, lesson]) => withParent('computer-engineering', { id: `code-${language}`, href: `/computer-engineering?language=${language}`, kind: 'lesson', title: bi(language === 'javascript' ? 'JavaScript' : language === 'python' ? 'Python' : language.toUpperCase(), language === 'javascript' ? 'JavaScript' : language === 'python' ? 'Python' : language.toUpperCase()), summary: bi('Explore the explanation and try the code example.', 'ស្វែងយល់ការពន្យល់ និងសាកល្បងឧទាហរណ៍កូដ។'), fields: textValues(lesson) })),
-  ...pathways.map(path => ({ id: `pathway-${path.id}`, href: `/#pathway-${path.id}`, kind: 'pathway' as const, title: path.title, summary: path.promise, fields: textValues(path) })),
-  ...crewConcepts.map(crew => ({ id: `crew-${crew.id}`, href: `/#crew-${crew.id}`, kind: 'crew' as const, title: crew.title, summary: crew.project, fields: textValues(crew) })),
+  ...pathways.map(path => ({ id: `pathway-${path.id}`, href: `/pathways#pathway-${path.id}`, kind: 'pathway' as const, title: path.title, summary: path.promise, fields: textValues(path) })),
+  ...crewConcepts.map(crew => ({ id: `crew-${crew.id}`, href: `/community#crew-${crew.id}`, kind: 'crew' as const, title: crew.title, summary: crew.project, fields: textValues(crew) })),
 ];
 
 // Include interface copy and built-in examples as well as catalog descriptions.

@@ -171,7 +171,7 @@ export function CosmicJungleBackground() {
     const syncMotion = () => {
       cancelAnimationFrame(frame);
       frame = 0;
-      if (!reducedMotion.matches && !document.hidden) {
+      if (!reducedMotion.matches && !document.hidden && document.documentElement.dataset.lowData !== "true") {
         previous = performance.now();
         frame = requestAnimationFrame(animate);
       } else draw(performance.now(), 0);
@@ -197,6 +197,7 @@ export function CosmicJungleBackground() {
     document.addEventListener("pointerout", onPointerOut);
     document.addEventListener("visibilitychange", syncMotion);
     reducedMotion.addEventListener("change", syncMotion);
+    window.addEventListener("khmerone-preferences", syncMotion);
     return () => {
       cancelAnimationFrame(frame);
       window.clearTimeout(pulseTimer);
@@ -206,6 +207,7 @@ export function CosmicJungleBackground() {
       document.removeEventListener("pointerout", onPointerOut);
       document.removeEventListener("visibilitychange", syncMotion);
       reducedMotion.removeEventListener("change", syncMotion);
+      window.removeEventListener("khmerone-preferences", syncMotion);
     };
   }, []);
 

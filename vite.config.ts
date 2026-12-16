@@ -8,7 +8,7 @@ import { existsSync, readFileSync } from "node:fs";
 
 type LearningInfrastructure = { databaseId?: string; databaseName?: string; bucketName?: string };
 const learningPath = new URL('./learning-infra.json', import.meta.url);
-const learning: LearningInfrastructure = existsSync(learningPath) ? JSON.parse(readFileSync(learningPath, 'utf8')) : {};
+const learning: LearningInfrastructure = existsSync(learningPath) ? JSON.parse(readFileSync(learningPath, 'utf8')) : { databaseId: '347c4ad1-edd3-4ef3-a543-eb135f151659', databaseName: 'khmerone-learning', bucketName: 'khmerone-learning-files' };
 if (learning.databaseId && !/^[a-f0-9-]{36}$/.test(learning.databaseId)) throw new Error('Invalid learning-infra.json databaseId');
 
 const SITE_CREATOR_PLACEHOLDER_DATABASE_ID =
