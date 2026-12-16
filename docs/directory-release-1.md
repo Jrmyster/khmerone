@@ -18,7 +18,7 @@ The signed-in Netlify dashboard says this project has never deployed successfull
 
 ## Hosting
 
-Existing Worker: `khmerone`; account and non-secret D1/R2 identifiers were checked in its dashboard. The Vite configuration now has the existing resource identifiers as defaults so a fresh Cloudflare build cannot accidentally omit those bindings when the ignored local infrastructure file is absent. Secret values are never included in source. Use the existing deploy script, which includes `--keep-vars`. No database migration is needed for this directory release.
+Existing Worker: `khmerone`; account and non-secret D1/R2 identifiers were checked in its dashboard. The Vite configuration now has the existing resource identifiers as defaults so a fresh Cloudflare build cannot accidentally omit those bindings when the ignored local infrastructure file is absent. Secret values are never included in source. Cloudflare production now builds from `codex/directory-release-1` with `pnpm run build` and deploys using `pnpm run deploy:cloudflare`, which includes `--keep-vars`. The repository's older `main` branch is not the production source. No database migration is needed for this directory release.
 
 Keep the workers.dev address available: browser-local drafts, progress and caches do not migrate between origins. Explain export/backup before any eventual custom-domain switch. Do not delete the old deployment; it is the rollback option. Preserve unrelated Workers and all DNS records unless a specifically verified Khmer One hostname is being migrated.
 
