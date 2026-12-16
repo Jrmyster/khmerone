@@ -4,7 +4,7 @@
 
 The signed-in Netlify dashboard says this project has never deployed successfully. The public Cloudflare Worker currently has 27 apps, matching the catalog at `8f7acfd1c3da240fa3cffbeecdc5f1013c901e6e`. Its active Worker version was shown as `ab933fe1` in the Cloudflare editor. The exact source revision of that deployed artifact is not exposed by the UI; this branch uses the matching 27-app source baseline and preserves the existing services.
 
-`main` remains older. PR #3 (learning-suite integration) and PR #11 (category prototype) remain open. This release does not deploy all 43 entries from that integration branch or change the separate Sites mirror. Keep those branches for later reconciliation. No Netlify content or storage was deleted.
+`main` is being fast-forwarded to this tested release, preserving all existing history. PR #3 (the larger learning-suite integration) and PR #11 (category prototype) remain separate. This release does not deploy all 43 entries from that integration branch or change the separate Sites mirror. Keep those branches for later reconciliation. No Netlify content or storage was deleted.
 
 ## Behavior
 
@@ -18,7 +18,7 @@ The signed-in Netlify dashboard says this project has never deployed successfull
 
 ## Hosting
 
-Existing Worker: `khmerone`; account and non-secret D1/R2 identifiers were checked in its dashboard. The Vite configuration now has the existing resource identifiers as defaults so a fresh Cloudflare build cannot accidentally omit those bindings when the ignored local infrastructure file is absent. Secret values are never included in source. Cloudflare production now builds from `codex/directory-release-1` with `pnpm run build` and deploys using `pnpm run deploy:cloudflare`, which includes `--keep-vars`. The repository's older `main` branch is not the production source. No database migration is needed for this directory release.
+Existing Worker: `khmerone`; account and non-secret D1/R2 identifiers were checked in its dashboard. The Vite configuration now has the existing resource identifiers as defaults so a fresh Cloudflare build cannot accidentally omit those bindings when the ignored local infrastructure file is absent. Secret values are never included in source. Cloudflare production builds `main` using `pnpm run build` and deploys with `pnpm run deploy:cloudflare`, which includes `--keep-vars`. No database migration is needed for this directory release.
 
 Keep the workers.dev address available: browser-local drafts, progress and caches do not migrate between origins. Explain export/backup before any eventual custom-domain switch. Do not delete the old deployment; it is the rollback option. Preserve unrelated Workers and all DNS records unless a specifically verified Khmer One hostname is being migrated.
 
@@ -32,3 +32,5 @@ Keep the workers.dev address available: browser-local drafts, progress and cache
 ## Remaining verification
 
 Hosted Cloudflare preview checks passed for all six category counts, keyboard activation, search empty-state recovery, grade filtering, browser Back, saved-list persistence after navigation/reload, Details, public-ID sharing, Khmer/English switching and low-data controls. A short live Khmer speech request produced playable audio (1.872 seconds, no media error) and a short English-to-Khmer translation returned translated text. These establish those requests worked, not pronunciation or translation quality. The browser viewport override did not actually change the observed 2560px viewport; mobile emulation is therefore not claimed. Production verification follows publication. Automated checks alone do not establish live service success. Qualified Khmer review, teacher approval of the collections, real low-end phones, slow-connection classroom testing, and the two-teacher/6–10-learner pilot remain human validation tasks. Catalog source-review dates are not falsely labeled as external live-test dates.
+
+The canonical and sharing metadata and reusable home-bar default use the existing workers.dev address. The custom domain is not connected to this Worker.

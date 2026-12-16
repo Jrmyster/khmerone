@@ -19,13 +19,13 @@ Edit `data/apps.ts` to update translations, grade levels, descriptions and links
 
 ## Network bar in child apps
 
-For React, copy `components/KhmerOneBar.tsx` and its `Locale` type or adapt the two locale strings. Render `<KhmerOneBar locale="km" homeUrl="https://khmerone.com/" />` above the child app header. This component uses inline styles, so the child app needs no portal CSS.
+For React, copy `components/KhmerOneBar.tsx` and its `Locale` type or adapt the two locale strings. Render `<KhmerOneBar locale="km" homeUrl="https://khmerone.jaredrobertw.workers.dev/" />` above the child app header. This component uses inline styles, so the child app needs no portal CSS.
 
 For a plain HTML app, add:
 
 ```html
-<script defer src="https://khmerone.com/khmerone-bar.js"></script>
-<khmerone-bar lang="km" home="https://khmerone.com/"></khmerone-bar>
+<script defer src="https://khmerone.jaredrobertw.workers.dev/khmerone-bar.js"></script>
+<khmerone-bar lang="km" home="https://khmerone.jaredrobertw.workers.dev/"></khmerone-bar>
 ```
 
 The `home` prop/attribute can point at the deployed portal address until a custom domain is connected. The script uses Shadow DOM so its styling stays isolated. Language and theme selections are saved only in the portal browser origin.

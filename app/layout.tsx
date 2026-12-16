@@ -9,7 +9,7 @@ const kantumruy = Kantumruy_Pro({ subsets: ["khmer", "latin"], display: "swap", 
 const moul = Moul({ subsets: ["khmer"], weight: "400", display: "swap", variable: "--font-moul" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://khmerone.com"),
+  metadataBase: new URL("https://khmerone.jaredrobertw.workers.dev"),
   title: "KhmerOne (ខ្មែរ វ័ន) — Learning, connected",
   description: "KhmerOne (ខ្មែរវ័ន / ខ្មែរ វ័ន) connects Cambodian students, teachers and families with bilingual learning apps.",
   applicationName: "KhmerOne | ខ្មែរ វ័ន",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   manifest: "/manifest.webmanifest",
   icons: { icon: "/favicon.svg" },
-  openGraph: { type: "website", title: "KhmerOne (ខ្មែរ វ័ន) — Learning, connected", description: "One starting point for Cambodian learning apps.", url: "https://khmerone.com" },
+  openGraph: { type: "website", title: "KhmerOne (ខ្មែរ វ័ន) — Learning, connected", description: "One starting point for Cambodian learning apps.", url: "https://khmerone.jaredrobertw.workers.dev" },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, maximumScale: 5, viewportFit: "cover", themeColor: "#0f172a" };

@@ -5,7 +5,7 @@ import { ChevronDown } from "lucide-react";
 import type { Locale } from "@/types/app";
 
 /** Copy into a React child app; styling is self-contained. */
-export function KhmerOneBar({ locale = "en", homeUrl = "https://khmerone.com/", dark = true, accentColor }: {
+export function KhmerOneBar({ locale = "en", homeUrl = "https://khmerone.jaredrobertw.workers.dev/", dark = true, accentColor }: {
   locale?: Locale; homeUrl?: string; dark?: boolean; accentColor?: string;
 }) {
   const [open, setOpen] = useState(false);
