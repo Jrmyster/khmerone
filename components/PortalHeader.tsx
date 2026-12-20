@@ -1,14 +1,15 @@
 'use client';
 /* eslint-disable @next/next/no-html-link-for-pages */
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Bookmark, Languages, Menu, Search } from 'lucide-react';
+import {Gateway} from "./Gateway";
+import { ArrowLeft, Bookmark, Moon, Sun, Menu, Search } from 'lucide-react';
 import { ThemeSwitcher } from './ThemeSwitcher';
 import { AngkorWatIcon } from './AngkorWatIcon';
 import { usePortalSettings } from '@/hooks/usePortalSettings';
 import { practiceHref, practiceId } from '@/lib/practice';
 import { markDirectoryReturn, readDirectoryReturn, type DirectoryReturn } from '@/lib/directory-navigation';
 
-export function PortalHeader({ settings, tool = false }: { settings: ReturnType<typeof usePortalSettings>; tool?: boolean }) {
+export function PortalHeader({ settings, tool = false, view, saved }: { view?:string; saved?:boolean; settings: ReturnType<typeof usePortalSettings>; tool?: boolean }) {
   const { locale, setLocale, theme, setTheme, accent, setAccent, lowData, setLowData } = settings;
   const en = locale === 'en';
   const menu = useRef<HTMLDetailsElement>(null);
@@ -22,17 +23,18 @@ export function PortalHeader({ settings, tool = false }: { settings: ReturnType<
     return () => { cancelAnimationFrame(frame); document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', escape); };
   }, [tool]);
   return <><a href="#main" className="directory-skip">{en ? 'Skip to content' : 'ទៅមាតិកា'}</a>
-    <header className="portal-bar"><div className="wrap portal-bar-inner">
+    <Gateway locale={locale} view={view} saved={saved}/><header className="portal-bar"><div className="wrap portal-bar-inner">
       <a className="portal-brand" href="/" aria-label="Khmer One"><AngkorWatIcon/><span><strong>Khmer One</strong><small lang="km">ខ្មែរ វ័ន</small></span></a>
       <nav className="portal-bar-links" aria-label={en ? 'Main navigation' : 'ម៉ឺនុយមេ'}>
         <a href="/?view=tools#search-tools" aria-label={en ? "Search" : "ស្វែងរក"}><Search size={19}/><span>{en ? 'Search' : 'ស្វែងរក'}</span></a>
         <a href="/?saved=1#directory" aria-label={en ? "Saved" : "បានរក្សា"}><Bookmark size={19}/><span>{en ? 'Saved' : 'បានរក្សា'}</span></a>
       </nav>
-      <button className="portal-locale" onClick={() => setLocale(en ? 'km' : 'en')} aria-label={en ? 'Switch to Khmer' : 'Switch to English'}><Languages size={19}/><span>{en ? 'ខ្មែរ' : 'EN'}</span></button>
+      <div className="gw-lang"><button lang="km" aria-pressed={!en} onClick={()=>setLocale('km')}>ខ្មែរ</button><button lang="en" aria-pressed={en} onClick={()=>setLocale('en')}>EN</button></div>
+      <button className="gw-light" aria-label={en?'Switch light or dark theme':'ប្ដូរពន្លឺ'} onClick={()=>setTheme(theme==='light'||theme==='sepia'?'gateway':'light')}>{theme==='light'||theme==='sepia'?<Moon size={20}/>:<Sun size={20}/>}</button>
       <details ref={menu} className="portal-menu"><summary aria-label={en ? 'Menu' : 'ម៉ឺនុយ'}><Menu size={23}/><span>{en ? 'Menu' : 'ម៉ឺនុយ'}</span></summary>
         <div className="portal-menu-panel">
           <nav aria-label={en ? 'More navigation' : 'តំណផ្សេងទៀត'}>
-            <a href="/">{en ? 'Categories' : 'ប្រភេទ'}</a><a href="/?view=tools#search-tools">{en ? 'All tools & search' : 'ឧបករណ៍ និងស្វែងរក'}</a><a href="/?saved=1#directory">{en ? 'Saved tools' : 'ឧបករណ៍បានរក្សា'}</a><a href="/everyday">{en ? "Everyday life tools" : "ឧបករណ៍ប្រចាំថ្ងៃ"}</a><a href="/my-learning">{en ? "My learning" : "ការសិក្សារបស់ខ្ញុំ"}</a><a href="/courses">{en ? "Learning pathways" : "ផ្លូវសិក្សា"}</a><a href="/?view=collections#collections">{en ? 'Lesson collections' : 'កម្រងមេរៀន'}</a><a href="/learning">{en ? 'Learning studio' : 'កន្លែងសិក្សា'}</a><a href="/school-connect">School Connect Cambodia</a><a href="/offline-guide">{en ? 'Offline guide' : 'មគ្គុទ្ទេសក៍ក្រៅបណ្ដាញ'}</a><a href="/pathways">{en ? 'Skill pathways' : 'ផ្លូវជំនាញ'}</a><a href="/community">{en ? 'Community' : 'សហគមន៍'}</a><a href="/cambodia-tomorrow">Cambodia Tomorrow</a>
+            <a href="/settings">{en ? "Appearance & accessibility" : "រូបរាង និងមធ្យោបាយងាយស្រួល"}</a><a href="/?view=categories">{en ? 'Categories' : 'ប្រភេទ'}</a><a href="/?view=tools#search-tools">{en ? 'All tools & search' : 'ឧបករណ៍ និងស្វែងរក'}</a><a href="/?saved=1#directory">{en ? 'Saved tools' : 'ឧបករណ៍បានរក្សា'}</a><a href="/everyday">{en ? "Everyday life tools" : "ឧបករណ៍ប្រចាំថ្ងៃ"}</a><a href="/my-learning">{en ? "My learning" : "ការសិក្សារបស់ខ្ញុំ"}</a><a href="/courses">{en ? "Learning pathways" : "ផ្លូវសិក្សា"}</a><a href="/?view=collections#collections">{en ? 'Lesson collections' : 'កម្រងមេរៀន'}</a><a href="/learning">{en ? 'Learning studio' : 'កន្លែងសិក្សា'}</a><a href="/school-connect">School Connect Cambodia</a><a href="/offline-guide">{en ? 'Offline guide' : 'មគ្គុទ្ទេសក៍ក្រៅបណ្ដាញ'}</a><a href="/pathways">{en ? 'Skill pathways' : 'ផ្លូវជំនាញ'}</a><a href="/community">{en ? 'Community' : 'សហគមន៍'}</a><a href="/cambodia-tomorrow">Cambodia Tomorrow</a>
           </nav>
           <div className="portal-settings"><strong>{en ? 'Settings' : 'ការកំណត់'}</strong><div className="portal-setting-row"><span>{en ? 'Appearance' : 'រូបរាង'}</span><ThemeSwitcher locale={locale} theme={theme} accent={accent} onThemeChange={setTheme} onAccentChange={setAccent}/></div><div className="portal-setting-row"><span>{en ? 'Music' : 'តន្ត្រី'}</span><div id="background-audio-controls" className="audio-header-slot"/></div><button className="directory-button" aria-pressed={lowData} onClick={() => setLowData(!lowData)}>{en ? 'Low data' : 'សន្សំទិន្នន័យ'} · {lowData ? (en ? 'On' : 'បើក') : (en ? 'Off' : 'បិទ')}</button></div>
         </div>

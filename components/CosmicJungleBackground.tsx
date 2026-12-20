@@ -171,7 +171,7 @@ export function CosmicJungleBackground() {
     const syncMotion = () => {
       cancelAnimationFrame(frame);
       frame = 0;
-      if (!reducedMotion.matches && !document.hidden && document.documentElement.dataset.lowData !== "true") {
+      if (!reducedMotion.matches && document.documentElement.dataset.motion !== "reduce" && !document.hidden && document.documentElement.dataset.lowData !== "true") {
         previous = performance.now();
         frame = requestAnimationFrame(animate);
       } else draw(performance.now(), 0);

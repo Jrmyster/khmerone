@@ -39,6 +39,7 @@ export const siteSearchDocuments: SearchDocument[] = [
     ['pathways', 'Skill pathways', 'ផ្លូវជំនាញ', 'Local practice progress and learning challenges'],
     ['community', 'Community ideas', 'គំនិតសហគមន៍', 'Proposed crews, history and health resources'],
     ['cambodia-tomorrow', 'Cambodia Tomorrow', 'កម្ពុជាថ្ងៃស្អែក', 'Future concepts, film trailer and artwork'],
+    ['settings', 'Appearance and accessibility', 'រូបរាង និងមធ្យោបាយងាយស្រួល', 'Language, text size, contrast, themes, motion and low-data mode'],
     ['offline-guide', 'Offline download guide', 'មគ្គុទ្ទេសក៍ក្រៅបណ្ដាញ', 'Prepare downloads, recover interrupted downloads and protect local drafts'],
     ['school-connect', 'School Connect Cambodia', 'School Connect Cambodia', 'Separate website; distinct from School Connect Exchange'],
   ].map(([path, en, km, summary]): SearchDocument => ({ id: `page-${path}`, href: '/' + path, kind: 'page', title: bi(en, km), summary: bi(summary, km), fields: [en, km, summary] })),

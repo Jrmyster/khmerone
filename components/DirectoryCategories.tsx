@@ -1,6 +1,7 @@
 "use client";
 
-import { BookOpenText, Coins, Cpu, Globe2, GraduationCap, HeartPulse, LayoutGrid } from "lucide-react";
+import {Artwork} from "./Gateway";
+import { ChevronRight, BookOpenText, Coins, Cpu, Globe2, GraduationCap, HeartPulse, LayoutGrid } from "lucide-react";
 import type { AppEntry, Locale } from "@/types/app";
 import { directoryCategories, type DirectorySelection } from "@/lib/directory-categories";
 
@@ -27,8 +28,8 @@ export function DirectoryCategories({ apps, locale, onSelect }: {
         const Icon = icons[category.icon];
         const count = apps.filter(app => directoryMeta(app).categories.includes(category.id)).length;
         return <button type="button" key={category.id} className="category-tile" onClick={() => onSelect(category.id)}>
-          <span className="category-tile-top"><Icon size={23} aria-hidden="true" /><span className="category-total">{countLabel(count)}</span></span>
-          <strong>{category.label[locale]}</strong>
+          <Artwork name={category.id}/><span className="category-tile-top"><Icon size={23} aria-hidden="true" /><span className="category-total">{countLabel(count)}</span></span>
+          <strong>{category.label[locale]}</strong><span className="gw-description">{category.description[locale]}</span><ChevronRight className="gw-arrow" aria-hidden/>
         </button>;
       })}
     </div>

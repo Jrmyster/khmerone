@@ -1,4 +1,5 @@
 export const themePresets = [
+  { id: "gateway", en: "Gateway to Tomorrow", km: "ច្រកទៅកាន់ថ្ងៃស្អែក", background: "#080d20", color: "#38d9f5", mode: "dark" },
   { id: "cyberpunk", en: "Cyberpunk Neon", km: "សាយប័រផាំង នីអុង", background: "#0b1329", color: "#38bdf8", mode: "dark" },
   { id: "khmer-sunrise", en: "Khmer Sunrise", km: "ព្រះអាទិត្យរះខ្មែរ", background: "#101127", color: "#ffb703", mode: "dark" },
   { id: "dracula", en: "Dracula", km: "ដ្រាគូឡា", background: "#282a36", color: "#ff79c6", mode: "dark" },

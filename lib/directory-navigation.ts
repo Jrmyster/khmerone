@@ -1,8 +1,8 @@
-export type DirectoryView = 'home' | 'tools' | 'content' | 'collections';
+export type DirectoryView = 'home' | 'categories' | 'tools' | 'content' | 'collections';
 export function directoryView(path: string, search: string, hash: string): DirectoryView {
   const p = new URLSearchParams(search);
   const view = p.get('view');
-  if (view === 'tools' || view === 'content' || view === 'collections') return view;
+  if (view === 'categories' || view === 'tools' || view === 'content' || view === 'collections') return view;
   if (path === '/search') return 'content';
   if (hash === '#collections') return 'collections';
   if (['#directory', '#apps', '#directory-results', '#educational-tools'].includes(hash) || ['q', 'category', 'audience', 'grade', 'language', 'connection', 'format', 'saved', 'tools'].some(k => p.has(k))) return 'tools';

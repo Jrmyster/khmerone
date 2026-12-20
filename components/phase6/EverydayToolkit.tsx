@@ -1,4 +1,5 @@
 'use client';
+import {Artwork} from '@/components/Gateway';
 import {PortalHeader} from '@/components/PortalHeader';
 import {usePortalSettings} from '@/hooks/usePortalSettings';
 import {phaseSixApps} from '@/data/phase6/catalog';
@@ -16,7 +17,7 @@ export function EverydayToolkit({id}:{id?:string}){
  <nav className="everyday-breadcrumb" aria-label={t('Everyday tools navigation','ម៉ឺនុយឧបករណ៍ប្រចាំថ្ងៃ')}><a href="/everyday">{t('Everyday life tools','ឧបករណ៍ប្រចាំថ្ងៃ')}</a>{entry&&<span> / {entry.title[locale]}</span>}</nav>
  <header className="everyday-intro"><h1>{entry?entry.title[locale]:t('Everyday life tools','ឧបករណ៍ប្រចាំថ្ងៃ')}</h1><p>{entry?entry.tagline[locale]:t('Six free bilingual utilities for documents, photos, Khmer typing and daily life.','ឧបករណ៍ឥតគិតថ្លៃពីរភាសាចំនួនប្រាំមួយ សម្រាប់ឯកសារ រូបថត ការវាយអក្សរខ្មែរ និងជីវិតប្រចាំថ្ងៃ។')}</p></header>
  <p className="everyday-privacy">{t('No account needed. Files and text are processed on this device; the tools need an internet connection to load. Nothing is added to your saved learning progress.','មិនត្រូវការគណនី។ ឯកសារ និងអត្ថបទដំណើរការលើឧបករណ៍នេះ។ ត្រូវការអ៊ីនធឺណិតដើម្បីបើកឧបករណ៍។ មិនបន្ថែមអ្វីទៅវឌ្ឍនភាពសិក្សាដែលបានរក្សាទុកទេ។')}</p>
- {Tool?<Tool t={t} locale={locale}/>:<div className="everyday-hub-grid">{phaseSixApps.map(a=><article key={a.id} className="everyday-panel"><h2>{a.title[locale]}</h2><p>{a.tagline[locale]}</p><a className="everyday-button primary" href={a.url??'/everyday'}>{t('Open tool','បើកឧបករណ៍')} →</a></article>)}</div>}
+ {Tool?<Tool t={t} locale={locale}/>:<div className="everyday-hub-grid">{phaseSixApps.map(a=><article key={a.id} className="everyday-panel"><Artwork app={a}/><h2>{a.title[locale]}</h2><p>{a.tagline[locale]}</p><a className="everyday-button primary" href={a.url??'/everyday'}>{t('Open tool','បើកឧបករណ៍')} →</a></article>)}</div>}
  {entry&&<div className="everyday-related"><h2>{t('Other everyday tools','ឧបករណ៍ប្រចាំថ្ងៃផ្សេងទៀត')}</h2><nav>{phaseSixApps.filter(a=>a.id!==id).map(a=><a key={a.id} href={a.url??'/everyday'}>{a.title[locale]}</a>)}</nav></div>}
  <footer className="everyday-footer"><p>{t('Khmer wording awaits qualified review. For personal documents, keep originals and verify results.','អត្ថបទខ្មែររង់ចាំការពិនិត្យពីអ្នកជំនាញ។ សម្រាប់ឯកសារផ្ទាល់ខ្លួន រក្សាឯកសារដើម និងផ្ទៀងផ្ទាត់លទ្ធផល។')}</p><a href="/everyday/licenses.txt">{t('Open-source credits and licenses','ប្រភពបើកចំហ និងអាជ្ញាបណ្ណ')}</a></footer>
  </main></div>;

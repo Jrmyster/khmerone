@@ -916,13 +916,54 @@
     <script type="importmap">
       {
         "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+          "three": "/engine-v170/three.module.min.js",
+          "three/addons/": "/engine-v170/"
         }
       }
     </script>
+    <script>
+      try {
+        const root=document.documentElement.dataset;
+        root.palette=['light','sepia'].includes(localStorage.getItem('khmerone-theme-v3'))?'light':'night';
+        root.low=localStorage.getItem('khmerone-low-data');
+        root.motion=localStorage.getItem('khmerone-motion');
+        root.size=localStorage.getItem('khmerone-size');
+      }catch{}
+    </script>
+    <style>
+      :root:not([data-palette=light]){color-scheme:dark;--paper:#080d20;--line:#3b4669;--teal:#39e4f8;--muted:#c4cce3;--ink:#f0f5ff}
+      :root:not([data-palette=light]) :is(.topbar,.cycle,.workspace,.lesson-tag,.engine-navigation details div,.controls,button,select,.part-note,.valve-status span){color:var(--ink);background:#151a35}
+      :root:not([data-palette=light]) :is(button[aria-pressed=true],.home-link:hover,.valve-status span.open,button:hover){background:#123751;color:var(--teal);border-color:var(--teal)}
+      :root:not([data-palette=light]) .primary{color:#06152b;background:var(--teal)}
+      :root:not([data-palette=light]) .viewport{background:radial-gradient(ellipse,#253556,#0a0e20)}
+      :root:not([data-palette=light]) .brand-icon{background:#151a35;color:var(--teal)}
+      .gateway-links{display:none}
+      .heading h1{font-size:clamp(1.7rem,3vw,2.8rem);line-height:1.34}
+      .languages button{min-height:44px}
+      :root[data-size=large]{font-size:18px}:root[data-size=xl]{font-size:21px}
+      @media(min-width:1000px){
+        main{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,29%);gap:16px;padding-top:6px}
+        .workspace{display:contents}.heading,.footer,.inspector{grid-column:1/-1}
+        .viewer-column,.inspector{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+        .viewer-column{grid-column:1;grid-row:2}
+        .cycle{grid-column:2;grid-row:2;margin:0}
+        .cycle-top,.stroke-text{flex-direction:column;align-items:start}
+        .strokes{grid-template-columns:1fr}.stroke-button{padding:16px}
+        .part-list{grid-template-columns:repeat(4,minmax(0,1fr))}
+        .viewport{height:clamp(420px,48vh,590px)}
+      }
+      @media(min-width:1220px){
+        body{padding-left:220px}
+        .gateway-links{display:grid;position:fixed;inset:0 auto 0 0;width:220px;align-content:start;gap:8px;background:#0e132c;color:white;padding:20px 12px;border-right:1px solid var(--line);overflow:auto}
+        :root:not([data-low=true]) .gateway-links{background:linear-gradient(#0e132c 30%,transparent),url(/gateway/dusk.webp) bottom center/100% auto no-repeat,#0e132c}
+        .gateway-links a{color:inherit;text-decoration:none;line-height:1.6;padding:13px 16px;border-radius:9px;background:#0e132ca8}
+        .gateway-links a:first-child{font-size:1.45rem;font-weight:bold;color:#efc773}
+        .gateway-links a:hover,.gateway-links a[aria-current]{color:#38e5f7;background:#123751}
+      }
+    </style>
   </head>
   <body>
+    <nav class="gateway-links"><a href="/" data-nav-en="Khmer One" data-nav-km="ខ្មែរ វ័ន">Khmer One</a><a href="/" data-nav-en="Home" data-nav-km="ដើម">Home</a><a href="/?view=categories" aria-current="location" data-nav-en="Explore apps" data-nav-km="រកមើលកម្មវិធី">Explore apps</a><a href="/courses" data-nav-en="Learning pathways" data-nav-km="ផ្លូវសិក្សា">Learning pathways</a><a href="/my-learning" data-nav-en="My learning" data-nav-km="ការសិក្សារបស់ខ្ញុំ">My learning</a><a href="/everyday" data-nav-en="Everyday tools" data-nav-km="ឧបករណ៍ប្រចាំថ្ងៃ">Everyday tools</a><a href="/?saved=1#directory" data-nav-en="Saved" data-nav-km="បានរក្សា">Saved</a><a href="/offline-guide" data-nav-en="Offline" data-nav-km="ក្រៅបណ្ដាញ">Offline</a><a href="/settings" data-nav-en="Settings" data-nav-km="ការកំណត់">Settings</a></nav>
     <header class="topbar">
       <div class="topbar-inner">
         <a class="brand" href="/" aria-label="Back to Khmer One / ត្រឡប់ទៅ Khmer One" style="color:inherit;text-decoration:none">
@@ -1135,7 +1176,7 @@
       const $ = (id) => document.getElementById(id);
       const TAU = 2 * Math.PI,
         CYCLE = 4 * Math.PI;
-      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reducedMotion = document.documentElement.dataset.motion==="reduce" || document.documentElement.dataset.low==="true" || matchMedia("(prefers-reduced-motion: reduce)").matches;
       const text = {
         en: {
           home: "Khmer One home",
@@ -2143,7 +2184,7 @@
       }
       buildUI();
       try {
-        // Dynamic imports let the UI show a useful error if a CDN or WebGL is unavailable.
+        // Dynamic imports let the UI show a useful error if an asset or WebGL is unavailable.
         const imports = Promise.all([
           import("three"),
           import("three/addons/controls/OrbitControls.js"),
