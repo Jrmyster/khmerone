@@ -9,7 +9,8 @@ import { directoryMeta } from "@/lib/directory";
 
 const icons = { language: BookOpenText, lab: Cpu, school: GraduationCap, finance: Coins, health: HeartPulse, community: Globe2 };
 
-export function DirectoryCategories({ apps, locale, onSelect }: {
+export function DirectoryCategories({ apps, locale, onSelect, mascot }: {
+  mascot?: React.ReactNode;
   apps: AppEntry[];
   locale: Locale;
   selected: DirectorySelection;
@@ -19,6 +20,7 @@ export function DirectoryCategories({ apps, locale, onSelect }: {
   return <div className="category-browser" id="app-categories">
     <div className="category-browser-heading">
       <div><h2 id="category-browser-title" tabIndex={-1}>{locale === "en" ? "Browse categories" : "រកមើលតាមប្រភេទ"}</h2></div>
+      {mascot}
       <button type="button" className="category-all" onClick={() => onSelect("all")}>
         <LayoutGrid size={19} aria-hidden="true" />{locale === "en" ? "All apps" : "កម្មវិធីទាំងអស់"}<span>{apps.length}</span>
       </button>

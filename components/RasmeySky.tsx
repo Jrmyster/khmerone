@@ -29,6 +29,5 @@ export function RasmeySky(){
         animationDelay:-(i%13)*.37+'s',animationDuration:(3+i%5*.7)+'s'
       }}/>)}
     </span>
-    <span className="gw-rasmey"/>
   </span>;
 }
