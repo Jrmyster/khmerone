@@ -902,6 +902,15 @@
           animation: none;
         }
       }
+      .topbar-inner {gap:8px;padding:8px 16px;flex-wrap:wrap}
+      .brand {margin-right:auto}
+      .engine-navigation {display:flex;align-items:center;gap:6px}
+      .engine-navigation a,.engine-navigation summary {min-height:44px;display:inline-flex;align-items:center;padding:6px 9px;color:var(--teal);text-decoration:none;font-weight:600;cursor:pointer}
+      .engine-navigation details {position:relative}
+      .engine-navigation details div {position:absolute;right:0;top:100%;z-index:12;background:white;border:1px solid var(--line);border-radius:8px;min-width:210px;display:grid;padding:6px}
+      .engine-return {max-width:1500px;margin:auto;padding:6px 16px}
+      .engine-return .home-link {border:0}
+      @media(max-width:650px){.topbar-inner{padding:6px 10px;gap:4px}.brand small{display:none}.brand-icon{width:28px;height:28px}.engine-navigation>a{display:none}.engine-navigation details div{right:0;width:230px}.engine-navigation summary{padding:3px 7px}.languages button{min-height:44px;padding:4px 7px}.engine-navigation details div:before{content:""}.brand{font-size:14px}}
     </style>
     <!-- Core and addons MUST use the same pinned release. -->
     <script type="importmap">
@@ -923,13 +932,13 @@
           ></span>
           <div>Khmer One<small data-i18n="brandSub">បន្ទប់ពិសោធន៍អន្តរកម្ម</small></div>
         </a>
-        <a class="home-link" href="/"><span aria-hidden="true">←</span><span data-i18n="home">ទំព័រដើមខ្មែរ វ័ន</span></a>
+        <div class="engine-navigation"><a href="/?view=tools#search-tools" data-nav-en="Search" data-nav-km="ស្វែងរក">Search</a><a href="/?saved=1#directory" data-nav-en="Saved" data-nav-km="បានរក្សា">Saved</a><details><summary data-nav-en="Menu" data-nav-km="ម៉ឺនុយ">Menu</summary><div><a href="/?view=tools#search-tools" data-nav-en="Search" data-nav-km="ស្វែងរក">Search</a><a href="/?saved=1#directory" data-nav-en="Saved" data-nav-km="បានរក្សា">Saved</a><a href="/" data-nav-en="Categories" data-nav-km="ប្រភេទ">Categories</a><a href="/?view=collections#collections" data-nav-en="Lesson collections" data-nav-km="កម្រងមេរៀន">Lesson collections</a><a href="/offline-guide" data-nav-en="Offline guide" data-nav-km="មគ្គុទ្ទេសក៍ក្រៅបណ្ដាញ">Offline guide</a><a href="/school-connect">School Connect Cambodia</a></div></details></div>
         <div class="languages" role="group" aria-label="Language / ភាសា">
           <button id="lang-km" lang="km" aria-pressed="true">ខ្មែរ</button
           ><button id="lang-en" lang="en" aria-pressed="false">English</button>
         </div>
       </div>
-    </header>
+    </header><div class="engine-return"><a class="home-link" id="directory-return" href="/?view=tools#directory"><span aria-hidden="true">←</span><span id="return-label" data-nav-en="Browse tools" data-nav-km="រកមើលឧបករណ៍">Browse tools</span></a></div>
     <main>
       <div class="heading">
         <div>
@@ -1379,7 +1388,7 @@
         },
       ];
       const state = {
-        lang: new URLSearchParams(location.search).get("lang") === "en" ? "en" : "km",
+        lang: (()=>{ const explicit=new URLSearchParams(location.search).get("lang"); if(explicit==="en"||explicit==="km") return explicit; try { return localStorage.getItem("khmerone-locale")==="km"?"km":"en"; }catch{return "en";} })(),
         playing: false,
         theta: 0,
         speed: 1,
@@ -1506,6 +1515,16 @@
       }
       function setLanguage(lang) {
         state.lang = lang;
+        try { localStorage.setItem("khmerone-locale",lang); } catch {}
+        const back=document.getElementById("directory-return"), label=document.getElementById("return-label");
+        try {
+          const r=JSON.parse(sessionStorage.getItem("khmerone-directory-return-v1")||"null");
+          if(r && r.destination===location.pathname && typeof r.href==="string" && r.href.startsWith("/") && !r.href.startsWith("//") && !r.href.includes("\\") && new URL(r.href,location.origin).origin===location.origin && ["/","/search"].includes(new URL(r.href,location.origin).pathname)){
+            back.href=r.href; label.dataset.navEn="Back to your results"; label.dataset.navKm="ត្រឡប់ទៅលទ្ធផលរបស់អ្នក";
+            back.onclick=()=>{try{sessionStorage.setItem("khmerone-directory-return-v1:pending","1");}catch{}};
+          }
+        }catch{}
+        document.querySelectorAll("[data-nav-en]").forEach(el=>el.textContent=lang==="km"?el.dataset.navKm:el.dataset.navEn);
         needsRender = true;
         document.documentElement.lang = lang;
         document.title =

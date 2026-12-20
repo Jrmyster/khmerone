@@ -4,6 +4,7 @@ import { Search, ArrowUpRight, X } from 'lucide-react';
 import { searchSite, siteSearchDocuments, resourceSearchDocuments, searchKindLabels, type SearchDocument, type SearchKind } from '@/data/siteSearch';
 import { searchExcerpt, textValues } from '@/lib/search';
 import { fetchPublishedResources } from '@/lib/search-resources';
+import { rememberDirectoryReturn } from '@/lib/directory-navigation';
 import type { Locale } from '@/types/app';
 
 const tr = (locale: Locale, en: string, km: string) => locale === 'km' ? km : en;
@@ -43,7 +44,7 @@ export function SearchResults({ results, query, locale, preview = false }: { res
       const external = /^https?:\/\//.test(result.href);
       const title = result.title[locale];
       const other = result.title[locale === 'en' ? 'km' : 'en'];
-      return <li key={result.id}><a href={result.href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+      return <li key={result.id} id={result.id}><a href={result.href} onClick={()=>{if(!external) rememberDirectoryReturn(result.href, result.id);}} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
         <span className="site-search-kind">{searchKindLabels[result.kind][locale]}{external ? tr(locale, ' · Linked app', ' · កម្មវិធីភ្ជាប់') : ''}</span>
         <h3>{title}<ArrowUpRight size={17} aria-hidden="true" /></h3>
         {other !== title && <span className="site-search-translation" lang={locale === 'en' ? 'km' : 'en'}>{other}</span>}
@@ -90,4 +91,12 @@ export function SiteSearch() {
     {query.trim() ? <><label className="site-search-filter">{tr(locale, 'Result type', 'ប្រភេទលទ្ធផល')} <select value={kind} onChange={event => setKind(event.target.value as SearchKind | 'all')}><option value="all">{tr(locale, 'All results', 'លទ្ធផលទាំងអស់')}</option>{Object.entries(searchKindLabels).map(([value, label]) => <option value={value} key={value}>{label[locale]}</option>)}</select></label><SearchResourceStatus status={published.status} locale={locale}/><section id="site-search-matches" aria-busy={deferredQuery !== query}><SearchResults key={deferredQuery + kind} results={filtered} query={deferredQuery} locale={locale}/></section></>
       : <div className="site-search-suggestions"><p>{tr(locale, 'Try a topic', 'សាកល្បងប្រធានបទ')}</p>{['Photosynthesis', 'កោសិកា', 'water cycle', 'Python', 'translation', 'school announcements'].map(example => <button type="button" key={example} onClick={() => setQuery(example)}>{example}</button>)}</div>}
   </main>;
+}
+
+export function ContentSearch({ query, locale, onQuery }: { query: string; locale: Locale; onQuery: (q:string)=>void }) {
+  const deferred = useDeferredValue(query);
+  const published = usePublishedSearch(Boolean(query.trim()));
+  const results = useMemo(()=>searchSite(deferred,[...siteSearchDocuments,...published.documents]).filter(r=>r.kind!=='app'),[deferred,published.documents]);
+  const [kind,setKind] = useState<SearchKind|'all'>('all');
+  return <section className="directory-content-search"><h1>{tr(locale,'Lessons & content','មេរៀន និងមាតិកា')}</h1>{query.trim() ? <><label className="site-search-filter">{tr(locale,'Result type','ប្រភេទលទ្ធផល')} <select value={kind} onChange={e=>setKind(e.target.value as SearchKind|'all')}><option value="all">{tr(locale,'All content','មាតិកាទាំងអស់')}</option>{Object.entries(searchKindLabels).filter(([k])=>k!=='app').map(([k,l])=><option key={k} value={k}>{l[locale]}</option>)}</select></label><SearchResourceStatus status={published.status} locale={locale}/><SearchResults key={deferred+kind} results={kind==='all'?results:results.filter(r=>r.kind===kind)} query={deferred} locale={locale}/></> : <div className="site-search-suggestions"><p>{tr(locale,'Try a topic','សាកល្បងប្រធានបទ')}</p>{['Photosynthesis','កោសិកា','water cycle','Python','translation'].map(q=><button key={q} onClick={()=>onQuery(q)}>{q}</button>)}</div>}</section>;
 }

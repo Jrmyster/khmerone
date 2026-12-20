@@ -1,0 +1,104 @@
+/* Directory navigation release: one small header, focused views, no floating controls. */
+.portal-bar { position:relative; z-index:60; background:var(--surface-strong); color:var(--text); border-bottom:1px solid var(--line); }
+.site-shell > .portal-bar { z-index:60; }
+.site-shell > .directory-skip { position:fixed; z-index:1000; }
+.portal-bar-inner { display:flex; align-items:center; min-height:66px; gap:12px; padding-top:7px; padding-bottom:7px; }
+.portal-brand { display:flex; align-items:center; gap:8px; color:var(--text); text-decoration:none; margin-right:auto; flex-shrink:0; }
+.portal-brand .angkor-icon { width:37px; height:37px; flex:none; }
+.portal-brand strong,.portal-brand small { display:block; line-height:1.35; }
+.portal-brand strong { font-size:17px; font-weight:750; }
+.portal-brand small { font-size:12px; color:var(--muted); }
+.portal-bar-links { display:flex; align-items:center; gap:4px; }
+.portal-bar-links a,.portal-locale,.portal-menu>summary { display:flex; align-items:center; justify-content:center; min-height:44px; min-width:44px; padding:7px 10px; gap:7px; color:var(--text); font-size:14px; font-weight:650; border-radius:10px; text-decoration:none; }
+.portal-locale,.portal-menu>summary { border:1px solid var(--line); background:var(--surface-strong); cursor:pointer; }
+.portal-menu>summary { list-style:none; }
+.portal-menu>summary::-webkit-details-marker { display:none; }
+.portal-menu-panel { position:absolute; right:max(12px,calc((100vw - 1184px)/2)); top:calc(100% + 5px); width:min(330px,calc(100vw - 24px)); max-height:calc(100dvh - 84px); overflow:auto; padding:12px; background:var(--surface-strong); color:var(--text); border:1px solid var(--line-strong); border-radius:15px; box-shadow:0 16px 40px #0007; }
+.portal-menu-panel nav { display:grid; gap:1px; }
+.portal-menu-panel nav a { padding:10px; min-height:44px; display:flex; align-items:center; border-radius:7px; font-size:15px; color:var(--text); text-decoration:none; }
+.portal-bar :is(a,button,summary):hover { background:var(--cyan-soft); }
+.portal-bar :is(a,button,summary):focus-visible,.directory-workspace :is(button,a,select,summary):focus-visible { outline:3px solid var(--cyan); outline-offset:2px; }
+.portal-settings { display:grid; gap:8px; border-top:1px solid var(--line); padding:12px 8px 4px; }
+.portal-settings strong { color:var(--muted); font-size:13px; }
+.portal-setting-row { display:flex; justify-content:space-between; align-items:center; gap:8px; min-height:44px; }
+.portal-settings .theme-picker { position:static; width:100%; max-height:360px; margin-top:8px; }
+.portal-setting-row:has(.theme-picker) { display:block; }
+.portal-return { position:relative; z-index:3; padding-top:7px; padding-bottom:7px; }
+.portal-return a,.directory-back { display:inline-flex; align-items:center; gap:7px; min-height:44px; font-size:14px; color:var(--cyan); text-decoration:none; }
+.directory-release { background:color-mix(in srgb,var(--canvas) 91%,transparent); overflow:clip; }
+.directory-release::before { opacity:.018; }
+.directory-release .portal-bar + main { min-height:40vh; }
+.directory-intro { padding-top:26px; padding-bottom:14px; }
+.directory-intro h1 { margin:0 0 6px; font-size:clamp(26px,3.4vw,42px); line-height:1.45; }
+.directory-intro p { font-size:16px; line-height:1.65; margin:0; }
+.directory-workspace { padding-top:16px; padding-bottom:28px; }
+.directory-intro + .directory-workspace { padding-top:0; }
+.directory-search { margin-bottom:16px; padding:3px 12px; background:var(--surface-strong); box-shadow:none; border-radius:12px; gap:9px; }
+.directory-search input { min-height:46px; font-size:16px; }
+.category-browser-heading { gap:8px; margin-bottom:9px; align-items:center; }
+.category-browser-heading h2 { font-size:18px; line-height:1.5; margin:0; }
+.category-all { padding:6px 10px; font-size:13px; white-space:normal; }
+.category-tile { min-height:108px; padding:14px 16px; gap:9px; border-radius:12px; background:var(--surface-strong); }
+.category-tile strong { font-size:16px; overflow-wrap:anywhere; }
+.category-total { color:var(--text); font-size:13px; }
+.directory-back { background:none; border:0; padding:0 5px; cursor:pointer; }
+.directory-search-tabs { display:flex; gap:5px; margin:2px 0 10px; border-bottom:1px solid var(--line); }
+.directory-search-tabs button { min-height:44px; padding:8px 13px; color:var(--muted); font-weight:650; border-bottom:3px solid transparent; }
+.directory-search-tabs button[aria-pressed=true] { color:var(--text); border-color:var(--cyan); }
+.directory-results-head { margin:4px 0 6px; }
+.directory-results-head h1,.directory-content-search h1 { font-size:clamp(23px,3vw,32px); line-height:1.5; margin:0; }
+.directory-results-head p { margin:2px 0; font-size:14px; }
+.directory-category-select { display:flex; align-items:center; gap:9px; margin:4px 0; color:var(--muted); font-size:14px; }
+.directory-category-select select { min-height:44px; max-width:100%; min-width:0; flex:0 1 auto; border:1px solid var(--line); border-radius:8px; padding:6px 10px; color:var(--text); background:var(--surface-strong); }
+.directory-filters { margin:6px 0 12px; padding:0 14px; background:var(--surface-strong); border-radius:10px; }
+.directory-filters summary { min-height:44px; padding:10px 0; }
+.directory-filter-grid { padding:0 0 12px; }
+.active-filters { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+.compact-tool-grid { gap:12px; }
+.compact-tool-card { padding:16px; background:var(--surface-strong); border-radius:14px; }
+.compact-tool-card h3 { font-size:20px; margin:5px 0; }
+.tool-summary { min-height:0; margin-bottom:10px; font-size:15px; color:color-mix(in srgb,var(--text) 84%,var(--muted)); }
+.tool-badges { margin-bottom:12px; }
+.tool-badges span { color:var(--text); }
+.tool-details { margin-top:12px; padding-top:4px; }
+.tool-details summary { min-height:44px; }
+.directory-collections { margin-top:20px; margin-bottom:30px; }
+.directory-collections h2 { font-size:24px; }
+.learning-collection-grid { margin-top:12px; gap:12px; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.learning-collection-grid article { background:var(--surface-strong); border-radius:12px; padding:16px; }
+.learning-collection-grid h3 { font-size:18px; }
+.collection-all { margin-top:12px; }
+.directory-help { padding-top:12px; padding-bottom:24px; }
+.directory-help p { margin-top:8px; max-width:680px; color:var(--muted); }
+.directory-help a { text-decoration:underline; }
+.directory-content-search { padding:4px 0 16px; }
+.directory-content-search .site-search-results li { background:var(--surface-strong); }
+body:has(.directory-release) .cosmic-jungle-background { opacity:.22; }
+@media(max-width:700px) {
+ .portal-bar-inner { min-height:60px; gap:7px; padding:6px 12px; }
+ .portal-brand .angkor-icon { width:30px; height:30px; }
+ .portal-brand strong { font-size:15px; }
+ .portal-brand small { font-size:11px; }
+ .portal-bar-links { gap:0; }
+ .portal-bar-links a { padding:6px; min-width:38px; }
+ .portal-bar-links a span { display:none; }
+ .portal-locale,.portal-menu>summary { padding:5px 7px; font-size:13px; }
+ .portal-menu>summary span,.portal-locale svg { display:none; }
+ .directory-intro { padding-top:14px; padding-bottom:10px; }
+ .directory-intro h1 { font-size:25px; }
+ .directory-intro p { font-size:14px; }
+ .directory-workspace { padding-top:10px; }
+ .category-tile { min-height:102px; padding:11px; gap:6px; }
+ .category-tile strong { font-size:15px; }
+ .category-browser-heading h2 { font-size:16px; }
+ .category-all { font-size:12px; }
+ .directory-results-head { margin:0 0 4px; }
+ .directory-filter-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .compact-tool-card { padding:14px; }
+ .compact-tool-card h3 { font-size:18px; }
+ .learning-collection-grid { grid-template-columns:1fr; }
+ .directory-collections { margin-top:10px; }
+ .directory-category-select select { flex:1; }
+}
+@media(max-width:365px) { .portal-bar-inner { gap:4px; padding-inline:8px; }.portal-brand { gap:4px; }.portal-brand strong { font-size:14px; } }
+@media print { .portal-bar,.portal-return,.directory-back,.directory-category-select,.directory-search-tabs,.active-filters,.directory-help { display:none!important; } }

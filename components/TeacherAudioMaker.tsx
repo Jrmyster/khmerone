@@ -1,11 +1,13 @@
 "use client";
+import { PortalHeader } from '@/components/PortalHeader';
+import { usePortalSettings } from '@/hooks/usePortalSettings';
+
 
 import { useEffect, useRef, useState } from "react";
 
-import { ArrowLeft, Download, Headphones, LoaderCircle, Mic2, Volume2 } from "lucide-react";
+import { Download, Headphones, LoaderCircle, Mic2, Volume2 } from "lucide-react";
 import { AUDIO_TEXT_LIMIT, AUDIO_VOICES, type AudioSpeed, type AudioVoice } from "@/lib/teacher-audio";
 import { teacherAudioCopy, teacherAudioTemplates } from "@/locales/teacherAudio";
-import type { Locale } from "@/types/app";
 
 type ErrorKey = "required" | "tooLong" | "invalid" | "unavailable" | "limited" | "timeout" | "failed" | "playback";
 const errorKeys: Record<string, ErrorKey> = {
@@ -14,7 +16,7 @@ const errorKeys: Record<string, ErrorKey> = {
 };
 
 export function TeacherAudioMaker() {
-  const [locale, setLocale] = useState<Locale>("km");
+  const portal = usePortalSettings(); const { locale } = portal;
   const [text, setText] = useState("");
   const [voice, setVoice] = useState<AudioVoice>(AUDIO_VOICES[0]);
   const [speed, setSpeed] = useState<AudioSpeed>("normal");
@@ -28,11 +30,6 @@ export function TeacherAudioMaker() {
   const t = teacherAudioCopy[locale];
   const count = Array.from(text).length;
 
-  useEffect(() => {
-    const previous = document.documentElement.lang;
-    document.documentElement.lang = locale;
-    return () => { document.documentElement.lang = previous; };
-  }, [locale]);
   useEffect(() => {
     const sync = () => setOnline(navigator.onLine);
     sync();
@@ -86,16 +83,8 @@ export function TeacherAudioMaker() {
     }
   }
 
-  return <div className="teacher-audio-shell" lang={locale}>
-    <header className="ta-header">
-      <a href="/" className="ta-home"><ArrowLeft size={18} aria-hidden="true" />{t.home}</a>
-      <a href="/search" className="ta-home">{locale === 'en' ? 'Search' : 'ស្វែងរក'}</a>
-      <div className="ta-languages" role="group" aria-label="ភាសា / Language">
-        <button type="button" lang="km" aria-pressed={locale === "km"} onClick={() => setLocale("km")}>ខ្មែរ</button>
-        <button type="button" lang="en" aria-pressed={locale === "en"} onClick={() => setLocale("en")}>English</button>
-      </div>
-    </header>
-    <main className="ta-main">
+  return <><PortalHeader settings={portal} tool/><div className="teacher-audio-shell" lang={locale}>
+    <main id="main" className="ta-main">
       <section className="ta-intro" aria-labelledby="ta-title"><span className="ta-kicker"><Mic2 size={16} aria-hidden="true" />{t.kicker}</span><h1 id="ta-title">{t.title}</h1><p>{t.intro}</p></section>
       <div className="ta-grid">
         <form className="ta-editor" onSubmit={(event) => { event.preventDefault(); void generate(); }} aria-busy={busy}>
@@ -123,5 +112,5 @@ export function TeacherAudioMaker() {
       </div>
       <p className="ta-privacy">{t.privacy}</p>
     </main>
-  </div>;
+  </div></>;
 }

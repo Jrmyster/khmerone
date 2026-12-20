@@ -11,7 +11,7 @@ export function usePortalSettings() {
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
     try {
-      const l = localStorage.getItem('khmerone-locale'); if (l === 'en' || l === 'km') setLocale(l);
+      const l = localStorage.getItem('khmerone-locale') || localStorage.getItem('khmerone-learning-language'); if (l === 'en' || l === 'km') setLocale(l);
       const t = localStorage.getItem('khmerone-theme-v3') || localStorage.getItem('khmerone-theme-v2'); if (themePresets.some(x => x.id === t)) setTheme(t as ThemeId);
       const a = localStorage.getItem('khmerone-accent-v2'); if (rainbowAccents.some(x => x.id === a)) setAccent(a as AccentId);
       setLowData(localStorage.getItem('khmerone-low-data') === 'true');

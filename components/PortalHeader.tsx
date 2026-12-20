@@ -1,15 +1,41 @@
 'use client';
-/* Native navigation deliberately restores URL filters and browser-local state, without speculative route downloads. */
 /* eslint-disable @next/next/no-html-link-for-pages */
-import { Languages } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, Bookmark, Languages, Menu, Search } from 'lucide-react';
 import { ThemeSwitcher } from './ThemeSwitcher';
 import { AngkorWatIcon } from './AngkorWatIcon';
 import { usePortalSettings } from '@/hooks/usePortalSettings';
-export function PortalHeader({ settings }: { settings: ReturnType<typeof usePortalSettings> }) {
+import { markDirectoryReturn, readDirectoryReturn, type DirectoryReturn } from '@/lib/directory-navigation';
+
+export function PortalHeader({ settings, tool = false }: { settings: ReturnType<typeof usePortalSettings>; tool?: boolean }) {
   const { locale, setLocale, theme, setTheme, accent, setAccent, lowData, setLowData } = settings;
   const en = locale === 'en';
-  return <><a href="#main" className="directory-skip">{en ? 'Skip to content' : 'ទៅមាតិកា'}</a><header className="main-header wrap portal-header">
-    <a className="brand" href="/" aria-label="Khmer One home"><AngkorWatIcon/><span className="brand-lockup"><span className="brand-title">Khmer<span className="brand-accent">One</span></span><span className="brand-khmer" lang="km">ខ្មែរ វ័ន</span></span></a>
-    <div className="header-actions"><div id="background-audio-controls" className="audio-header-slot"/><ThemeSwitcher locale={locale} theme={theme} accent={accent} onThemeChange={setTheme} onAccentChange={setAccent}/><button className="language-button" onClick={() => setLocale(en ? 'km' : 'en')} aria-label={en ? 'Switch to Khmer' : 'Switch to English'}><Languages size={17}/>{en ? 'ភាសាខ្មែរ' : 'English'}</button><button className="directory-button" aria-pressed={lowData} onClick={() => setLowData(!lowData)}>{en ? 'Low data' : 'សន្សំទិន្នន័យ'} {lowData ? '✓' : ''}</button></div>
-  </header><nav className="portal-nav wrap" aria-label={en ? 'Main navigation' : 'ម៉ឺនុយមេ'}><a href="/#directory">{en ? 'All tools' : 'ឧបករណ៍ទាំងអស់'}</a><a href="/?saved=1#directory">{en ? 'Saved tools' : 'ឧបករណ៍បានរក្សា'}</a><a href="/#collections">{en ? 'Lesson collections' : 'កម្រងមេរៀន'}</a><a href="/school-connect">School Connect Cambodia</a><a href="/offline-guide">{en ? 'Offline guide' : 'មគ្គុទ្ទេសក៍ក្រៅបណ្ដាញ'}</a><a href="/search">{en ? 'Search all content' : 'ស្វែងរកមាតិកាទាំងអស់'}</a></nav></>;
+  const menu = useRef<HTMLDetailsElement>(null);
+  const [back, setBack] = useState<DirectoryReturn | null>(null);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => { if (tool) setBack(readDirectoryReturn()); });
+    const close = (event: PointerEvent) => { if (event.target instanceof Node && !menu.current?.contains(event.target)) menu.current?.removeAttribute('open'); };
+    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape' && menu.current?.open && !menu.current.querySelector('.theme-picker')) { menu.current.open = false; menu.current.querySelector('summary')?.focus(); } };
+    document.addEventListener('pointerdown', close); document.addEventListener('keydown', escape);
+    return () => { cancelAnimationFrame(frame); document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', escape); };
+  }, [tool]);
+  return <><a href="#main" className="directory-skip">{en ? 'Skip to content' : 'ទៅមាតិកា'}</a>
+    <header className="portal-bar"><div className="wrap portal-bar-inner">
+      <a className="portal-brand" href="/" aria-label="Khmer One"><AngkorWatIcon/><span><strong>Khmer One</strong><small lang="km">ខ្មែរ វ័ន</small></span></a>
+      <nav className="portal-bar-links" aria-label={en ? 'Main navigation' : 'ម៉ឺនុយមេ'}>
+        <a href="/?view=tools#search-tools" aria-label={en ? "Search" : "ស្វែងរក"}><Search size={19}/><span>{en ? 'Search' : 'ស្វែងរក'}</span></a>
+        <a href="/?saved=1#directory" aria-label={en ? "Saved" : "បានរក្សា"}><Bookmark size={19}/><span>{en ? 'Saved' : 'បានរក្សា'}</span></a>
+      </nav>
+      <button className="portal-locale" onClick={() => setLocale(en ? 'km' : 'en')} aria-label={en ? 'Switch to Khmer' : 'Switch to English'}><Languages size={19}/><span>{en ? 'ខ្មែរ' : 'EN'}</span></button>
+      <details ref={menu} className="portal-menu"><summary aria-label={en ? 'Menu' : 'ម៉ឺនុយ'}><Menu size={23}/><span>{en ? 'Menu' : 'ម៉ឺនុយ'}</span></summary>
+        <div className="portal-menu-panel">
+          <nav aria-label={en ? 'More navigation' : 'តំណផ្សេងទៀត'}>
+            <a href="/">{en ? 'Categories' : 'ប្រភេទ'}</a><a href="/?view=tools#search-tools">{en ? 'All tools & search' : 'ឧបករណ៍ និងស្វែងរក'}</a><a href="/?saved=1#directory">{en ? 'Saved tools' : 'ឧបករណ៍បានរក្សា'}</a><a href="/?view=collections#collections">{en ? 'Lesson collections' : 'កម្រងមេរៀន'}</a><a href="/learning">{en ? 'Learning studio' : 'កន្លែងសិក្សា'}</a><a href="/school-connect">School Connect Cambodia</a><a href="/offline-guide">{en ? 'Offline guide' : 'មគ្គុទ្ទេសក៍ក្រៅបណ្ដាញ'}</a><a href="/pathways">{en ? 'Skill pathways' : 'ផ្លូវជំនាញ'}</a><a href="/community">{en ? 'Community' : 'សហគមន៍'}</a><a href="/cambodia-tomorrow">Cambodia Tomorrow</a>
+          </nav>
+          <div className="portal-settings"><strong>{en ? 'Settings' : 'ការកំណត់'}</strong><div className="portal-setting-row"><span>{en ? 'Appearance' : 'រូបរាង'}</span><ThemeSwitcher locale={locale} theme={theme} accent={accent} onThemeChange={setTheme} onAccentChange={setAccent}/></div><div className="portal-setting-row"><span>{en ? 'Music' : 'តន្ត្រី'}</span><div id="background-audio-controls" className="audio-header-slot"/></div><button className="directory-button" aria-pressed={lowData} onClick={() => setLowData(!lowData)}>{en ? 'Low data' : 'សន្សំទិន្នន័យ'} · {lowData ? (en ? 'On' : 'បើក') : (en ? 'Off' : 'បិទ')}</button></div>
+        </div>
+      </details>
+    </div></header>
+    {tool && <div className="wrap portal-return"><a href={back?.href || '/?view=tools#directory'} onClick={() => { if (back) markDirectoryReturn(); }}><ArrowLeft size={17}/>{back ? (en ? 'Back to your results' : 'ត្រឡប់ទៅលទ្ធផលរបស់អ្នក') : (en ? 'Browse tools' : 'រកមើលឧបករណ៍')}</a></div>}
+  </>;
 }

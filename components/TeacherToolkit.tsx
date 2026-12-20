@@ -1,15 +1,16 @@
 "use client";
+import { PortalHeader } from '@/components/PortalHeader';
+import { usePortalSettings } from '@/hooks/usePortalSettings';
+
 
 import { useEffect, useRef, useState } from "react";
-import { BookOpenText, Check, Download, FileText, Languages, LoaderCircle, Pencil, Printer, RotateCcw, WifiOff } from "lucide-react";
+import { Check, Download, FileText, LoaderCircle, Pencil, Printer, RotateCcw, WifiOff } from "lucide-react";
 import { buildTeachingResource, defaultToolkitSettings, resourceKinds, resourceLabels, subjectLabels, subjects, toolkitUnits, type ResourceKind, type ToolkitSettings } from "@/data/teacherToolkit";
 import { toolkitCopy } from "@/locales/teacherToolkit";
 import { parseToolkitDraft, prepareToolkitOffline, TOOLKIT_DRAFT_KEY } from "@/lib/teacher-toolkit";
-import { themePresets, rainbowAccents } from "@/data/themes";
-import type { Locale } from "@/types/app";
 
 export function TeacherToolkit() {
-  const [locale, setLocale] = useState<Locale>("en");
+  const portal = usePortalSettings(); const { locale } = portal;
   const [settings, setSettings] = useState<ToolkitSettings>(defaultToolkitSettings);
   const [kind, setKind] = useState<ResourceKind>("lesson");
   const [edits, setEdits] = useState<Record<string, string>>({});
@@ -35,12 +36,6 @@ export function TeacherToolkit() {
       setSettings(draft.settings); setKind(draft.kind); setEdits(draft.edits);
       const requestedUnit = new URLSearchParams(window.location.search).get('unit');
       if (toolkitUnits.some(unit => unit.id === requestedUnit)) setSettings({ ...draft.settings, unitId: requestedUnit!, title: '', objective: '' });
-      const lang = localStorage.getItem("khmerone-locale");
-      if (lang === "km" || lang === "en") setLocale(lang);
-      const theme = localStorage.getItem("khmerone-theme-v3");
-      const accent = localStorage.getItem("khmerone-accent-v2");
-      if (themePresets.some((item) => item.id === theme)) window.document.documentElement.dataset.theme = theme!;
-      if (rainbowAccents.some((item) => item.id === accent)) window.document.documentElement.dataset.accent = accent!;
     } catch { setSaveState("error"); }
     setReady(true);
     if ("serviceWorker" in navigator) {
@@ -52,11 +47,6 @@ export function TeacherToolkit() {
     return () => { mounted.current = false; };
   }, []);
 
-  useEffect(() => {
-    if (!ready) return;
-    window.document.documentElement.lang = locale;
-    try { localStorage.setItem("khmerone-locale", locale); } catch { /* Session language still works. */ }
-  }, [locale, ready]);
 
   useEffect(() => {
     if (!ready) return;
@@ -90,12 +80,8 @@ export function TeacherToolkit() {
     catch (error) { if (mounted.current) setOfflineState(error instanceof Error && error.message === "unsupported" ? "unsupported" : "error"); }
   };
 
-  return <div className={`toolkit-shell ${locale === "km" ? "khmer" : "english"}`}>
-    <header className="toolkit-header wrap">
-      <a href="/" className="toolkit-home"><BookOpenText size={24} aria-hidden="true" /><span>{t.home}<small>{t.name}</small></span></a>
-      <div className="toolkit-header-controls"><a href="/search">{locale === "en" ? "Search" : "ស្វែងរក"}</a><div id="background-audio-controls" className="audio-header-slot" /><div className="toolkit-language" role="group" aria-label={locale === "km" ? "ភាសា" : "Language"}>{(["km", "en"] as Locale[]).map((lang) => <button type="button" key={lang} aria-pressed={locale === lang} onClick={() => { setLocale(lang); setEditing(false); }}><Languages size={15} aria-hidden="true" />{lang.toUpperCase()}</button>)}</div></div>
-    </header>
-    <main className="toolkit-main wrap">
+  return <><PortalHeader settings={portal} tool/><div className={`toolkit-shell ${locale === "km" ? "khmer" : "english"}`}>
+    <main id="main" className="toolkit-main wrap">
       <section className="toolkit-intro" aria-labelledby="toolkit-title"><span className="toolkit-kicker">{t.name}</span><h1 id="toolkit-title">{t.tagline}</h1><p>{t.intro}</p></section>
       <div className="toolkit-workspace">
         <aside className="toolkit-setup" aria-labelledby="toolkit-setup-title">
@@ -128,5 +114,5 @@ export function TeacherToolkit() {
       </div>
       <footer className="toolkit-footer"><p>{t.starterNote}</p><a href="/">{t.home}</a></footer>
     </main>
-  </div>;
+  </div></>;
 }

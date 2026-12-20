@@ -1,22 +1,14 @@
 "use client";
+import { PortalHeader } from '@/components/PortalHeader';
+import { usePortalSettings } from '@/hooks/usePortalSettings';
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ArrowLeft, ArrowUpRight, Binary, Check, Code2, Copy, Cpu, Languages, Lightbulb, RotateCcw } from "lucide-react";
+
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowUpRight, Binary, Check, Code2, Copy, Cpu, Lightbulb, RotateCcw } from "lucide-react";
 import { codingLessons, gateLessons, languageIds, type ProgrammingId } from "@/data/computerEngineering";
 import { engineeringCopy } from "@/locales/computerEngineering";
 import { evaluateGate, gateIds, tokenizeCode, truthTable, type Bit, type GateId } from "@/lib/digital-logic";
 import { apps } from "@/data/apps";
-import type { Locale } from "@/types/app";
-
-function readLocale(): Locale {
-  try { return localStorage.getItem("khmerone-locale") === "km" ? "km" : "en"; } catch { return "en"; }
-}
-function subscribeLocale(callback: () => void) {
-  window.addEventListener("storage", callback);
-  window.addEventListener("khmerone-locale-change", callback);
-  return () => { window.removeEventListener("storage", callback); window.removeEventListener("khmerone-locale-change", callback); };
-}
-const serverLocale = (): Locale => "en";
 
 function GateDiagram({ gate, a, b, output }: { gate: GateId; a: Bit; b: Bit; output: Bit }) {
   const inversion = gate === "NOT" || gate === "NAND";
@@ -38,9 +30,7 @@ function GateDiagram({ gate, a, b, output }: { gate: GateId; a: Bit; b: Bit; out
 }
 
 export function ComputerEngineeringLab() {
-  const storedLocale = useSyncExternalStore(subscribeLocale, readLocale, serverLocale);
-  const [sessionLocale, setSessionLocale] = useState<Locale | null>(null);
-  const locale = sessionLocale ?? storedLocale;
+  const portal = usePortalSettings(); const { locale } = portal;
   const [section, setSection] = useState<"logic" | "programming">("logic");
   const [gate, setGate] = useState<GateId>("AND");
   const [a, setA] = useState<Bit>(0);
@@ -67,18 +57,12 @@ export function ComputerEngineeringLab() {
       setGate(selectedGate as GateId); setSection('logic');
     } else if (languageIds.includes(selectedLanguage as ProgrammingId)) { setLanguage(selectedLanguage as ProgrammingId); setSection('programming'); }
   }, []);
-  useEffect(() => { document.documentElement.lang = locale; }, [locale]);
   useEffect(() => {
     if (copyState !== "copied") return;
     const timer = window.setTimeout(() => setCopyState("idle"), 2500);
     return () => window.clearTimeout(timer);
   }, [copyState]);
 
-  function changeLocale(next: Locale) {
-    try { localStorage.setItem("khmerone-locale", next); setSessionLocale(null); }
-    catch { setSessionLocale(next); }
-    window.dispatchEvent(new Event("khmerone-locale-change"));
-  }
   async function copyCode() {
     try { await navigator.clipboard.writeText(coding.code); setCopyState("copied"); }
     catch {
@@ -91,13 +75,8 @@ export function ComputerEngineeringLab() {
   }
   function selectLanguage(next: ProgrammingId) { setLanguage(next); setCopyState("idle"); }
 
-  return <div className="ce-shell" lang={locale}>
-    <a href="#ce-main" className="ce-skip">{t.back}</a>
-    <header className="ce-header">
-      <a href="/" className="ce-brand"><Cpu size={25} aria-hidden="true" /><span>{t.home}<small>{t.name}</small></span></a>
-      <div className="ce-header-actions"><a href="/search">{locale === 'en' ? 'Search' : 'ស្វែងរក'}</a><div id="background-audio-controls" className="audio-header-slot" /><div className="ce-language" role="group" aria-label={t.language}>{(["km", "en"] as Locale[]).map((lang) => <button type="button" key={lang} onClick={() => changeLocale(lang)} aria-pressed={locale === lang}><Languages size={15} aria-hidden="true" />{lang.toUpperCase()}</button>)}</div></div>
-    </header>
-    <main id="ce-main" className="ce-main">
+  return <><PortalHeader settings={portal} tool/><div className="ce-shell" lang={locale}>
+    <main id="main" className="ce-main">
       <section className="ce-hero" aria-labelledby="ce-title">
         <div><span className="ce-eyebrow">{t.kicker}</span><h1 id="ce-title">{t.title}</h1><p>{t.intro}</p><span className="ce-learning-pill"><Binary size={17} aria-hidden="true" />{t.objectives}</span></div>
         <div className="ce-hero-art" aria-hidden="true"><div className="ce-bit">0</div><span>→</span><Cpu size={56} strokeWidth={1.25} /><span>→</span><div className="ce-bit active">1</div></div>
@@ -136,5 +115,5 @@ export function ComputerEngineeringLab() {
       </section>}
       <footer className="ce-footer"><p>{t.footer}</p><div><a href="/"><ArrowLeft size={17} aria-hidden="true" />{t.home}</a>{labApp?.url && <a href={labApp.url} target="_blank" rel="noopener noreferrer">{t.next}<ArrowUpRight size={17} aria-hidden="true" /></a>}</div></footer>
     </main>
-  </div>;
+  </div></>;
 }
