@@ -182,20 +182,24 @@
 :root:is([data-low-data=true],[data-motion=reduce]) *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.site-shell>.gw-rail,.site-shell>.gw-dock,.gw-photo,.gw-modes{display:none!important}.site-shell:has(.gw-rail){padding:0!important}}
-/* A sunrise behind the directory. Its zero-height anchor follows the search bar on phones. */
-.directory-workspace:has(.gw-solar-field){isolation:isolate}
-.gw-solar-field{position:relative;display:block;height:0;flex:none;z-index:-1;pointer-events:none;--rise:clamp(88px,8vw,124px)}
-.gw-solar-field::before,.gw-sun{content:"";position:absolute;left:51%;top:var(--rise);transform:translate(-50%,-50%);aspect-ratio:1}
-.gw-solar-field::before{width:110%;aspect-ratio:2.8;background:radial-gradient(ellipse,#ffad40a6 0%,#f3541359 24%,#98184636 46%,transparent 72%)}
-.gw-sun{width:calc(var(--rise) * 2.6);background:center/contain no-repeat url(/gateway/sun.webp);mask-image:radial-gradient(circle at 48.3% 48.3%,black 49%,transparent 69%)}
+/* Keep the corona fixed behind the homepage, centered in the space beside the rail. */
+.directory-release:has(>.gw-solar-field) :is(.everyday-home-collection,.directory-collections,.directory-mission,.directory-footer,.directory-help){
+ background:color-mix(in srgb,var(--canvas) 91%,transparent);border-radius:16px;padding:clamp(14px,2vw,26px)
+}
+.directory-release:has(>.gw-solar-field) .directory-help{margin-block:12px}
+.site-shell.directory-release>.gw-solar-field{position:fixed;inset:0 0 0 var(--rail);display:grid;place-items:center;overflow:hidden;z-index:-1;pointer-events:none;--diameter:min(73vw,118svh)}
+.gw-solar-field::before,.gw-sun{position:absolute;left:52%;top:53%;transform:translate(-50%,-50%);aspect-ratio:1}
+.gw-solar-field::before{content:"";width:calc(var(--diameter) * 1.45);background:radial-gradient(circle,#ffc150 0%,#fc611594 23%,#c7332740 36%,transparent 67%)}
+.gw-sun{width:var(--diameter);background:center/contain no-repeat url(/gateway/sun.webp);mask-image:radial-gradient(circle at 48.3% 48.3%,black 48%,transparent 68%)}
 .gw-sun canvas{display:block;width:100%;height:100%}
-.gw-solar-field + .category-browser .category-browser-heading{min-height:clamp(88px,8vw,124px)}
+.directory-release:has(>.gw-solar-field) .category-browser .category-browser-heading{min-height:clamp(96px,9vw,144px)}
+.directory-release:has(>.gw-solar-field) .category-browser .category-grid{gap:clamp(14px,1.6vw,26px)}
+.directory-release:has(>.gw-solar-field) .category-browser .category-browser-heading h2{padding:6px 10px;background:var(--canvas);border-radius:10px}
+.directory-release:has(>.gw-solar-field) .category-browser .category-all{background:var(--surface-strong)}
 @media(max-width:999px){
-.gw-solar-field{--rise:78px}
-.gw-solar-field + .category-browser .category-browser-heading{min-height:78px;align-items:flex-start}
-.gw-solar-field::before{width:148%;aspect-ratio:2}
-.gw-solar-field + .category-browser .category-browser-heading h2{padding:6px 4px;background:var(--canvas);border-radius:8px}
-.gw-solar-field + .category-browser .category-all{background:var(--surface-strong)}
+.site-shell.directory-release>.gw-solar-field{left:0;--diameter:min(122vw,114svh)}
+.directory-release:has(>.gw-solar-field) .category-browser .category-browser-heading{min-height:92px;align-items:flex-start}
+.directory-release:has(>.gw-solar-field) .category-browser .category-browser-heading h2{padding:6px 4px}
 .site-shell [data-page=home] .directory-intro :is(h1,p){text-shadow:0 2px 5px #02071b}
 .site-shell [data-page=home] .directory-intro p{background:linear-gradient(90deg,#090f2a88,transparent)}
 }
@@ -208,4 +212,4 @@
 :root:not([data-theme=light],[data-theme=sepia]) .gw-logo:before{mix-blend-mode:screen}
 .site-shell .directory-results-head h1,.personal-main .personal-hero h1,.everyday-main .everyday-intro h1,.site-shell .compact-tool-card h3{font-weight:720}
 @media(max-width:759px){:root[data-low-data=true] .site-shell :is(.gw-list,.gw-search-results) .compact-tool-card{display:flex}}
-@media print{.gw-solar-field{display:none}}
+@media print{.site-shell.directory-release>.gw-solar-field{display:none}}
