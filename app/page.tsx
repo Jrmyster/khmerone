@@ -60,12 +60,13 @@ export default function Home() {
     const next = { ...filters, ...patch }; setFilters(next); setView(nextView);
     const params = new URLSearchParams(directoryQuery(next));
     if (nextView !== 'home') params.set('view', nextView);
+    if (nextView === 'content' && view === 'content') { const kind = new URLSearchParams(location.search).get('kind'); if (kind) params.set('kind', kind); }
     window.history[replace ? 'replaceState' : 'pushState'](window.history.state, '', '/' + (params.size ? '?' + params : '') + (nextView === 'tools' ? '#directory' : nextView === 'collections' ? '#collections' : ''));
     if (focus) { setFiltersOpen(false); requestAnimationFrame(() => { resultsHeading.current?.focus({preventScroll:true}); window.scrollTo({top:0, behavior:'instant'}); }); }
   };
   const reset = () => update({ ...initialFilters, shared: [] }, true);
-  const browse = () => update({ ...initialFilters, shared: [] }, false, false, 'home');
-  const switchSearch = (nextView: 'tools' | 'content') => update({ ...initialFilters, q: filters.q }, false, false, nextView);
+  const browse = () => { update({ ...initialFilters, shared: [] }, false, false, 'home'); requestAnimationFrame(()=>{ document.getElementById('category-browser-title')?.focus({preventScroll:true}); window.scrollTo({top:0,behavior:'instant'}); }); };
+  const switchSearch = (nextView: 'tools' | 'content') => { if (view !== nextView) update({ saved:false, shared:[] }, false, false, nextView); };
   const labels: Record<string, string> = { student: en ? 'Students' : 'សិស្ស', teacher: en ? 'Teachers' : 'គ្រូ', family: en ? 'Families' : 'គ្រួសារ', girls: en ? 'Girls & young women' : 'ក្មេងស្រី និងស្ត្រីវ័យក្មេង', km:'ខ្មែរ', en:'English', simulation:en ? 'Simulation' : 'ការក្លែងធ្វើ' };
   const activeFilters = (['audience','grade','language','connection','format'] as const).filter(key => filters[key] !== 'all');
   const storeSaved = (list: string[]) => {

@@ -12,6 +12,9 @@ export function safeDirectoryHref(href: unknown): href is string {
   if (typeof href !== 'string' || !href.startsWith('/') || href.startsWith('//') || href.includes('\\')) return false;
   try { const u = new URL(href, 'https://directory.invalid'); return u.origin === 'https://directory.invalid' && (u.pathname === '/' || u.pathname === '/search'); } catch { return false; }
 }
+export function navigationPath(path: string) {
+  return path === '/engine-lab.html' ? '/engine-lab' : path;
+}
 export const returnKey = 'khmerone-directory-return-v1';
 export type DirectoryReturn = { href: string; destination: string; scroll: number; focusId?: string };
 export function rememberDirectoryReturn(destination: string, focusId?: string) {
@@ -19,13 +22,13 @@ export function rememberDirectoryReturn(destination: string, focusId?: string) {
     const target = new URL(destination, location.origin);
     const href = location.pathname + location.search + location.hash;
     if (target.origin !== location.origin || !safeDirectoryHref(href)) return;
-    sessionStorage.setItem(returnKey, JSON.stringify({ href, destination: target.pathname, scroll: window.scrollY, focusId }));
+    sessionStorage.setItem(returnKey, JSON.stringify({ href, destination: navigationPath(target.pathname), scroll: window.scrollY, focusId }));
   } catch { /* Browser back remains available. */ }
 }
 export function readDirectoryReturn(): DirectoryReturn | null {
   try {
     const value = JSON.parse(sessionStorage.getItem(returnKey) || 'null');
-    if (value && value.destination === location.pathname && safeDirectoryHref(value.href) && Number.isFinite(value.scroll) && value.scroll >= 0) return value;
+    if (value && navigationPath(value.destination) === navigationPath(location.pathname) && safeDirectoryHref(value.href) && Number.isFinite(value.scroll) && value.scroll >= 0) return value;
   } catch { /* No stored context. */ }
   return null;
 }

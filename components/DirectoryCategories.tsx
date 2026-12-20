@@ -8,7 +8,7 @@ import { directoryMeta } from "@/lib/directory";
 
 const icons = { language: BookOpenText, lab: Cpu, school: GraduationCap, finance: Coins, health: HeartPulse, community: Globe2 };
 
-export function DirectoryCategories({ apps, locale, selected, onSelect }: {
+export function DirectoryCategories({ apps, locale, onSelect }: {
   apps: AppEntry[];
   locale: Locale;
   selected: DirectorySelection;
@@ -17,8 +17,8 @@ export function DirectoryCategories({ apps, locale, selected, onSelect }: {
   const countLabel = (count: number) => `${count} ${locale === "km" ? "កម្មវិធី" : count === 1 ? "app" : "apps"}`;
   return <div className="category-browser" id="app-categories">
     <div className="category-browser-heading">
-      <div><h2 id="category-browser-title">{locale === "en" ? "Browse categories" : "រកមើលតាមប្រភេទ"}</h2></div>
-      <button type="button" className={`category-all ${selected === "all" ? "active" : ""}`} aria-pressed={selected === "all"} aria-controls="directory-results" onClick={() => onSelect("all")}>
+      <div><h2 id="category-browser-title" tabIndex={-1}>{locale === "en" ? "Browse categories" : "រកមើលតាមប្រភេទ"}</h2></div>
+      <button type="button" className="category-all" onClick={() => onSelect("all")}>
         <LayoutGrid size={19} aria-hidden="true" />{locale === "en" ? "All apps" : "កម្មវិធីទាំងអស់"}<span>{apps.length}</span>
       </button>
     </div>
@@ -26,7 +26,7 @@ export function DirectoryCategories({ apps, locale, selected, onSelect }: {
       {directoryCategories.map(category => {
         const Icon = icons[category.icon];
         const count = apps.filter(app => directoryMeta(app).categories.includes(category.id)).length;
-        return <button type="button" key={category.id} className={`category-tile ${selected === category.id ? "active" : ""}`} aria-pressed={selected === category.id} aria-controls="directory-results" onClick={() => onSelect(category.id)}>
+        return <button type="button" key={category.id} className="category-tile" onClick={() => onSelect(category.id)}>
           <span className="category-tile-top"><Icon size={23} aria-hidden="true" /><span className="category-total">{countLabel(count)}</span></span>
           <strong>{category.label[locale]}</strong>
         </button>;

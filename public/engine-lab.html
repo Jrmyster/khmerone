@@ -1519,7 +1519,7 @@
         const back=document.getElementById("directory-return"), label=document.getElementById("return-label");
         try {
           const r=JSON.parse(sessionStorage.getItem("khmerone-directory-return-v1")||"null");
-          if(r && r.destination===location.pathname && typeof r.href==="string" && r.href.startsWith("/") && !r.href.startsWith("//") && !r.href.includes("\\") && new URL(r.href,location.origin).origin===location.origin && ["/","/search"].includes(new URL(r.href,location.origin).pathname)){
+          if(r && ["/engine-lab","/engine-lab.html"].includes(r.destination) && ["/engine-lab","/engine-lab.html"].includes(location.pathname) && typeof r.href==="string" && r.href.startsWith("/") && !r.href.startsWith("//") && !r.href.includes("\\") && new URL(r.href,location.origin).origin===location.origin && ["/","/search"].includes(new URL(r.href,location.origin).pathname)){
             back.href=r.href; label.dataset.navEn="Back to your results"; label.dataset.navKm="ត្រឡប់ទៅលទ្ធផលរបស់អ្នក";
             back.onclick=()=>{try{sessionStorage.setItem("khmerone-directory-return-v1:pending","1");}catch{}};
           }
