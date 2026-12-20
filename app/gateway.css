@@ -193,10 +193,10 @@
 .gw-sun{width:var(--diameter)}
 .gw-sun::before{content:"";position:absolute;inset:0;background:center/contain no-repeat url(/gateway/sun.webp);mask-image:radial-gradient(circle at 48.3% 48.3%,black 48%,transparent 68%)}
 .gw-sun canvas{position:absolute;display:block;width:136%;height:136%;left:-19.7%;top:-19.7%}
-:root[data-gateway-ready=true][data-low-data=false] .directory-release:has(>.gw-solar-field) [data-page=home] .category-tile{background:#12173024;text-shadow:0 1px 5px #040719}
-.directory-release:has(>.gw-solar-field) [data-page=home] .category-tile .gw-photo{opacity:.8}
-.directory-release:has(>.gw-solar-field) :is(.everyday-home-collection,.directory-collections){background:color-mix(in srgb,var(--canvas) 78%,transparent)}
-.directory-release:has(>.gw-solar-field) :is(.everyday-home-collection nav a,.learning-collection-grid article){background:color-mix(in srgb,var(--surface-strong) 70%,transparent)}
+:root[data-gateway-ready=true][data-low-data=false] .directory-release:has(>.gw-solar-field) [data-page=home] .category-tile{background:#1217301c;text-shadow:0 1px 5px #040719,0 2px 8px #040719}
+.directory-release:has(>.gw-solar-field) [data-page=home] .category-tile .gw-photo{opacity:.72}
+.directory-release:has(>.gw-solar-field) :is(.everyday-home-collection,.directory-collections){background:color-mix(in srgb,var(--canvas) 72%,transparent)}
+.directory-release:has(>.gw-solar-field) :is(.everyday-home-collection nav a,.learning-collection-grid article){background:color-mix(in srgb,var(--surface-strong) 63%,transparent)}
 .directory-release:has(>.gw-solar-field) .category-browser .category-browser-heading{min-height:clamp(96px,9vw,144px)}
 .directory-release:has(>.gw-solar-field) .category-browser .category-grid{gap:clamp(14px,1.6vw,26px)}
 .directory-release:has(>.gw-solar-field) .category-browser .category-browser-heading h2{padding:6px 10px;background:var(--canvas);border-radius:10px}
