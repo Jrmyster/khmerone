@@ -1,7 +1,7 @@
 // Copy approved, pinned OCR runtime and models to our own asset origin only.
 import {mkdir,copyFile,writeFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
-import {dirname,join,resolve} from 'node:path';
+import {dirname,join} from 'node:path';
 const require=createRequire(import.meta.url);
 const t=dirname(require.resolve('tesseract.js/package.json'));
 const core=dirname(createRequire(join(t,'package.json')).resolve('tesseract.js-core/package.json'));

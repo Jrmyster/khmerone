@@ -1,7 +1,7 @@
 'use client';
 import {useState} from 'react';
 import {pageSelection} from '@/lib/everyday';
-import {download,Notice,Panel,limitPdf,fileLabel,type T} from './shared';
+import {download,Notice,Panel,limitPdf,fileLabel,sizeLabel,type T} from './shared';
 type Item={id:string;file:File;pages:number;range:string;rotation:number};
 export function PdfOrganizer({t}:{t:T}){
  const [items,setItems]=useState<Item[]>([]),[busy,setBusy]=useState(false),[error,setError]=useState(''),[output,setOutput]=useState<{blob:Blob;pages:number}|null>(null);
@@ -33,7 +33,7 @@ export function PdfOrganizer({t}:{t:T}){
  <button className="primary" disabled={busy||!items.length} onClick={()=>void build()}>{t('Create PDF','បង្កើត PDF')}</button>
  {busy&&<Notice>{t('Processing locally…','កំពុងដំណើរការក្នុងឧបករណ៍…')}</Notice>}
  {error&&<Notice error>{error==='range'?t('Invalid page range. Use existing page numbers, such as 1,3-5.','ចន្លោះទំព័រមិនត្រឹមត្រូវ។ ប្រើលេខទំព័រដែលមាន ដូចជា 1,3-5។'):error==='files'?t('Some PDFs were skipped: encrypted, unreadable or over the file/page limit.','បានរំលង PDF ខ្លះ៖ មានការអ៊ិនគ្រីប អានមិនបាន ឬលើសចំនួនឯកសារ/ទំព័រ។'):error==='pages'?t('Choose no more than 300 output pages.','ជ្រើសទំព័រលទ្ធផលមិនលើស ៣០០។'):t('Could not process these files. Try a smaller unencrypted PDF.','មិនអាចដំណើរការឯកសារ។ សាក PDF តូចជាង ដែលមិនអ៊ិនគ្រីប។')}</Notice>}
- {output&&<><Notice>{t('PDF ready','PDF រួចរាល់')} · {output.pages} {t('pages','ទំព័រ')} · {fileLabel('',output.blob.size)}</Notice><button className="primary" onClick={()=>download(output.blob,'khmer-one-organized.pdf')}>{t('Download PDF','ទាញយក PDF')}</button></>}
+ {output&&<><Notice>{t('PDF ready','PDF រួចរាល់')} · {output.pages} {t('pages','ទំព័រ')} · {sizeLabel(output.blob.size)}</Notice><button className="primary" onClick={()=>download(output.blob,'khmer-one-organized.pdf')}>{t('Download PDF','ទាញយក PDF')}</button></>}
  <p>{t('Password-protected PDFs are not supported. New PDFs may not preserve signatures, interactive forms, attachments or bookmarks. Keep the original and verify your output.','មិនគាំទ្រ PDF ការពារដោយពាក្យសម្ងាត់។ PDF ថ្មីអាចមិនរក្សាហត្ថលេខា បែបបទអន្តរកម្ម ឯកសារភ្ជាប់ ឬចំណាំ។ រក្សាឯកសារដើម ហើយពិនិត្យលទ្ធផល។')}</p><a href="https://github.com/Hopding/pdf-lib" target="_blank" rel="noreferrer">PDF-Lib</a>
  </Panel></div>;
 }
