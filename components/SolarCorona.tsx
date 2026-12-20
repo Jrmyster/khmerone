@@ -165,10 +165,30 @@ function prominence(ctx:CanvasRenderingContext2D,time:number,index:number) {
 }
 
 export function SolarCorona({still}:{still:boolean}){
+  const sky=useRef<HTMLSpanElement>(null);
+  // Align the fixed sky with the initial gap between the banner and the cards.
+  // Only layout changes trigger measurement, so scrolling leaves the sky still.
+  useEffect(()=>{
+    const field=sky.current;
+    const heading=document.querySelector('.category-browser-heading');
+    if(!field||!heading)return;
+    const place=()=>{
+      const box=heading.getBoundingClientRect();
+      const gap=parseFloat(getComputedStyle(heading).paddingBottom);
+      const center=box.bottom+window.scrollY-(gap||box.height)/2;
+      field.style.setProperty('--orbit',Math.round(center)+'px');
+    };
+    place();
+    const observer=new ResizeObserver(place);
+    observer.observe(heading);
+    document.querySelectorAll('.directory-intro,.directory-search,.portal-bar').forEach(el=>observer.observe(el));
+    return ()=>observer.disconnect();
+  },[]);
   const canvas=useRef<HTMLCanvasElement>(null);
   useEffect(()=>{
     const surface=canvas.current,ctx=surface?.getContext('2d');
     if(!surface||!ctx||still)return;
+    ctx.setTransform(.5,0,0,.5,0,0);
     const motion=matchMedia('(prefers-reduced-motion: reduce)');
     let visible=false,timer=0,elapsed=0,last=0;
     let plasma:ReturnType<typeof convection>;
@@ -204,5 +224,14 @@ export function SolarCorona({still}:{still:boolean}){
       document.removeEventListener('visibilitychange',sync);
     };
   },[still]);
-  return <span className="gw-solar-field" aria-hidden="true"><span className="gw-sun"><canvas ref={canvas} width="640" height="640"/></span></span>;
+  return <span ref={sky} className="gw-solar-field" aria-hidden="true">
+    <span className="gw-galaxy"/>
+    <span className="gw-sun"><canvas ref={canvas} width="320" height="320"/></span>
+    <span className="gw-starlight">
+      {Array.from({length:40},(_,i)=><i key={i} style={{
+        left:((i*37+7)%100)+'%',top:((i*i*11+i*23+13)%97)+'%',
+        animationDelay:-(i%13)*.37+'s',animationDuration:(3+i%5*.7)+'s'
+      }}/>)}
+    </span>
+  </span>;
 }
