@@ -23,7 +23,7 @@ function readableStrings(source) {
     if (ts.isStringLiteralLike(node)) {
       const parent = node.parent;
       if (ts.isJsxAttribute(parent) && ['title', 'alt', 'placeholder', 'aria-label'].includes(propertyName(parent))) strings.push(node.text);
-      if (ts.isCallExpression(parent) && ts.isIdentifier(parent.expression) && (['tr', 'bi', 'text', 'choose'].includes(parent.expression.text) || (source.fileName.includes('/components/phase2/') && parent.expression.text === 't'))) strings.push(node.text);
+      if (ts.isCallExpression(parent) && ts.isIdentifier(parent.expression) && (['tr', 'bi', 'text', 'choose'].includes(parent.expression.text) || ((source.fileName.includes('/components/phase2/') || source.fileName.includes('/components/phase5/')) && parent.expression.text === 't'))) strings.push(node.text);
       if (ts.isPropertyAssignment(parent) && parent.initializer === node) {
         let localized = false;
         for (let ancestor = parent; ancestor; ancestor = ancestor.parent) if (ts.isPropertyAssignment(ancestor) && ['en', 'km'].includes(propertyName(ancestor))) localized = true;
