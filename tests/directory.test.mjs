@@ -15,8 +15,8 @@ const outfile = join(temp, 'catalog.mjs');
 await build({stdin:{contents:"export * from './lib/directory'; export * from './lib/directory-categories'; export {apps} from './data/apps';",resolveDir:process.cwd()},bundle:true,platform:'node',format:'esm',outfile});
 const {apps, directoryCategories, directoryCategoryFor, directoryMeta, initialFilters, filterDirectory, parseDirectoryState, directoryQuery, parseSavedTools, collections} = await import(pathToFileURL(outfile).href);
 const ids=apps.map(a=>a.id);
-test('all 49 production tools retain unique records and reachable category homes',()=>{
- assert.equal(apps.length,49);assert.equal(new Set(ids).size,49);
+test('all 55 catalog tools retain unique records and reachable category homes',()=>{
+ assert.equal(apps.length,55);assert.equal(new Set(ids).size,55);
  for(const a of apps){assert.ok(a.url);assert.ok(directoryCategories.some(c=>c.id===directoryCategoryFor(a)));assert.ok(filterDirectory(apps,{...initialFilters,category:directoryCategoryFor(a)},[]).some(x=>x.id===a.id));}
  assert.equal(apps.filter(a=>directoryMeta(a).external).length,15);
  for(const id of ['ministries','posts-and-telecommunications','interior','inspection','international-services','community-safety','government-services','social-support','typing-garden','learning-labs','eye-optics','virtual-microscope','brain-scan-explorer','body-works','phet-math','codap-evidence-lab']) assert.ok(ids.includes(id),id);
@@ -38,7 +38,7 @@ test('URL state round trips filters and shared collections; untrusted IDs and in
 });
 test('combined filters intersect; empty states are reversible and saved links contain only catalog IDs',()=>{
  assert.equal(filterDirectory(apps,{...initialFilters,q:'no-such-learning-tool',language:'km'},[]).length,0);
- assert.equal(filterDirectory(apps,initialFilters,[]).length,49);
+ assert.equal(filterDirectory(apps,initialFilters,[]).length,55);
  assert.deepEqual(filterDirectory(apps,{...initialFilters,saved:true},['teacher-toolkit']).map(a=>a.id),['teacher-toolkit']);
  assert.deepEqual(parseSavedTools(JSON.stringify({version:1,tools:['teacher-toolkit','unknown','teacher-toolkit']}),ids),['teacher-toolkit']);
  for(const raw of ['{','null','{}','[3]'])assert.throws(()=>parseSavedTools(raw,ids));

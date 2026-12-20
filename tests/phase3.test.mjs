@@ -13,8 +13,8 @@ const outfile=join(tmp,'phase3.mjs');
 await build({stdin:{contents:"export {apps} from './data/apps'; export * from './data/phase3'; export * from './lib/practice'; export {vocabulary,geographyQuestions,provinces} from './data/phase2/lessons';",resolveDir:process.cwd()},bundle:true,platform:'node',format:'esm',outfile});
 const {apps,practiceLessons,practiceHref,practiceId,questionOptions,readProgress,progressKey,vocabulary,geographyQuestions,provinces}=await import(pathToFileURL(outfile).href);
 test('exactly 49 existing apps and 49 distinct companion lessons, including 15 external listings',()=>{
- assert.equal(apps.length,49);assert.equal(practiceLessons.length,49);assert.equal(apps.filter(a=>a.url.startsWith('https://')).length,15);
- assert.deepEqual(practiceLessons.map(l=>l.id).sort(),apps.map(a=>a.id).sort());
+ assert.equal(apps.length,55);assert.equal(practiceLessons.length,49);assert.equal(apps.filter(a=>a.url.startsWith('https://')).length,15);
+ assert.deepEqual(practiceLessons.map(l=>l.id).sort(),apps.filter(a=>!a.url.startsWith("/everyday/")).map(a=>a.id).sort());
  assert.equal(new Set(practiceLessons.map(l=>l.title[0])).size,49);
 });
 test('all 49 activities have bilingual concepts, tasks, models, and 98 unique contextual questions',()=>{
@@ -35,7 +35,7 @@ test('answer display is deterministic, varied, and contains exactly one correct 
  }assert.equal(positions.size,3);
 });
 test('all internal app paths lead to the appropriate practice route, with separate eye activity',()=>{
- for(const a of apps.filter(a=>a.url.startsWith('/'))){const [path,hash]=a.url.split('#');assert.equal(practiceId(path,hash?'#'+hash:''),a.id);}
+ for(const a of apps.filter(a=>a.url.startsWith('/')&&!a.url.startsWith('/everyday/'))){const [path,hash]=a.url.split('#');assert.equal(practiceId(path,hash?'#'+hash:''),a.id);}
  assert.equal(practiceId('/practice/vocabulary-review'),null);assert.equal(practiceId('/'),null);
  assert.equal(practiceHref('eye-optics'),'/practice/eye-optics');assert.equal(practiceId('/ministries/education'),'ministries');
 });

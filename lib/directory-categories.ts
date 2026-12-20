@@ -23,6 +23,7 @@ const overrides: Record<string, DirectoryCategory> = {
   "learning-translation": "teaching-classroom",
   "learning-live-quiz": "teaching-classroom",
   "learning-exchange": "cambodia-community-services",
+  "pdf-tools": "work-money-skills",
   "teacher-toolkit": "teaching-classroom",
   "teacher-audio": "teaching-classroom",
   anatomykh: "science-math-computing",

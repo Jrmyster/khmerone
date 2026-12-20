@@ -23,7 +23,7 @@ function readableStrings(source) {
     if (ts.isStringLiteralLike(node)) {
       const parent = node.parent;
       if (ts.isJsxAttribute(parent) && ['title', 'alt', 'placeholder', 'aria-label'].includes(propertyName(parent))) strings.push(node.text);
-      if (ts.isCallExpression(parent) && ts.isIdentifier(parent.expression) && (['tr', 'bi', 'text', 'choose'].includes(parent.expression.text) || ((source.fileName.includes('/components/phase2/') || source.fileName.includes('/components/phase5/')) && parent.expression.text === 't'))) strings.push(node.text);
+      if (ts.isCallExpression(parent) && ts.isIdentifier(parent.expression) && (['tr', 'bi', 'text', 'choose'].includes(parent.expression.text) || ((source.fileName.includes('/components/phase2/') || source.fileName.includes('/components/phase5/') || source.fileName.includes('/components/phase6/')) && parent.expression.text === 't'))) strings.push(node.text);
       if (ts.isPropertyAssignment(parent) && parent.initializer === node) {
         let localized = false;
         for (let ancestor = parent; ancestor; ancestor = ancestor.parent) if (ts.isPropertyAssignment(ancestor) && ['en', 'km'].includes(propertyName(ancestor))) localized = true;
@@ -48,6 +48,10 @@ async function pageText(file, route, seen = new Set()) {
     if (!base) continue;
     const path = normalizedPath(resolve(base));
     if (!/\/(components|locales)\//.test(path) || /\/components\/ui\//.test(path)) continue;
+    if (path.includes('/components/phase6/')) {
+      const selected={'document-scanner':'DocumentScanner','pdf-tools':'PdfOrganizer','image-compressor':'ImageCompressor','khmer-keyboard':'KhmerKeyboard','qr-reader':'QrReader','khmer-calendar':'KhmerCalendar'}[route.split('/')[2]];
+      if (!['EverydayToolkit','shared',selected].some(c=>c&&path.endsWith('/'+c))) continue;
+    }
     if (path.includes('/components/learning/')) {
       const selected = toolComponents[route.split('/')[2]];
       if (!['LearningApp', 'common', selected].some(component => component && path.endsWith('/' + component))) continue;

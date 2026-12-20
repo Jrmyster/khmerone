@@ -50,3 +50,6 @@ next-env.d.ts
 /.dev.vars*
 /.learning-setup/
 *.tsbuildinfo
+
+/public/everyday-ocr-v7/
+/public/everyday/licenses.txt

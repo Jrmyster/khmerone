@@ -1,0 +1,46 @@
+.everyday-main{max-width:1120px;margin:0 auto;padding:16px 14px 48px;color:var(--text);line-height:1.65;min-width:0}
+.everyday-breadcrumb{display:flex;flex-wrap:wrap;gap:.35rem;font-size:.9rem;overflow-wrap:anywhere}
+.everyday-intro{padding:clamp(18px,4vw,36px) 0 13px}
+.everyday-intro h1{font-size:clamp(1.75rem,4vw,2.8rem);line-height:1.35;margin:0 0 .5rem;overflow-wrap:anywhere}
+.everyday-intro p{margin:0;font-size:1.06rem}
+.everyday-privacy,.everyday-notice{padding:12px 15px;border:1px solid var(--line);border-left:3px solid var(--accent-primary,#56c5ed);border-radius:12px;background:var(--surface);margin:10px 0;overflow-wrap:anywhere}
+.everyday-error{border-left-color:#e35c53}
+.everyday-workspace,.everyday-hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin:20px 0}
+.everyday-hub-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.everyday-panel{min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:clamp(14px,2.5vw,24px);box-shadow:0 8px 28px rgba(0,0,0,.10);overflow-wrap:anywhere}
+.everyday-panel h2,.everyday-related h2{font-size:1.25rem;margin:0 0 .8rem;line-height:1.45}
+.everyday-panel h3{font-size:1.02rem;margin:.75rem 0 .4rem}
+.everyday-panel p{margin:.65rem 0}
+.everyday-panel label{display:block;font-weight:600;margin:12px 0;min-width:0}
+.everyday-panel input:not([type="range"]),.everyday-panel select,.everyday-panel textarea{display:block;width:100%;min-width:0;max-width:100%;color:var(--text);background:var(--canvas);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font:inherit;line-height:1.6;margin:5px 0 0}
+.everyday-panel input[type="range"]{display:block;width:100%;min-height:42px;accent-color:var(--accent)}
+.everyday-panel input[type="file"]{font-size:.92rem}
+.everyday-panel textarea{resize:vertical}
+.everyday-panel button,.everyday-button,.everyday-related a,.everyday-home-collection a{border:1px solid var(--line);background:var(--canvas);color:var(--text);border-radius:9px;padding:10px 13px;min-height:44px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.45;overflow-wrap:anywhere}
+.everyday-panel button.primary,.everyday-button.primary{background:var(--accent-primary);color:var(--action-ink);border:1px solid var(--accent-primary,#14619b)}
+.everyday-panel button[aria-pressed="true"]{outline:2px solid var(--accent-primary,#3182ce);outline-offset:1px;background:var(--surface-strong);font-weight:800}
+.everyday-panel button:disabled{opacity:.48;cursor:not-allowed}
+.everyday-panel :focus-visible,.everyday-related :focus-visible,.everyday-home-collection :focus-visible{outline:3px solid var(--accent-primary,#3182ce);outline-offset:2px}
+.everyday-actions,.everyday-related nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.everyday-image{width:100%;max-height:265px;object-fit:contain;display:block;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.everyday-image.qr-preview{max-width:300px;margin:auto}
+.everyday-filename{overflow-wrap:anywhere}
+.everyday-pdf-list{padding:0;list-style:none;display:grid;gap:10px}
+.everyday-pdf-list li{border:1px solid var(--line);border-radius:12px;padding:12px}
+.everyday-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem;margin:1rem 0}
+.everyday-summary dt{font-weight:700}.everyday-summary dd{margin:0;overflow-wrap:anywhere}
+.everyday-keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:6px}
+.everyday-keys button{font-size:1.4rem;min-height:52px;padding:6px;line-height:1.4}
+.everyday-khmer-text{font-size:1.35rem!important;line-height:1.8!important}
+.everyday-key-group{border-top:1px solid var(--line);padding:8px 0}
+.everyday-calendar-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:15px 0}
+.everyday-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;margin:0 0 14px}
+.everyday-calendar-grid button{padding:4px 1px;font-size:.95rem;min-width:0}
+.everyday-calendar-grid span{font-size:.8rem}
+.everyday-calendar-grid .is-today{border-color:var(--accent-primary,#3182ce)}
+.everyday-lunar-result{font-size:1.35rem;font-weight:700;line-height:1.7}
+.everyday-main progress{width:100%}
+.everyday-related,.everyday-footer{margin-top:24px}
+.everyday-home-collection{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:14px;margin-top:15px}
+.everyday-home-collection h2{font-size:1.2rem;margin:0 0 8px}.everyday-home-collection nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+@media(max-width:720px){.everyday-workspace,.everyday-hub-grid{grid-template-columns:minmax(0,1fr)}.everyday-home-collection nav{grid-template-columns:repeat(2,minmax(0,1fr))}.everyday-main{padding-left:12px;padding-right:12px}.everyday-calendar-grid button{font-size:.86rem;min-height:43px}}
