@@ -1,5 +1,5 @@
 'use client';
-import {SolarCorona} from '@/components/SolarCorona';
+import {RasmeySky} from '@/components/RasmeySky';
 import {Artwork} from '@/components/Gateway';
 import {LayoutGrid,List,ScanText,FileText,ImageDown,Keyboard,QrCode,CalendarDays} from 'lucide-react';
 import {phaseSixApps} from '@/data/phase6/catalog';
@@ -108,7 +108,7 @@ export default function Home() {
     if (directoryMeta(app).connection === 'partial') return en ? 'Creating speech or translating requires the online service. Download generated audio or export/print your work before disconnecting.' : 'ការបង្កើតសំឡេង ឬបកប្រែត្រូវការអ៊ីនធឺណិត។ ទាញយកសំឡេង ឬបោះពុម្ពការងារមុនផ្ដាច់អ៊ីនធឺណិត។';
     return en ? 'Open with internet access. A listing does not include this site in Khmer One’s offline downloads. Check the destination’s own availability and permissions.' : 'បើកដោយមានអ៊ីនធឺណិត។ តំណនេះមិនបញ្ចូលគេហទំព័រនោះក្នុងការទាញយកក្រៅបណ្ដាញរបស់ខ្មែរវ័នទេ។';
   };
-  return <div className={`site-shell directory-release ${locale === 'km' ? 'khmer' : 'english'}`}>{view==="home" && settings.ready && !settings.lowData && !settings.contrast && <SolarCorona still={settings.reduce}/>}<PortalHeader settings={settings} view={view} saved={filters.saved}/>
+  return <div className={`site-shell directory-release ${locale === 'km' ? 'khmer' : 'english'}`}>{view==="home" && settings.ready && !settings.lowData && !settings.contrast && <RasmeySky/>}<PortalHeader settings={settings} view={view} saved={filters.saved}/>
     <main id="main" data-page={view}>
       {view !== 'collections' && <section id="directory" className="wrap directory-workspace" aria-label={en ? 'Tool directory' : 'បញ្ជីឧបករណ៍'}><span id="apps"/>
         <label className="directory-search"><Search aria-hidden="true" size={23}/><span className="sr-only">{en ? 'Search in English or Khmer' : 'ស្វែងរកជាខ្មែរ ឬអង់គ្លេស'}</span><input id="search-tools" ref={searchRef} type="search" maxLength={240} value={filters.q} placeholder={en ? 'Search tools, words or lessons…' : 'ស្វែងរកឧបករណ៍ ពាក្យ ឬមេរៀន…'} onChange={e => update({q:e.target.value}, false, true, view === 'content' ? 'content' : 'tools')}/>{filters.q && <button onClick={() => { update({q:''}, false, true, view === 'content' ? 'content' : 'tools'); searchRef.current?.focus(); }} aria-label={en ? 'Clear search' : 'លុបពាក្យស្វែងរក'}>×</button>}</label>
