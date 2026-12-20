@@ -107,3 +107,5 @@ body:has(.directory-release) .cosmic-jungle-background { opacity:.22; }
 .tool-practice-link{display:inline-flex;align-items:center;min-height:44px;color:var(--cyan);font-weight:650;text-decoration:underline;text-underline-offset:3px;align-self:flex-start;overflow-wrap:anywhere}
 .portal-return{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center}.portal-return .portal-practice{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 @media print{.tool-practice-link,.portal-practice{display:none!important}}
+
+.directory-course-callout{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;margin:12px 0 22px;border:1px solid var(--line,#91a3a5);border-radius:14px}.directory-course-callout p{margin:4px 0 0;line-height:1.6}.directory-course-callout a{max-width:100%;white-space:normal}

@@ -7,11 +7,14 @@ import {usePortalSettings} from '@/hooks/usePortalSettings';
 import {translate} from '@/components/phase2/ToolFrame';
 import type {Lesson,Pair} from '@/data/phase3/types';
 import type {LocalizedText} from '@/types/app';
+import {safeCourseReturn} from '@/lib/course-progress';
 import {progressKey,questionOptions,readProgress} from '@/lib/practice';
 
 type Tool={id:string;title:LocalizedText;url:string;external:boolean};
-export function PracticeLesson({lesson,tool}:{lesson:Lesson;tool:Tool}){
+export function PracticeLesson({lesson,tool,memberships}:{lesson:Lesson;tool:Tool;memberships:readonly {id:string;title:Pair}[]}){
  const settings=usePortalSettings(),{locale}=settings,t=translate(locale),p=(pair:Pair)=>pair[locale==='km'?1:0];
+ const [courseReturn,setCourseReturn]=useState<string|null>(null);
+ useEffect(()=>{const frame=requestAnimationFrame(()=>setCourseReturn(safeCourseReturn(new URLSearchParams(window.location.search).get("course"),memberships,lesson.id)));return()=>cancelAnimationFrame(frame);},[lesson.id,memberships]);
  const [model,setModel]=useState(false);
  const [answers,setAnswers]=useState<Record<number,number>>({});
  const [best,setBest]=useState<number|null>(null);
@@ -37,6 +40,7 @@ export function PracticeLesson({lesson,tool}:{lesson:Lesson;tool:Tool}){
  <PortalHeader settings={settings} tool/>
  <main className="wrap phase2-main practice-main" id="main" lang={locale}>
  <header className="phase2-intro practice-intro">
+   {courseReturn&&<p><a className="practice-tool-link" href={courseReturn}>← {t("Return to course step","ត្រឡប់ទៅជំហានវគ្គសិក្សា")}</a></p>}
    <a className="practice-tool-link" href={tool.url} {...(tool.external?{target:'_blank',rel:'noopener noreferrer'}:{})}>{tool.title[locale]} <ArrowUpRight size={17} aria-hidden="true"/></a>
    <h1>{p(lesson.title)}</h1>
    <p>{t('Guided practice · Learn, try, check your understanding','សកម្មភាពណែនាំ · រៀន សាកល្បង ពិនិត្យការយល់ដឹង')}</p>

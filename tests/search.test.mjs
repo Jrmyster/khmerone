@@ -14,8 +14,8 @@ const { build } = require('esbuild');
 const temporary = await mkdtemp(join(tmpdir(), 'khmerone-search-'));
 after(() => rm(temporary, { recursive: true, force: true }));
 const outfile = join(temporary, 'index.mjs');
-await build({ stdin: { contents: `export * from './data/siteSearch'; export * from './utils/search'; export {apps} from './data/apps'; export {learningTools,terms,stories} from './data/learning'; export {toolkitUnits} from './data/teacherToolkit';`, resolveDir: process.cwd() }, bundle: true, platform: 'node', format: 'esm', outfile });
-const { siteSearchDocuments: documents, searchSite, searchSiteApps, resourceSearchDocuments, searchAppCatalog, apps, learningTools, terms, stories, toolkitUnits } = await import(pathToFileURL(outfile).href);
+await build({ stdin: { contents: `export * from './data/siteSearch'; export * from './utils/search'; export {apps} from './data/apps'; export {learningTools,terms,stories} from './data/learning'; export {toolkitUnits} from './data/teacherToolkit'; export {courses} from './data/phase4';`, resolveDir: process.cwd() }, bundle: true, platform: 'node', format: 'esm', outfile });
+const { siteSearchDocuments: documents, searchSite, searchSiteApps, resourceSearchDocuments, searchAppCatalog, apps, learningTools, terms, stories, toolkitUnits, courses } = await import(pathToFileURL(outfile).href);
 
 test('English and Khmer search preserve vowels, ignore invisible spacing, and understand digits', () => {
   assert.equal(normalizeSearchText('កោសិកា'), normalizeSearchText('កោសិ\u200bកា'));
@@ -38,6 +38,7 @@ test('every catalog app, local page and public HTML page has a search destinatio
     const normalized = file.replace(/\\/g, '/');
     if (!/(^|\/)page\.tsx$/.test(normalized) || normalized.includes('[brandAlias]')) continue;
     if (normalized.includes('[tool]')) { for (const tool of learningTools) assert.ok(destinations.has('/learning/' + tool.id), tool.id); }
+    else if (normalized.includes('courses/[id]')) { for (const course of courses) assert.ok(destinations.has('/courses/' + course.id), course.id); }
     else if (normalized.includes('practice/[id]')) { for (const app of apps) assert.ok(destinations.has('/practice/' + app.id), app.id); }
     else if (normalized.includes('ministries/[slug]')) {
       for (const name of ['community','economy','people']) {

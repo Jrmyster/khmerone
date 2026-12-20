@@ -59,6 +59,7 @@ async function pageText(file, route, seen = new Set()) {
   return fields;
 }
 for (const file of (await readdir('app', { recursive: true })).map(normalizedPath).filter(file => /(^|\/)page\.tsx$/.test(file)).sort()) {
+  if (file.includes('courses/[id]')) continue; // Indexed individually below.
   if (file.includes('practice/[id]')) continue; // Indexed individually below.
   if (file.includes('[brandAlias]')) continue; // Aliases resolve to the already indexed home page.
   const route = '/' + file.replace(/(^|\/)page\.tsx$/, '');
@@ -96,6 +97,22 @@ for (const name of ['language','stem','life','community']) {
     ts.forEachChild(node, visitPractice);
   }
   visitPractice(source);
+}
+// Index each pathway's bilingual objectives, activities and final project.
+for (const name of ['language','science','teaching','work','health','community']) {
+  const source = await sourceFile(normalizedPath(resolve('data/phase4/'+name+'.ts')));
+  function visitCourse(node) {
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 'c') {
+      const [id,category,level,title,summary,objective,steps,project,criteria] = node.arguments;
+      if (!ts.isStringLiteral(id) || !ts.isArrayLiteralExpression(title)) throw new Error('Invalid course');
+      const fields = [];
+      function collect(node) { if (ts.isStringLiteralLike(node)) fields.push(node.text); ts.forEachChild(node, collect); }
+      for (const field of [title,summary,objective,steps,project,criteria]) collect(field);
+      pages.push({href:'/courses/'+id.text,title:title.elements[0].text+' · Learning pathway',fields:[...new Set(fields)]});
+    }
+    ts.forEachChild(node, visitCourse);
+  }
+  visitCourse(source);
 }
 for (const file of (await readdir('public', { recursive: true })).filter(file => file.endsWith('.html') && !file.includes('/vendor/') && !file.includes('/node_modules/')).sort()) {
   const html = await readFile('public/' + file, 'utf8');
