@@ -189,6 +189,7 @@
     "fields": [
       "←",
       "→",
+      "—",
       "Teacher Toolkit",
       ":",
       "STEM Dictionary",
@@ -509,6 +510,7 @@
     "fields": [
       "←",
       "→",
+      "—",
       "Teacher Toolkit",
       ":",
       "STEM Dictionary",
@@ -815,6 +817,336 @@
     ]
   },
   {
+    "href": "/everyday/market",
+    "title": "Market change",
+    "fields": [
+      "Market change",
+      "គណនាប្រាក់អាប់",
+      "Mix riel and dollars at an agreed rate and compare prices per unit.",
+      "គណនាប្រាក់អាប់ជារៀលនិងដុល្លារ តាមអត្រាដែលបានព្រមព្រៀង និងប្រៀបធៀបតម្លៃក្នុងមួយឯកតា។",
+      "market money calculator change currency"
+    ]
+  },
+  {
+    "href": "/everyday/cv",
+    "title": "CV & cover letter",
+    "fields": [
+      "CV & cover letter",
+      "ប្រវត្តិរូប និងលិខិតដាក់ពាក្យ",
+      "Make a printable application for a job in Khmer or English.",
+      "រៀបចំប្រវត្តិរូប និងលិខិតដាក់ពាក្យធ្វើការជាភាសាខ្មែរ ឬអង់គ្លេស។",
+      "job resume employment"
+    ]
+  },
+  {
+    "href": "/everyday/budget",
+    "title": "Household budget",
+    "fields": [
+      "Household budget",
+      "ថវិកាគ្រួសារ",
+      "Track income, costs and balances in two separate currencies.",
+      "កត់ត្រាចំណូល ចំណាយ និងប្រាក់នៅសល់ ដោយបែងចែកតាមរូបិយប័ណ្ណ។",
+      "ledger money USD riel"
+    ]
+  },
+  {
+    "href": "/everyday/scam",
+    "title": "Spot the scam",
+    "fields": [
+      "Spot the scam",
+      "ស្គាល់ការឆបោក",
+      "Practise safe choices with fictional payment, job and message examples.",
+      "ហាត់ជ្រើសរើសដោយសុវត្ថិភាព តាមរយៈឧទាហរណ៍ប្រឌិតអំពីការទូទាត់ ការងារ និងសារ។",
+      "digital safety phishing fraud"
+    ]
+  },
+  {
+    "href": "/everyday/repair",
+    "title": "Khmer text repair",
+    "fields": [
+      "Khmer text repair",
+      "សម្អាតអត្ថបទខ្មែរ",
+      "Compare Unicode and spacing corrections before copying a clean version.",
+      "ប្រៀបធៀបការកែយូនីកូដ និងចន្លោះ មុនចម្លងអត្ថបទថ្មី។",
+      "keyboard normalization writing"
+    ]
+  },
+  {
+    "href": "/everyday/math",
+    "title": "Everyday maths",
+    "fields": [
+      "Everyday maths",
+      "គណិតវិទ្យាប្រចាំថ្ងៃ",
+      "Solve shopping, cooking, travel and farming problems with worked answers.",
+      "ដោះស្រាយចំណោទអំពីការទិញទំនិញ ចម្អិនអាហារ ធ្វើដំណើរ និងកសិកម្ម ដោយមានវិធីដោះស្រាយ។",
+      "mathematics worksheet construction"
+    ]
+  },
+  {
+    "href": "/everyday/farm",
+    "title": "Rice field notebook",
+    "fields": [
+      "Rice field notebook",
+      "កំណត់ត្រាស្រែ",
+      "Keep a dated log of field work, varieties, observations and next steps.",
+      "កត់ត្រាការងារស្រែ ពូជស្រូវ ការសង្កេត និងការងារបន្ទាប់តាមកាលបរិច្ឆេទ។",
+      "agriculture rural crops"
+    ]
+  },
+  {
+    "href": "/everyday/land",
+    "title": "Land area estimator",
+    "fields": [
+      "Land area estimator",
+      "ប៉ាន់ស្មានផ្ទៃដី",
+      "Combine rectangles and triangles in metres to estimate hectares.",
+      "បូកផ្ទៃក្រឡាចតុកោណកែង និងត្រីកោណជាម៉ែត្រ ដើម្បីប៉ាន់ស្មានចំនួនហិកតា។",
+      "fields agriculture measurement"
+    ]
+  },
+  {
+    "href": "/everyday/costs",
+    "title": "Farm expenses",
+    "fields": [
+      "Farm expenses",
+      "ចំណាយកសិកម្ម",
+      "Track costs from seed to transport for each growing season.",
+      "កត់ត្រាចំណាយចាប់ពីគ្រាប់ពូជរហូតដល់ដឹកជញ្ជូនតាមរដូវ។",
+      "rice agriculture ledger"
+    ]
+  },
+  {
+    "href": "/everyday/harvest",
+    "title": "Harvest planner",
+    "fields": [
+      "Harvest planner",
+      "ផែនការប្រមូលផល",
+      "Estimate yield, sacks, sale value and break-even price before harvest.",
+      "ប៉ាន់ស្មានទិន្នផល ចំនួនបាវ តម្លៃលក់ និងតម្លៃរួចដើមមុនប្រមូលផល។",
+      "rice profits agriculture"
+    ]
+  },
+  {
+    "href": "/everyday/reading",
+    "title": "Read together",
+    "fields": [
+      "Read together",
+      "អានជាមួយគ្នា",
+      "Predict, read and retell short bilingual stories with a child.",
+      "ទាយ អាន និងនិទានរឿងខ្លីពីរភាសាឡើងវិញជាមួយកុមារ។",
+      "family literacy"
+    ]
+  },
+  {
+    "href": "/everyday/clinic",
+    "title": "Clinic visit planner",
+    "fields": [
+      "Clinic visit planner",
+      "ត្រៀមទៅពេទ្យ",
+      "Print appointment details and questions for a healthcare professional.",
+      "បោះពុម្ពព័ត៌មានណាត់ជួប និងសំណួរសម្រាប់បុគ្គលិកសុខាភិបាល។",
+      "family hospital"
+    ]
+  },
+  {
+    "href": "/everyday/class",
+    "title": "Classroom organiser",
+    "fields": [
+      "Classroom organiser",
+      "រៀបចំថ្នាក់រៀន",
+      "Take attendance, record marks and shuffle pupils into teams.",
+      "ពិនិត្យវត្តមាន កត់ពិន្ទុ និងបែងចែកសិស្សជាក្រុមដោយចៃដន្យ។",
+      "teacher attendance groups grades school"
+    ]
+  },
+  {
+    "href": "/everyday/family",
+    "title": "Family activity cards",
+    "fields": [
+      "Family activity cards",
+      "បណ្ណសកម្មភាពគ្រួសារ",
+      "Pick a screen-free activity, follow the steps and discuss what happened.",
+      "ជ្រើសសកម្មភាពមិនប្រើអេក្រង់ អនុវត្តតាមជំហាន និងពិភាក្សាពីលទ្ធផល។",
+      "parents games kids"
+    ]
+  },
+  {
+    "href": "/everyday/rice",
+    "title": "Healthy Rice",
+    "fields": [
+      "Healthy Rice",
+      "ស្រូវមានសុខភាពល្អ",
+      "Try Khmer voice search and narrated field guides. Confirm suspected issues with a local specialist.",
+      "សាកស្វែងរកដោយសំឡេងខ្មែរ និងស្តាប់មគ្គុទ្ទេសក៍។ ផ្ទៀងផ្ទាត់បញ្ហាជាមួយអ្នកជំនាញក្នុងតំបន់។",
+      "CADT"
+    ]
+  },
+  {
+    "href": "/everyday/weather",
+    "title": "MOWRAM Weather",
+    "fields": [
+      "MOWRAM Weather",
+      "អាកាសធាតុ",
+      "Select your province and check the forecast time before planning a trip.",
+      "ជ្រើសខេត្ត និងមើលពេលចេញការព្យាករណ៍ មុនរៀបចំដំណើរ។",
+      "MOWRAM"
+    ]
+  },
+  {
+    "href": "/everyday/alerts",
+    "title": "EWS1294",
+    "fields": [
+      "EWS1294",
+      "ប្រព័ន្ធប្រកាសអាសន្ន ១២៩៤",
+      "Read how telephone and SMS warnings work. Confirm local coverage with the provider.",
+      "អានពីការជូនដំណឹងតាមទូរស័ព្ទ និងសារខ្លី។ សួរអ្នកផ្តល់សេវាអំពីតំបន់គ្របដណ្ដប់។",
+      "People in Need"
+    ]
+  },
+  {
+    "href": "/everyday/dictionary",
+    "title": "Khmer Dictionary 2022",
+    "fields": [
+      "Khmer Dictionary 2022",
+      "វចនានុក្រមខ្មែរ ២០២២",
+      "Look up a Khmer word, compare meanings and use it in a sentence.",
+      "រកពាក្យខ្មែរ ប្រៀបធៀបន័យ និងយកទៅបង្កើតប្រយោគ។",
+      "Royal Academy of Cambodia"
+    ]
+  },
+  {
+    "href": "/everyday/books",
+    "title": "Let's Read",
+    "fields": [
+      "Let's Read",
+      "តោះអាន",
+      "Select Khmer and read a picture book together. Save books separately in the provider app.",
+      "ជ្រើសភាសាខ្មែរ ហើយអានសៀវភៅរូបភាពជាមួយគ្នា។ រក្សាទុកសៀវភៅក្នុងកម្មវិធីអ្នកផ្ដល់។",
+      "The Asia Foundation"
+    ]
+  },
+  {
+    "href": "/everyday/plp",
+    "title": "Primary Learning Platform",
+    "fields": [
+      "Primary Learning Platform",
+      "ថ្នាលបឋម",
+      "Select a grade and subject. Ask your school about access and textbook downloads.",
+      "ជ្រើសថ្នាក់ និងមុខវិជ្ជា។ សួរសាលាអំពីការចូលប្រើ និងការទាញយកសៀវភៅសិក្សា។",
+      "MoEYS"
+    ]
+  },
+  {
+    "href": "/everyday/sisters",
+    "title": "Sisters of Code",
+    "fields": [
+      "Sisters of Code",
+      "មេរៀនឌីជីថល Sisters of Code",
+      "Follow the EBC lesson link and try a beginner coding activity. Video uses data.",
+      "តាមតំណមេរៀន EBC ហើយសាកសរសេរកូដដំបូង។ វីដេអូប្រើទិន្នន័យ។",
+      "Sisters of Code"
+    ]
+  },
+  {
+    "href": "/everyday/skills",
+    "title": "National Skills Portal",
+    "fields": [
+      "National Skills Portal",
+      "ថ្នាលជាតិបណ្ដុះបណ្ដាលជំនាញ",
+      "Search for a course near home. Ask the institute about fees and dates before enrolling.",
+      "រកវគ្គសិក្សានៅជិតផ្ទះ។ សួរគ្រឹះស្ថានអំពីថ្លៃ និងកាលបរិច្ឆេទមុនចុះឈ្មោះ។",
+      "MLVT"
+    ]
+  },
+  {
+    "href": "/everyday/jobs",
+    "title": "NEA Job Search",
+    "fields": [
+      "NEA Job Search",
+      "ស្វែងរកការងារ NEA",
+      "Find vacancies and check the closing date directly with the employer.",
+      "រកការងារ និងផ្ទៀងផ្ទាត់ថ្ងៃឈប់ទទួលពាក្យជាមួយនិយោជក។",
+      "National Employment Agency"
+    ]
+  },
+  {
+    "href": "/everyday/parenting",
+    "title": "ParentingTips",
+    "fields": [
+      "ParentingTips",
+      "គន្លឹះចិញ្ចឹមកូន",
+      "Read how to receive parenting tips by Telegram or phone. Check registration options.",
+      "អានរបៀបទទួលគន្លឹះតាមតេឡេក្រាម ឬទូរស័ព្ទ។ ពិនិត្យជម្រើសចុះឈ្មោះ។",
+      "UNICEF Cambodia"
+    ]
+  },
+  {
+    "href": "/everyday/nssf",
+    "title": "NSSF Member",
+    "fields": [
+      "NSSF Member",
+      "សមាជិក ប.ស.ស.",
+      "Review your contributions inside the member app. Keep member details there.",
+      "ពិនិត្យភាគទានក្នុងកម្មវិធីសមាជិក។ រក្សាព័ត៌មានសមាជិកនៅទីនោះ។",
+      "NSSF"
+    ]
+  },
+  {
+    "href": "/everyday/bus",
+    "title": "Phnom Penh City Bus",
+    "fields": [
+      "Phnom Penh City Bus",
+      "រថយន្តក្រុងភ្នំពេញ",
+      "Look up a bus stop and route in Phnom Penh. Live locations need internet.",
+      "រកចំណត និងខ្សែរថយន្តក្រុងក្នុងរាជធានីភ្នំពេញ។ ទីតាំងផ្ទាល់ត្រូវការអ៊ីនធឺណិត។",
+      "Phnom Penh City Bus"
+    ]
+  },
+  {
+    "href": "/everyday/maps",
+    "title": "Organic Maps",
+    "fields": [
+      "Organic Maps",
+      "ផែនទីក្រៅបណ្ដាញ",
+      "Download your region over Wi-Fi in the app. Try searching offline before travelling.",
+      "ទាញយកតំបន់ក្នុងកម្មវិធីតាម Wi-Fi។ សាករកទីតាំងក្រៅបណ្ដាញមុនធ្វើដំណើរ។",
+      "Organic Maps"
+    ]
+  },
+  {
+    "href": "/everyday/camcert",
+    "title": "CamCERT • Phishing",
+    "fields": [
+      "CamCERT • Phishing",
+      "ស្គាល់ការបន្លំតាមអ៊ីនធឺណិត",
+      "Watch the Khmer explanation and discuss the warning signs in a suspicious message.",
+      "មើលការពន្យល់ជាខ្មែរ រួចពិភាក្សាពីសញ្ញាគួរឱ្យសង្ស័យក្នុងសារ។",
+      "CamCERT"
+    ]
+  },
+  {
+    "href": "/everyday/money",
+    "title": "Let's Talk Money",
+    "fields": [
+      "Let's Talk Money",
+      "តោះនិយាយពីលុយ",
+      "Explore borrowing and consumer education. Write down questions about fees and repayment.",
+      "សិក្សាពីការខ្ចីប្រាក់ និងអ្នកប្រើប្រាស់។ កត់សំណួរពីថ្លៃសេវា និងការសង។",
+      "National Bank of Cambodia"
+    ]
+  },
+  {
+    "href": "/everyday/cpd",
+    "title": "Teacher development",
+    "fields": [
+      "Teacher development",
+      "ការអភិវឌ្ឍវិជ្ជាជីវៈគ្រូ",
+      "Find a self-directed course. Check enrolment conditions and any fees on the portal.",
+      "រកវគ្គស្វ័យសិក្សា។ ពិនិត្យលក្ខខណ្ឌចូលរៀន និងថ្លៃនៅលើថ្នាល។",
+      "MoEYS"
+    ]
+  },
+  {
     "href": "/everyday/document-scanner",
     "title": "Khmer Document Scanner | Khmer One",
     "fields": [
@@ -824,8 +1156,10 @@
       "Everyday life tools",
       "ឧបករណ៍ប្រចាំថ្ងៃ",
       "/",
-      "Six free bilingual utilities for documents, photos, Khmer typing and daily life.",
-      "ឧបករណ៍ឥតគិតថ្លៃពីរភាសាចំនួនប្រាំមួយ សម្រាប់ឯកសារ រូបថត ការវាយអក្សរខ្មែរ និងជីវិតប្រចាំថ្ងៃ។",
+      "Choose a daily task, browse Cambodian services or work on documents and photos.",
+      "ជ្រើសការងារ រកសេវាកម្ពុជា ឬរៀបចំឯកសារ និងរូបថត។",
+      "Documents & devices",
+      "ឯកសារ និងឧបករណ៍",
       "No account needed. Files and text are processed on this device; the tools need an internet connection to load. Nothing is added to your saved learning progress.",
       "មិនត្រូវការគណនី។ ឯកសារ និងអត្ថបទដំណើរការលើឧបករណ៍នេះ។ ត្រូវការអ៊ីនធឺណិតដើម្បីបើកឧបករណ៍។ មិនបន្ថែមអ្វីទៅវឌ្ឍនភាពសិក្សាដែលបានរក្សាទុកទេ។",
       "Open tool",
@@ -837,6 +1171,9 @@
       "អត្ថបទខ្មែររង់ចាំការពិនិត្យពីអ្នកជំនាញ។ សម្រាប់ឯកសារផ្ទាល់ខ្លួន រក្សាឯកសារដើម និងផ្ទៀងផ្ទាត់លទ្ធផល។",
       "Open-source credits and licenses",
       "ប្រភពបើកចំហ និងអាជ្ញាបណ្ណ",
+      "←",
+      "KHMER ONE /",
+      "App Store ↗",
       "Khmer One",
       "ខ្មែរ វ័ន",
       "ខ្មែរ",
@@ -846,6 +1183,22 @@
       "·",
       "ក្ដារលាយពណ៌",
       "Painter's Palette",
+      "៛",
+      "A ·",
+      "៛ B ·",
+      "=",
+      "m²",
+      "ha ·",
+      "a",
+      "kg ·",
+      "៛/kg",
+      "KHR",
+      "USD",
+      "៛ · $",
+      "__________________",
+      ".",
+      "/ 3",
+      "↓",
       "1. Choose a printed document photo",
       "១. ជ្រើសរូបថតឯកសារបោះពុម្ព",
       "Text language",
@@ -912,8 +1265,10 @@
       "Everyday life tools",
       "ឧបករណ៍ប្រចាំថ្ងៃ",
       "/",
-      "Six free bilingual utilities for documents, photos, Khmer typing and daily life.",
-      "ឧបករណ៍ឥតគិតថ្លៃពីរភាសាចំនួនប្រាំមួយ សម្រាប់ឯកសារ រូបថត ការវាយអក្សរខ្មែរ និងជីវិតប្រចាំថ្ងៃ។",
+      "Choose a daily task, browse Cambodian services or work on documents and photos.",
+      "ជ្រើសការងារ រកសេវាកម្ពុជា ឬរៀបចំឯកសារ និងរូបថត។",
+      "Documents & devices",
+      "ឯកសារ និងឧបករណ៍",
       "No account needed. Files and text are processed on this device; the tools need an internet connection to load. Nothing is added to your saved learning progress.",
       "មិនត្រូវការគណនី។ ឯកសារ និងអត្ថបទដំណើរការលើឧបករណ៍នេះ។ ត្រូវការអ៊ីនធឺណិតដើម្បីបើកឧបករណ៍។ មិនបន្ថែមអ្វីទៅវឌ្ឍនភាពសិក្សាដែលបានរក្សាទុកទេ។",
       "Open tool",
@@ -925,6 +1280,9 @@
       "អត្ថបទខ្មែររង់ចាំការពិនិត្យពីអ្នកជំនាញ។ សម្រាប់ឯកសារផ្ទាល់ខ្លួន រក្សាឯកសារដើម និងផ្ទៀងផ្ទាត់លទ្ធផល។",
       "Open-source credits and licenses",
       "ប្រភពបើកចំហ និងអាជ្ញាបណ្ណ",
+      "←",
+      "KHMER ONE /",
+      "App Store ↗",
       "Khmer One",
       "ខ្មែរ វ័ន",
       "ខ្មែរ",
@@ -934,6 +1292,22 @@
       "·",
       "ក្ដារលាយពណ៌",
       "Painter's Palette",
+      "៛",
+      "A ·",
+      "៛ B ·",
+      "=",
+      "m²",
+      "ha ·",
+      "a",
+      "kg ·",
+      "៛/kg",
+      "KHR",
+      "USD",
+      "៛ · $",
+      "__________________",
+      ".",
+      "/ 3",
+      "↓",
       "1. Choose a photo",
       "១. ជ្រើសរូបថត",
       "Image (up to 20 MB)",
@@ -1003,8 +1377,10 @@
       "Everyday life tools",
       "ឧបករណ៍ប្រចាំថ្ងៃ",
       "/",
-      "Six free bilingual utilities for documents, photos, Khmer typing and daily life.",
-      "ឧបករណ៍ឥតគិតថ្លៃពីរភាសាចំនួនប្រាំមួយ សម្រាប់ឯកសារ រូបថត ការវាយអក្សរខ្មែរ និងជីវិតប្រចាំថ្ងៃ។",
+      "Choose a daily task, browse Cambodian services or work on documents and photos.",
+      "ជ្រើសការងារ រកសេវាកម្ពុជា ឬរៀបចំឯកសារ និងរូបថត។",
+      "Documents & devices",
+      "ឯកសារ និងឧបករណ៍",
       "No account needed. Files and text are processed on this device; the tools need an internet connection to load. Nothing is added to your saved learning progress.",
       "មិនត្រូវការគណនី។ ឯកសារ និងអត្ថបទដំណើរការលើឧបករណ៍នេះ។ ត្រូវការអ៊ីនធឺណិតដើម្បីបើកឧបករណ៍។ មិនបន្ថែមអ្វីទៅវឌ្ឍនភាពសិក្សាដែលបានរក្សាទុកទេ។",
       "Open tool",
@@ -1016,6 +1392,9 @@
       "អត្ថបទខ្មែររង់ចាំការពិនិត្យពីអ្នកជំនាញ។ សម្រាប់ឯកសារផ្ទាល់ខ្លួន រក្សាឯកសារដើម និងផ្ទៀងផ្ទាត់លទ្ធផល។",
       "Open-source credits and licenses",
       "ប្រភពបើកចំហ និងអាជ្ញាបណ្ណ",
+      "←",
+      "KHMER ONE /",
+      "App Store ↗",
       "Khmer One",
       "ខ្មែរ វ័ន",
       "ខ្មែរ",
@@ -1025,6 +1404,22 @@
       "·",
       "ក្ដារលាយពណ៌",
       "Painter's Palette",
+      "៛",
+      "A ·",
+      "៛ B ·",
+      "=",
+      "m²",
+      "ha ·",
+      "a",
+      "kg ·",
+      "៛/kg",
+      "KHR",
+      "USD",
+      "៛ · $",
+      "__________________",
+      ".",
+      "/ 3",
+      "↓",
       "Choose a date",
       "ជ្រើសកាលបរិច្ឆេទ",
       "Gregorian date",
@@ -1077,8 +1472,10 @@
       "Everyday life tools",
       "ឧបករណ៍ប្រចាំថ្ងៃ",
       "/",
-      "Six free bilingual utilities for documents, photos, Khmer typing and daily life.",
-      "ឧបករណ៍ឥតគិតថ្លៃពីរភាសាចំនួនប្រាំមួយ សម្រាប់ឯកសារ រូបថត ការវាយអក្សរខ្មែរ និងជីវិតប្រចាំថ្ងៃ។",
+      "Choose a daily task, browse Cambodian services or work on documents and photos.",
+      "ជ្រើសការងារ រកសេវាកម្ពុជា ឬរៀបចំឯកសារ និងរូបថត។",
+      "Documents & devices",
+      "ឯកសារ និងឧបករណ៍",
       "No account needed. Files and text are processed on this device; the tools need an internet connection to load. Nothing is added to your saved learning progress.",
       "មិនត្រូវការគណនី។ ឯកសារ និងអត្ថបទដំណើរការលើឧបករណ៍នេះ។ ត្រូវការអ៊ីនធឺណិតដើម្បីបើកឧបករណ៍។ មិនបន្ថែមអ្វីទៅវឌ្ឍនភាពសិក្សាដែលបានរក្សាទុកទេ។",
       "Open tool",
@@ -1090,6 +1487,9 @@
       "អត្ថបទខ្មែររង់ចាំការពិនិត្យពីអ្នកជំនាញ។ សម្រាប់ឯកសារផ្ទាល់ខ្លួន រក្សាឯកសារដើម និងផ្ទៀងផ្ទាត់លទ្ធផល។",
       "Open-source credits and licenses",
       "ប្រភពបើកចំហ និងអាជ្ញាបណ្ណ",
+      "←",
+      "KHMER ONE /",
+      "App Store ↗",
       "Khmer One",
       "ខ្មែរ វ័ន",
       "ខ្មែរ",
@@ -1099,6 +1499,22 @@
       "·",
       "ក្ដារលាយពណ៌",
       "Painter's Palette",
+      "៛",
+      "A ·",
+      "៛ B ·",
+      "=",
+      "m²",
+      "ha ·",
+      "a",
+      "kg ·",
+      "៛/kg",
+      "KHR",
+      "USD",
+      "៛ · $",
+      "__________________",
+      ".",
+      "/ 3",
+      "↓",
       "Consonants",
       "ព្យញ្ជនៈ",
       "Independent vowels",
@@ -1147,14 +1563,16 @@
     "title": "Everyday life tools | Khmer One",
     "fields": [
       "Everyday life tools | Khmer One",
-      "Six private bilingual digital utilities for daily life.",
+      "Bilingual tools for work, money, farming, school and family, plus independent Cambodian service guides.",
       "Everyday tools navigation",
       "ម៉ឺនុយឧបករណ៍ប្រចាំថ្ងៃ",
       "Everyday life tools",
       "ឧបករណ៍ប្រចាំថ្ងៃ",
       "/",
-      "Six free bilingual utilities for documents, photos, Khmer typing and daily life.",
-      "ឧបករណ៍ឥតគិតថ្លៃពីរភាសាចំនួនប្រាំមួយ សម្រាប់ឯកសារ រូបថត ការវាយអក្សរខ្មែរ និងជីវិតប្រចាំថ្ងៃ។",
+      "Choose a daily task, browse Cambodian services or work on documents and photos.",
+      "ជ្រើសការងារ រកសេវាកម្ពុជា ឬរៀបចំឯកសារ និងរូបថត។",
+      "Documents & devices",
+      "ឯកសារ និងឧបករណ៍",
       "No account needed. Files and text are processed on this device; the tools need an internet connection to load. Nothing is added to your saved learning progress.",
       "មិនត្រូវការគណនី។ ឯកសារ និងអត្ថបទដំណើរការលើឧបករណ៍នេះ។ ត្រូវការអ៊ីនធឺណិតដើម្បីបើកឧបករណ៍។ មិនបន្ថែមអ្វីទៅវឌ្ឍនភាពសិក្សាដែលបានរក្សាទុកទេ។",
       "Open tool",
@@ -1166,6 +1584,9 @@
       "អត្ថបទខ្មែររង់ចាំការពិនិត្យពីអ្នកជំនាញ។ សម្រាប់ឯកសារផ្ទាល់ខ្លួន រក្សាឯកសារដើម និងផ្ទៀងផ្ទាត់លទ្ធផល។",
       "Open-source credits and licenses",
       "ប្រភពបើកចំហ និងអាជ្ញាបណ្ណ",
+      "←",
+      "KHMER ONE /",
+      "App Store ↗",
       "Khmer One",
       "ខ្មែរ វ័ន",
       "ខ្មែរ",
@@ -1175,6 +1596,22 @@
       "·",
       "ក្ដារលាយពណ៌",
       "Painter's Palette",
+      "៛",
+      "A ·",
+      "៛ B ·",
+      "=",
+      "m²",
+      "ha ·",
+      "a",
+      "kg ·",
+      "៛/kg",
+      "KHR",
+      "USD",
+      "៛ · $",
+      "__________________",
+      ".",
+      "/ 3",
+      "↓",
       "Copy text",
       "ចម្លងអត្ថបទ",
       "Copied",
@@ -1193,8 +1630,10 @@
       "Everyday life tools",
       "ឧបករណ៍ប្រចាំថ្ងៃ",
       "/",
-      "Six free bilingual utilities for documents, photos, Khmer typing and daily life.",
-      "ឧបករណ៍ឥតគិតថ្លៃពីរភាសាចំនួនប្រាំមួយ សម្រាប់ឯកសារ រូបថត ការវាយអក្សរខ្មែរ និងជីវិតប្រចាំថ្ងៃ។",
+      "Choose a daily task, browse Cambodian services or work on documents and photos.",
+      "ជ្រើសការងារ រកសេវាកម្ពុជា ឬរៀបចំឯកសារ និងរូបថត។",
+      "Documents & devices",
+      "ឯកសារ និងឧបករណ៍",
       "No account needed. Files and text are processed on this device; the tools need an internet connection to load. Nothing is added to your saved learning progress.",
       "មិនត្រូវការគណនី។ ឯកសារ និងអត្ថបទដំណើរការលើឧបករណ៍នេះ។ ត្រូវការអ៊ីនធឺណិតដើម្បីបើកឧបករណ៍។ មិនបន្ថែមអ្វីទៅវឌ្ឍនភាពសិក្សាដែលបានរក្សាទុកទេ។",
       "Open tool",
@@ -1206,6 +1645,9 @@
       "អត្ថបទខ្មែររង់ចាំការពិនិត្យពីអ្នកជំនាញ។ សម្រាប់ឯកសារផ្ទាល់ខ្លួន រក្សាឯកសារដើម និងផ្ទៀងផ្ទាត់លទ្ធផល។",
       "Open-source credits and licenses",
       "ប្រភពបើកចំហ និងអាជ្ញាបណ្ណ",
+      "←",
+      "KHMER ONE /",
+      "App Store ↗",
       "Khmer One",
       "ខ្មែរ វ័ន",
       "ខ្មែរ",
@@ -1215,6 +1657,22 @@
       "·",
       "ក្ដារលាយពណ៌",
       "Painter's Palette",
+      "៛",
+      "A ·",
+      "៛ B ·",
+      "=",
+      "m²",
+      "ha ·",
+      "a",
+      "kg ·",
+      "៛/kg",
+      "KHR",
+      "USD",
+      "៛ · $",
+      "__________________",
+      ".",
+      "/ 3",
+      "↓",
       "1. Add and arrange PDF files",
       "១. បន្ថែម និងរៀបឯកសារ PDF",
       "Choose PDF files (25 MB total, 10 files)",
@@ -1280,8 +1738,10 @@
       "Everyday life tools",
       "ឧបករណ៍ប្រចាំថ្ងៃ",
       "/",
-      "Six free bilingual utilities for documents, photos, Khmer typing and daily life.",
-      "ឧបករណ៍ឥតគិតថ្លៃពីរភាសាចំនួនប្រាំមួយ សម្រាប់ឯកសារ រូបថត ការវាយអក្សរខ្មែរ និងជីវិតប្រចាំថ្ងៃ។",
+      "Choose a daily task, browse Cambodian services or work on documents and photos.",
+      "ជ្រើសការងារ រកសេវាកម្ពុជា ឬរៀបចំឯកសារ និងរូបថត។",
+      "Documents & devices",
+      "ឯកសារ និងឧបករណ៍",
       "No account needed. Files and text are processed on this device; the tools need an internet connection to load. Nothing is added to your saved learning progress.",
       "មិនត្រូវការគណនី។ ឯកសារ និងអត្ថបទដំណើរការលើឧបករណ៍នេះ។ ត្រូវការអ៊ីនធឺណិតដើម្បីបើកឧបករណ៍។ មិនបន្ថែមអ្វីទៅវឌ្ឍនភាពសិក្សាដែលបានរក្សាទុកទេ។",
       "Open tool",
@@ -1293,6 +1753,9 @@
       "អត្ថបទខ្មែររង់ចាំការពិនិត្យពីអ្នកជំនាញ។ សម្រាប់ឯកសារផ្ទាល់ខ្លួន រក្សាឯកសារដើម និងផ្ទៀងផ្ទាត់លទ្ធផល។",
       "Open-source credits and licenses",
       "ប្រភពបើកចំហ និងអាជ្ញាបណ្ណ",
+      "←",
+      "KHMER ONE /",
+      "App Store ↗",
       "Khmer One",
       "ខ្មែរ វ័ន",
       "ខ្មែរ",
@@ -1302,6 +1765,22 @@
       "·",
       "ក្ដារលាយពណ៌",
       "Painter's Palette",
+      "៛",
+      "A ·",
+      "៛ B ·",
+      "=",
+      "m²",
+      "ha ·",
+      "a",
+      "kg ·",
+      "៛/kg",
+      "KHR",
+      "USD",
+      "៛ · $",
+      "__________________",
+      ".",
+      "/ 3",
+      "↓",
       "1. Choose a QR code image",
       "១. ជ្រើសរូបភាពកូដ QR",
       "Choose a photo (up to 20 MB)",
@@ -5955,6 +6434,7 @@
     "fields": [
       "←",
       "→",
+      "—",
       "Teacher Toolkit",
       ":",
       "STEM Dictionary",
@@ -6121,13 +6601,15 @@
       "ខ្មែរ",
       "English",
       "×",
-      "apps & tools",
-      "កម្មវិធី និងឧបករណ៍",
+      "apps, tools & guides",
+      "កម្មវិធី ឧបករណ៍ និងការណែនាំ",
       "មុខ",
       "→",
       "←",
       "Import saved tools",
       "Khmer One ·",
+      "z Z",
+      "↓",
       "Khmer One",
       "ខ្មែរ វ័ន",
       "EN",
@@ -6182,6 +6664,7 @@
     "fields": [
       "←",
       "→",
+      "—",
       "Teacher Toolkit",
       ":",
       "STEM Dictionary",
@@ -6527,6 +7010,7 @@
     "fields": [
       "←",
       "→",
+      "—",
       "Teacher Toolkit",
       ":",
       "STEM Dictionary",
@@ -9371,6 +9855,14 @@
     "title": "Virtual Microscope · Khmer One",
     "fields": [
       "Virtual Microscope · Khmer One Skip to microscope / ចូលទៅមីក្រូទស្សន៍ ✦ Khmer One Tools Search Learning Labs ភាសាខ្មែរ Browse tools Search Saved Collections Offline guide Guided practice MEDICAL & LIFE SCIENCES Virtual Microscope Look closer. Compare real tissue photographs, make observations, and test what you notice. Khmer text: draft for teacher review. Educational use only—not a diagnostic tool. Choose a specimen REAL MICROSCOPE PHOTOGRAPH Expand view + Zoom in − Zoom out Reset view Rotate 90° Study markers The image could not load. Check your connection or download the complete offline pack first. Retry Open the image directly Drag to move; pinch or use the zoom buttons. When the image has keyboard focus, use arrows, +, − and 0. View zoom is relative to fitting the photograph on screen—not optical magnification. No calibrated micrometer scale is available. Enlarging pixels cannot reveal new detail. OBSERVE → EXPLAIN → CHECK Look for Image source & license Check your observation Check answer YOUR OBSERVATION NOTEBOOK What can you actually see? Describe shapes, colors and patterns. Keep observations separate from explanations. Notes stay on this browser; do not enter personal medical information. My note for this specimen Download note Bring the microscope offline Save this microscope and its three images while connected. This is a separate pack from Learning Labs. Other Khmer One pages and external source websites are not included. Save microscope pack Three teaching photographs—not complete whole-slide scans. No patient uploads, diagnosis, accounts or cloud storage. OpenSeadragon 6.1.1 · Source · BSD-3-Clause license Berkshire Community College Bioscience Image Library · Image library · CC0 1.0 Noto Sans Khmer · SIL Open Font License This microscope requires JavaScript. / មីក្រូទស្សន៍នេះត្រូវការ JavaScript។"
+    ]
+  },
+  {
+    "href": "/khmer-life.html",
+    "title": "Offline daily tools",
+    "fields": [
+      "Offline HTML kit",
+      "កញ្ចប់ឧបករណ៍ក្រៅបណ្ដាញ"
     ]
   }
 ]

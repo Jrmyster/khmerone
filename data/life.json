@@ -1,0 +1,512 @@
+[
+  {
+    "id": "market",
+    "category": "finance",
+    "title": {
+      "en": "Market change",
+      "km": "គណនាប្រាក់អាប់"
+    },
+    "summary": {
+      "en": "Mix riel and dollars at an agreed rate and compare prices per unit.",
+      "km": "គណនាប្រាក់អាប់ជារៀលនិងដុល្លារ តាមអត្រាដែលបានព្រមព្រៀង និងប្រៀបធៀបតម្លៃក្នុងមួយឯកតា។"
+    },
+    "tags": "market money calculator change currency",
+    "provider": "",
+    "url": "",
+    "related": "",
+    "ios": ""
+  },
+  {
+    "id": "cv",
+    "category": "finance",
+    "title": {
+      "en": "CV & cover letter",
+      "km": "ប្រវត្តិរូប និងលិខិតដាក់ពាក្យ"
+    },
+    "summary": {
+      "en": "Make a printable application for a job in Khmer or English.",
+      "km": "រៀបចំប្រវត្តិរូប និងលិខិតដាក់ពាក្យធ្វើការជាភាសាខ្មែរ ឬអង់គ្លេស។"
+    },
+    "tags": "job resume employment",
+    "provider": "",
+    "url": "",
+    "related": "",
+    "ios": ""
+  },
+  {
+    "id": "budget",
+    "category": "finance",
+    "title": {
+      "en": "Household budget",
+      "km": "ថវិកាគ្រួសារ"
+    },
+    "summary": {
+      "en": "Track income, costs and balances in two separate currencies.",
+      "km": "កត់ត្រាចំណូល ចំណាយ និងប្រាក់នៅសល់ ដោយបែងចែកតាមរូបិយប័ណ្ណ។"
+    },
+    "tags": "ledger money USD riel",
+    "provider": "",
+    "url": "",
+    "related": "",
+    "ios": ""
+  },
+  {
+    "id": "scam",
+    "category": "social-studies",
+    "title": {
+      "en": "Spot the scam",
+      "km": "ស្គាល់ការឆបោក"
+    },
+    "summary": {
+      "en": "Practise safe choices with fictional payment, job and message examples.",
+      "km": "ហាត់ជ្រើសរើសដោយសុវត្ថិភាព តាមរយៈឧទាហរណ៍ប្រឌិតអំពីការទូទាត់ ការងារ និងសារ។"
+    },
+    "tags": "digital safety phishing fraud",
+    "provider": "",
+    "url": "",
+    "related": "",
+    "ios": ""
+  },
+  {
+    "id": "repair",
+    "category": "languages",
+    "title": {
+      "en": "Khmer text repair",
+      "km": "សម្អាតអត្ថបទខ្មែរ"
+    },
+    "summary": {
+      "en": "Compare Unicode and spacing corrections before copying a clean version.",
+      "km": "ប្រៀបធៀបការកែយូនីកូដ និងចន្លោះ មុនចម្លងអត្ថបទថ្មី។"
+    },
+    "tags": "keyboard normalization writing",
+    "provider": "",
+    "url": "",
+    "related": "",
+    "ios": ""
+  },
+  {
+    "id": "math",
+    "category": "stem",
+    "title": {
+      "en": "Everyday maths",
+      "km": "គណិតវិទ្យាប្រចាំថ្ងៃ"
+    },
+    "summary": {
+      "en": "Solve shopping, cooking, travel and farming problems with worked answers.",
+      "km": "ដោះស្រាយចំណោទអំពីការទិញទំនិញ ចម្អិនអាហារ ធ្វើដំណើរ និងកសិកម្ម ដោយមានវិធីដោះស្រាយ។"
+    },
+    "tags": "mathematics worksheet construction",
+    "provider": "",
+    "url": "",
+    "related": "",
+    "ios": ""
+  },
+  {
+    "id": "farm",
+    "category": "stem",
+    "title": {
+      "en": "Rice field notebook",
+      "km": "កំណត់ត្រាស្រែ"
+    },
+    "summary": {
+      "en": "Keep a dated log of field work, varieties, observations and next steps.",
+      "km": "កត់ត្រាការងារស្រែ ពូជស្រូវ ការសង្កេត និងការងារបន្ទាប់តាមកាលបរិច្ឆេទ។"
+    },
+    "tags": "agriculture rural crops",
+    "provider": "",
+    "url": "",
+    "related": "",
+    "ios": ""
+  },
+  {
+    "id": "land",
+    "category": "stem",
+    "title": {
+      "en": "Land area estimator",
+      "km": "ប៉ាន់ស្មានផ្ទៃដី"
+    },
+    "summary": {
+      "en": "Combine rectangles and triangles in metres to estimate hectares.",
+      "km": "បូកផ្ទៃក្រឡាចតុកោណកែង និងត្រីកោណជាម៉ែត្រ ដើម្បីប៉ាន់ស្មានចំនួនហិកតា។"
+    },
+    "tags": "fields agriculture measurement",
+    "provider": "",
+    "url": "",
+    "related": "",
+    "ios": ""
+  },
+  {
+    "id": "costs",
+    "category": "finance",
+    "title": {
+      "en": "Farm expenses",
+      "km": "ចំណាយកសិកម្ម"
+    },
+    "summary": {
+      "en": "Track costs from seed to transport for each growing season.",
+      "km": "កត់ត្រាចំណាយចាប់ពីគ្រាប់ពូជរហូតដល់ដឹកជញ្ជូនតាមរដូវ។"
+    },
+    "tags": "rice agriculture ledger",
+    "provider": "",
+    "url": "",
+    "related": "",
+    "ios": ""
+  },
+  {
+    "id": "harvest",
+    "category": "stem",
+    "title": {
+      "en": "Harvest planner",
+      "km": "ផែនការប្រមូលផល"
+    },
+    "summary": {
+      "en": "Estimate yield, sacks, sale value and break-even price before harvest.",
+      "km": "ប៉ាន់ស្មានទិន្នផល ចំនួនបាវ តម្លៃលក់ និងតម្លៃរួចដើមមុនប្រមូលផល។"
+    },
+    "tags": "rice profits agriculture",
+    "provider": "",
+    "url": "",
+    "related": "",
+    "ios": ""
+  },
+  {
+    "id": "reading",
+    "category": "languages",
+    "title": {
+      "en": "Read together",
+      "km": "អានជាមួយគ្នា"
+    },
+    "summary": {
+      "en": "Predict, read and retell short bilingual stories with a child.",
+      "km": "ទាយ អាន និងនិទានរឿងខ្លីពីរភាសាឡើងវិញជាមួយកុមារ។"
+    },
+    "tags": "family literacy",
+    "provider": "",
+    "url": "",
+    "related": "",
+    "ios": ""
+  },
+  {
+    "id": "clinic",
+    "category": "health",
+    "title": {
+      "en": "Clinic visit planner",
+      "km": "ត្រៀមទៅពេទ្យ"
+    },
+    "summary": {
+      "en": "Print appointment details and questions for a healthcare professional.",
+      "km": "បោះពុម្ពព័ត៌មានណាត់ជួប និងសំណួរសម្រាប់បុគ្គលិកសុខាភិបាល។"
+    },
+    "tags": "family hospital",
+    "provider": "",
+    "url": "",
+    "related": "",
+    "ios": ""
+  },
+  {
+    "id": "class",
+    "category": "utilities",
+    "title": {
+      "en": "Classroom organiser",
+      "km": "រៀបចំថ្នាក់រៀន"
+    },
+    "summary": {
+      "en": "Take attendance, record marks and shuffle pupils into teams.",
+      "km": "ពិនិត្យវត្តមាន កត់ពិន្ទុ និងបែងចែកសិស្សជាក្រុមដោយចៃដន្យ។"
+    },
+    "tags": "teacher attendance groups grades school",
+    "provider": "",
+    "url": "",
+    "related": "",
+    "ios": ""
+  },
+  {
+    "id": "family",
+    "category": "health",
+    "title": {
+      "en": "Family activity cards",
+      "km": "បណ្ណសកម្មភាពគ្រួសារ"
+    },
+    "summary": {
+      "en": "Pick a screen-free activity, follow the steps and discuss what happened.",
+      "km": "ជ្រើសសកម្មភាពមិនប្រើអេក្រង់ អនុវត្តតាមជំហាន និងពិភាក្សាពីលទ្ធផល។"
+    },
+    "tags": "parents games kids",
+    "provider": "",
+    "url": "",
+    "related": "",
+    "ios": ""
+  },
+  {
+    "id": "rice",
+    "category": "stem",
+    "title": {
+      "en": "Healthy Rice",
+      "km": "ស្រូវមានសុខភាពល្អ"
+    },
+    "summary": {
+      "en": "Try Khmer voice search and narrated field guides. Confirm suspected issues with a local specialist.",
+      "km": "សាកស្វែងរកដោយសំឡេងខ្មែរ និងស្តាប់មគ្គុទ្ទេសក៍។ ផ្ទៀងផ្ទាត់បញ្ហាជាមួយអ្នកជំនាញក្នុងតំបន់។"
+    },
+    "tags": "",
+    "provider": "CADT",
+    "url": "https://play.google.com/store/apps/details?id=kh.edu.cadt.healthyrice",
+    "related": "farm",
+    "ios": ""
+  },
+  {
+    "id": "weather",
+    "category": "social-studies",
+    "title": {
+      "en": "MOWRAM Weather",
+      "km": "អាកាសធាតុ"
+    },
+    "summary": {
+      "en": "Select your province and check the forecast time before planning a trip.",
+      "km": "ជ្រើសខេត្ត និងមើលពេលចេញការព្យាករណ៍ មុនរៀបចំដំណើរ។"
+    },
+    "tags": "",
+    "provider": "MOWRAM",
+    "url": "https://play.google.com/store/apps/details?id=com.cammob.weather.mowram",
+    "related": "alerts",
+    "ios": ""
+  },
+  {
+    "id": "alerts",
+    "category": "social-studies",
+    "title": {
+      "en": "EWS1294",
+      "km": "ប្រព័ន្ធប្រកាសអាសន្ន ១២៩៤"
+    },
+    "summary": {
+      "en": "Read how telephone and SMS warnings work. Confirm local coverage with the provider.",
+      "km": "អានពីការជូនដំណឹងតាមទូរស័ព្ទ និងសារខ្លី។ សួរអ្នកផ្តល់សេវាអំពីតំបន់គ្របដណ្ដប់។"
+    },
+    "tags": "",
+    "provider": "People in Need",
+    "url": "https://cambodia.peopleinneed.net/en/ews1294-alerts-for-all-13441gp",
+    "related": "weather",
+    "ios": ""
+  },
+  {
+    "id": "dictionary",
+    "category": "languages",
+    "title": {
+      "en": "Khmer Dictionary 2022",
+      "km": "វចនានុក្រមខ្មែរ ២០២២"
+    },
+    "summary": {
+      "en": "Look up a Khmer word, compare meanings and use it in a sentence.",
+      "km": "រកពាក្យខ្មែរ ប្រៀបធៀបន័យ និងយកទៅបង្កើតប្រយោគ។"
+    },
+    "tags": "",
+    "provider": "Royal Academy of Cambodia",
+    "url": "https://play.google.com/store/apps/details?id=kh.gov.rac.CNUpDicADR",
+    "related": "repair",
+    "ios": "https://apps.apple.com/kh/app/khmer-dictionary-2022/id1661203115"
+  },
+  {
+    "id": "books",
+    "category": "languages",
+    "title": {
+      "en": "Let's Read",
+      "km": "តោះអាន"
+    },
+    "summary": {
+      "en": "Select Khmer and read a picture book together. Save books separately in the provider app.",
+      "km": "ជ្រើសភាសាខ្មែរ ហើយអានសៀវភៅរូបភាពជាមួយគ្នា។ រក្សាទុកសៀវភៅក្នុងកម្មវិធីអ្នកផ្ដល់។"
+    },
+    "tags": "",
+    "provider": "The Asia Foundation",
+    "url": "https://www.letsreadasia.org/",
+    "related": "reading",
+    "ios": ""
+  },
+  {
+    "id": "plp",
+    "category": "utilities",
+    "title": {
+      "en": "Primary Learning Platform",
+      "km": "ថ្នាលបឋម"
+    },
+    "summary": {
+      "en": "Select a grade and subject. Ask your school about access and textbook downloads.",
+      "km": "ជ្រើសថ្នាក់ និងមុខវិជ្ជា។ សួរសាលាអំពីការចូលប្រើ និងការទាញយកសៀវភៅសិក្សា។"
+    },
+    "tags": "",
+    "provider": "MoEYS",
+    "url": "https://play.google.com/store/apps/details?id=com.plpedtech.plp",
+    "related": "class",
+    "ios": ""
+  },
+  {
+    "id": "sisters",
+    "category": "utilities",
+    "title": {
+      "en": "Sisters of Code",
+      "km": "មេរៀនឌីជីថល Sisters of Code"
+    },
+    "summary": {
+      "en": "Follow the EBC lesson link and try a beginner coding activity. Video uses data.",
+      "km": "តាមតំណមេរៀន EBC ហើយសាកសរសេរកូដដំបូង។ វីដេអូប្រើទិន្នន័យ។"
+    },
+    "tags": "",
+    "provider": "Sisters of Code",
+    "url": "https://www.sistersofcode.org/post/sisters-of-code-digital-skills-lessons-now-available-on-ebc",
+    "related": "skills",
+    "ios": ""
+  },
+  {
+    "id": "skills",
+    "category": "finance",
+    "title": {
+      "en": "National Skills Portal",
+      "km": "ថ្នាលជាតិបណ្ដុះបណ្ដាលជំនាញ"
+    },
+    "summary": {
+      "en": "Search for a course near home. Ask the institute about fees and dates before enrolling.",
+      "km": "រកវគ្គសិក្សានៅជិតផ្ទះ។ សួរគ្រឹះស្ថានអំពីថ្លៃ និងកាលបរិច្ឆេទមុនចុះឈ្មោះ។"
+    },
+    "tags": "",
+    "provider": "MLVT",
+    "url": "https://skillsportal.mlvt.gov.kh/",
+    "related": "cv",
+    "ios": ""
+  },
+  {
+    "id": "jobs",
+    "category": "finance",
+    "title": {
+      "en": "NEA Job Search",
+      "km": "ស្វែងរកការងារ NEA"
+    },
+    "summary": {
+      "en": "Find vacancies and check the closing date directly with the employer.",
+      "km": "រកការងារ និងផ្ទៀងផ្ទាត់ថ្ងៃឈប់ទទួលពាក្យជាមួយនិយោជក។"
+    },
+    "tags": "",
+    "provider": "National Employment Agency",
+    "url": "https://play.google.com/store/apps/details?id=kh.gov.nea.jobsearch",
+    "related": "cv",
+    "ios": ""
+  },
+  {
+    "id": "parenting",
+    "category": "health",
+    "title": {
+      "en": "ParentingTips",
+      "km": "គន្លឹះចិញ្ចឹមកូន"
+    },
+    "summary": {
+      "en": "Read how to receive parenting tips by Telegram or phone. Check registration options.",
+      "km": "អានរបៀបទទួលគន្លឹះតាមតេឡេក្រាម ឬទូរស័ព្ទ។ ពិនិត្យជម្រើសចុះឈ្មោះ។"
+    },
+    "tags": "",
+    "provider": "UNICEF Cambodia",
+    "url": "https://www.unicef.org/cambodia/parentingtips-unicef-cambodias-free-digital-guide-parents",
+    "related": "family",
+    "ios": ""
+  },
+  {
+    "id": "nssf",
+    "category": "health",
+    "title": {
+      "en": "NSSF Member",
+      "km": "សមាជិក ប.ស.ស."
+    },
+    "summary": {
+      "en": "Review your contributions inside the member app. Keep member details there.",
+      "km": "ពិនិត្យភាគទានក្នុងកម្មវិធីសមាជិក។ រក្សាព័ត៌មានសមាជិកនៅទីនោះ។"
+    },
+    "tags": "",
+    "provider": "NSSF",
+    "url": "https://play.google.com/store/apps/details?id=com.nssf_mobile",
+    "related": "clinic",
+    "ios": ""
+  },
+  {
+    "id": "bus",
+    "category": "social-studies",
+    "title": {
+      "en": "Phnom Penh City Bus",
+      "km": "រថយន្តក្រុងភ្នំពេញ"
+    },
+    "summary": {
+      "en": "Look up a bus stop and route in Phnom Penh. Live locations need internet.",
+      "km": "រកចំណត និងខ្សែរថយន្តក្រុងក្នុងរាជធានីភ្នំពេញ។ ទីតាំងផ្ទាល់ត្រូវការអ៊ីនធឺណិត។"
+    },
+    "tags": "",
+    "provider": "Phnom Penh City Bus",
+    "url": "https://play.google.com/store/apps/details?id=kh.gov.ppcba.citybus",
+    "related": "maps",
+    "ios": ""
+  },
+  {
+    "id": "maps",
+    "category": "social-studies",
+    "title": {
+      "en": "Organic Maps",
+      "km": "ផែនទីក្រៅបណ្ដាញ"
+    },
+    "summary": {
+      "en": "Download your region over Wi-Fi in the app. Try searching offline before travelling.",
+      "km": "ទាញយកតំបន់ក្នុងកម្មវិធីតាម Wi-Fi។ សាករកទីតាំងក្រៅបណ្ដាញមុនធ្វើដំណើរ។"
+    },
+    "tags": "",
+    "provider": "Organic Maps",
+    "url": "https://organicmaps.app/",
+    "related": "bus",
+    "ios": ""
+  },
+  {
+    "id": "camcert",
+    "category": "social-studies",
+    "title": {
+      "en": "CamCERT • Phishing",
+      "km": "ស្គាល់ការបន្លំតាមអ៊ីនធឺណិត"
+    },
+    "summary": {
+      "en": "Watch the Khmer explanation and discuss the warning signs in a suspicious message.",
+      "km": "មើលការពន្យល់ជាខ្មែរ រួចពិភាក្សាពីសញ្ញាគួរឱ្យសង្ស័យក្នុងសារ។"
+    },
+    "tags": "",
+    "provider": "CamCERT",
+    "url": "https://www.camcert.gov.kh/understanding-phishing-attack/",
+    "related": "scam",
+    "ios": ""
+  },
+  {
+    "id": "money",
+    "category": "finance",
+    "title": {
+      "en": "Let's Talk Money",
+      "km": "តោះនិយាយពីលុយ"
+    },
+    "summary": {
+      "en": "Explore borrowing and consumer education. Write down questions about fees and repayment.",
+      "km": "សិក្សាពីការខ្ចីប្រាក់ និងអ្នកប្រើប្រាស់។ កត់សំណួរពីថ្លៃសេវា និងការសង។"
+    },
+    "tags": "",
+    "provider": "National Bank of Cambodia",
+    "url": "https://talkmoney.nbc.gov.kh/",
+    "related": "budget",
+    "ios": ""
+  },
+  {
+    "id": "cpd",
+    "category": "utilities",
+    "title": {
+      "en": "Teacher development",
+      "km": "ការអភិវឌ្ឍវិជ្ជាជីវៈគ្រូ"
+    },
+    "summary": {
+      "en": "Find a self-directed course. Check enrolment conditions and any fees on the portal.",
+      "km": "រកវគ្គស្វ័យសិក្សា។ ពិនិត្យលក្ខខណ្ឌចូលរៀន និងថ្លៃនៅលើថ្នាល។"
+    },
+    "tags": "",
+    "provider": "MoEYS",
+    "url": "https://cdp.moeys.gov.kh/",
+    "related": "class",
+    "ios": ""
+  }
+]

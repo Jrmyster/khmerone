@@ -1,3 +1,4 @@
+import {lifeApps} from './life';
 import atlasIndex from './atlas-index.json';
 import { phaseSixApps } from "./phase6/catalog";
 import { phaseTwoApps } from "./phase2/catalog";
@@ -365,6 +366,7 @@ export const apps: AppEntry[] = [
     icon: "school", url: "/teacher-toolkit", offlineReady: true,
   },
   ...recoveredApps, ...learningLabs, microscopeApp, brainScanApp, bodyWorksApp, phetMathApp, codapApp, ...phaseTwoApps, ...phaseSixApps,
+  ...lifeApps,
   ...atlasIndex.map((entry):AppEntry=>({
     id:'atlas-'+entry.id, url:'/atlas/'+entry.id+'/', title:entry.title,
     category:AppCategory[entry.category as keyof typeof AppCategory],

@@ -15,8 +15,8 @@ const outfile = join(temp, 'catalog.mjs');
 await build({stdin:{contents:"export * from './lib/directory'; export * from './lib/directory-categories'; export {apps} from './data/apps';",resolveDir:process.cwd()},bundle:true,platform:'node',format:'esm',outfile});
 const {apps, directoryCategories, directoryCategoryFor, directoryMeta, initialFilters, filterDirectory, parseDirectoryState, directoryQuery, parseSavedTools, collections} = await import(pathToFileURL(outfile).href);
 const ids=apps.map(a=>a.id);
-test('all 65 catalog tools retain unique records and reachable category homes',()=>{
- assert.equal(apps.length,65);assert.equal(new Set(ids).size,65);
+test('all 95 catalog tools retain unique records and reachable category homes',()=>{
+ assert.equal(apps.length,95);assert.equal(new Set(ids).size,95);
  for(const a of apps){assert.ok(a.url);assert.ok(directoryCategories.some(c=>c.id===directoryCategoryFor(a)));assert.ok(filterDirectory(apps,{...initialFilters,category:directoryCategoryFor(a)},[]).some(x=>x.id===a.id));}
  assert.equal(apps.filter(a=>directoryMeta(a).external).length,15);
  for(const id of ['ministries','posts-and-telecommunications','interior','inspection','international-services','community-safety','government-services','social-support','typing-garden','learning-labs','eye-optics','virtual-microscope','brain-scan-explorer','body-works','phet-math','codap-evidence-lab']) assert.ok(ids.includes(id),id);
@@ -27,7 +27,7 @@ test('Phase 2 adds one bilingual record to each category without changing extern
 });
 test('anatomy appears in science and health without duplicate records; vocational and girls collections remain findable',()=>{
  for(const category of ['science-math-computing','health-family'])assert.ok(filterDirectory(apps,{...initialFilters,category},[]).some(a=>a.id==='anatomykh'));
- assert.deepEqual(filterDirectory(apps,{...initialFilters,audience:'girls'},[]).map(a=>a.id),['srey-enterprise']);
+ assert.deepEqual(filterDirectory(apps,{...initialFilters,audience:'girls'},[]).map(a=>a.id),['srey-enterprise','life-sisters']);
  assert.ok(filterDirectory(apps,{...initialFilters,category:'work-money-skills'},[]).some(a=>a.id==='khmer-vocation'));
 });
 test('URL state round trips filters and shared collections; untrusted IDs and invalid values are rejected',()=>{
@@ -38,7 +38,7 @@ test('URL state round trips filters and shared collections; untrusted IDs and in
 });
 test('combined filters intersect; empty states are reversible and saved links contain only catalog IDs',()=>{
  assert.equal(filterDirectory(apps,{...initialFilters,q:'no-such-learning-tool',language:'km'},[]).length,0);
- assert.equal(filterDirectory(apps,initialFilters,[]).length,65);
+ assert.equal(filterDirectory(apps,initialFilters,[]).length,95);
  assert.deepEqual(filterDirectory(apps,{...initialFilters,saved:true},['teacher-toolkit']).map(a=>a.id),['teacher-toolkit']);
  assert.deepEqual(parseSavedTools(JSON.stringify({version:1,tools:['teacher-toolkit','unknown','teacher-toolkit']}),ids),['teacher-toolkit']);
  for(const raw of ['{','null','{}','[3]'])assert.throws(()=>parseSavedTools(raw,ids));

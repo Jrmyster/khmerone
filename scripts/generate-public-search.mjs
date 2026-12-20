@@ -63,6 +63,11 @@ async function pageText(file, route, seen = new Set()) {
   return fields;
 }
 for (const file of (await readdir('app', { recursive: true })).map(normalizedPath).filter(file => /(^|\/)page\.tsx$/.test(file)).sort()) {
+  if (file.includes('everyday/[id]')) {
+    const tools=JSON.parse(await readFile('data/life.json','utf8'));
+    for(const r of tools)pages.push({href:'/everyday/'+r.id,title:r.title.en,fields:[r.title.en,r.title.km,r.summary.en,r.summary.km,r.tags,r.provider].filter(Boolean)});
+    continue;
+  }
   if (file.includes('courses/[id]')) continue; // Indexed individually below.
   if (file.includes('practice/[id]')) continue; // Indexed individually below.
   if (file.includes('[brandAlias]')) continue; // Aliases resolve to the already indexed home page.
@@ -123,6 +128,7 @@ const atlas=JSON.parse(await readFile('data/atlas.json','utf8'));
 pages.push({href:'/atlas/',title:'3D studio',fields:['3D studio','ស្ទូឌីយោ 3D']});
 for(const d of atlas)pages.push({href:'/atlas/'+d.id+'/',title:d.title.en,fields:d.items.flatMap(row=>row.slice(0,6))});
 for (const file of (await readdir('public', { recursive: true })).filter(file => file.endsWith('.html') && !normalizedPath(file).startsWith('atlas/') && !file.includes('/vendor/') && !file.includes('/node_modules/')).sort()) {
+  if(file==='khmer-life.html')continue;
   const html = await readFile('public/' + file, 'utf8');
   const text = decode(html.replace(/<!--[^]*?-->/g, ' ').replace(/<(script|style)\b[^>]*>[^]*?<\/\1>/gi, ' ').replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
   const fields = [text];
@@ -139,5 +145,6 @@ for (const file of (await readdir('public', { recursive: true })).filter(file =>
   const title = decode(/<title[^>]*>([^]*?)<\/title>/i.exec(html)?.[1] || file.replace(/\.html$/, ''));
   pages.push({ href: '/' + file.replace(/\\/g, '/'), title, fields: [...new Set(fields)].filter(Boolean) });
 }
+pages.push({href:'/khmer-life.html',title:'Offline daily tools',fields:['Offline HTML kit','កញ្ចប់ឧបករណ៍ក្រៅបណ្ដាញ']});
 await writeFile('data/publicSearch.generated.json', JSON.stringify(pages, null, 2) + '\n', 'utf8');
 console.log(`Indexed public text from ${pages.length} page destinations, including embedded HTML learning copy.`);

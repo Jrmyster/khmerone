@@ -36,6 +36,8 @@ export interface AppEntry {
   url: string | null;
   /** Portal caching does not imply the linked app itself runs offline. */
   offlineReady: boolean;
+  /** Local introduction to an independently hosted resource. */
+  guideProvider?: string;
 }
 
 export type FilterKey = "all" | AppCategory;

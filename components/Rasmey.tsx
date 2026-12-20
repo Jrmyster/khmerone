@@ -1,6 +1,8 @@
 'use client';
 
 import {useEffect, useRef, useState} from 'react';
+import {Navigator} from './life/Navigator';
+import './life/life.css';
 import {Lightbulb, X} from 'lucide-react';
 import type {Locale} from '@/types/app';
 
@@ -75,16 +77,17 @@ export function Rasmey({locale,reduce}:{locale:Locale;reduce:boolean}){
     };
   },[reduce]);
   const next=()=>setFact(i=>i<0?Math.floor(Math.random()*facts.length):(i+1+Math.floor(Math.random()*(facts.length-1)))%facts.length);
-  const title=en?'Ask Rasmey for a fact':'សួររស្មីអំពីចំណេះដឹងទូទៅ';
+  const title=en?'Ask Rasmey for tools or a fact':'សួររស្មីរកឧបករណ៍ ឬចំណេះដឹង';
   return <>
     <button ref={button} type="button" className="ras-button" title={title} aria-label={title} aria-haspopup="dialog"
       data-asleep={sleep} onClick={()=>{next();dialog.current?.showModal()}}>
       <Portrait wave={wave}/><span className="ras-bulb"><Lightbulb size={17} aria-hidden/></span>
     </button>
-    <dialog className="ras-dialog" aria-describedby="ras-fact" ref={dialog} aria-labelledby="ras-title" onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>
+    <dialog className="ras-dialog" aria-label={title} ref={dialog} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>
       <div>
         <button className="ras-close" type="button" aria-label={en?'Close':'បិទ'} onClick={()=>dialog.current?.close()}><X/></button>
         <Portrait/>
+        <Navigator locale={locale}/>
         <h2 id="ras-title">{en?'Did you know?':'តើអ្នកដឹងទេ?'}</h2>
         <div className="ras-fact" id="ras-fact" role="status">{fact>=0&&facts[fact][en?0:1]}</div>
         <button type="button" className="ras-next" onClick={next}>{en?'Another fact':'ចំណេះដឹងបន្ថែម'} →</button>

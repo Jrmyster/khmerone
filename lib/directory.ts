@@ -17,6 +17,8 @@ const packs = new Set(['learning-labs','eye-optics','virtual-microscope','brain-
 const services = new Set(['ministries','posts-and-telecommunications','interior','inspection','international-services','community-safety','government-services','social-support']);
 const simulations = new Set(['engine-lab', 'computer-engineering', 'world-game', 'khmer-lab-tech', 'learning-labs', 'phet-math', 'codap-evidence-lab', ...anatomy]);
 export function directoryMeta(app: AppEntry) {
+  const life=app.id.startsWith('life-');
+  const portable=life&&!app.guideProvider;
   const atlas=app.id.startsWith('atlas-');
   const external = Boolean(app.url?.startsWith('https://'));
   const categories: DirectorySelection[] = [directoryCategoryFor(app)];
@@ -31,13 +33,18 @@ export function directoryMeta(app: AppEntry) {
   if (app.id === 'srey-enterprise' || app.id === 'school-connect-cambodia') categories.push('science-math-computing');
   const audiences: Audience[] = teaching.has(app.id) ? ['teacher'] : ['student', 'teacher'];
   if (everyday.has(app.id) || services.has(app.id) || ['chhouk-baby', 'khmercancer', 'school-connect-cambodia', 'finlitkh', 'learning-stories','hygiene-learning','cambodia-geography'].includes(app.id)) audiences.push('family');
+  if (life) audiences.push('family');
+  if (['life-reading','life-books','life-parenting'].includes(app.id)) categories.push('health-family');
+  if (['life-math','life-reading'].includes(app.id)) categories.push('teaching-classroom');
+  if (['life-farm','life-harvest','life-land','life-scam','life-repair','life-sisters'].includes(app.id)) categories.push('work-money-skills');
+  if (app.id==='life-sisters') audiences.push('girls');
   if (app.id === 'srey-enterprise') audiences.push('girls');
-  const connection: Connectivity = (atlas || app.id === 'teacher-toolkit' || packs.has(app.id)) ? 'download' : ['learning-dictionary', 'learning-stories', 'learning-quiz-maker', 'learning-translation', 'teacher-audio', 'learning-announcements'].includes(app.id) ? 'partial' : external ? 'external' : 'online';
+  const connection: Connectivity = (portable || atlas || app.id === 'teacher-toolkit' || packs.has(app.id)) ? 'download' : ['learning-dictionary', 'learning-stories', 'learning-quiz-maker', 'learning-translation', 'teacher-audio', 'learning-announcements'].includes(app.id) ? 'partial' : external ? 'external' : 'online';
   const languages = ['human-atlas', 'khmer-history-guide'].includes(app.id) ? ['en'] : ['en', 'km'];
   return { categories, audiences, connection, languages, format: atlas || simulations.has(app.id) ? 'simulation' : 'activity', external,
-    provider: external && app.url ? new URL(app.url).hostname : 'Khmer One',
+    provider: external && app.url ? new URL(app.url).hostname : app.guideProvider || 'Khmer One',
     // A source review is not a live service check or endorsement.
-    sourceReviewed: atlas || everyday.has(app.id) ? '2026-12-20' : ['vocabulary-review','science-measurement','classroom-tools','spreadsheet-practice','hygiene-learning','cambodia-geography'].includes(app.id) ? '2026-12-19' : packs.has(app.id) || services.has(app.id) || ['typing-garden','phet-math','codap-evidence-lab'].includes(app.id) ? '2026-12-19' : '2026-12-16', lastLiveChecked: null as string | null,
+    sourceReviewed: life || atlas || everyday.has(app.id) ? '2026-12-20' : ['vocabulary-review','science-measurement','classroom-tools','spreadsheet-practice','hygiene-learning','cambodia-geography'].includes(app.id) ? '2026-12-19' : packs.has(app.id) || services.has(app.id) || ['typing-garden','phet-math','codap-evidence-lab'].includes(app.id) ? '2026-12-19' : '2026-12-16', lastLiveChecked: null as string | null,
   };
 }
 export const initialFilters = { q: '', category: 'all' as DirectorySelection, audience: 'all', grade: 'all' as GradeLevel | 'all', language: 'all', connection: 'all', format: 'all', saved: false, shared: [] as string[] };

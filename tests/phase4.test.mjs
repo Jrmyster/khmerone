@@ -13,7 +13,7 @@ const outfile=join(tmp,'phase4.mjs');
 await build({stdin:{contents:"export {apps} from './data/apps'; export * from './data/phase4'; export * from './lib/course-progress'; export {practiceLessons} from './data/phase3'; export {progressKey} from './lib/practice'; export {directoryCategories} from './lib/directory-categories';",resolveDir:process.cwd()},bundle:true,platform:'node',format:'esm',outfile});
 const {apps,courses,getCourse,coursesForApp,practiceLessons,directoryCategories,progressKey,courseProgressKey,emptyCourseProgress,normalizeCourseProgress,parseCourseProgress,toggleCourseStep,toggleCriterion,courseStatus,coursePracticeHref,courseStepHref,safeCourseReturn}=await import(pathToFileURL(outfile).href);
 test('15 structured pathways cover all six existing categories and every one of 49 catalog tools',()=>{
- assert.equal(courses.length,15);assert.equal(new Set(courses.map(c=>c.id)).size,15);assert.equal(apps.length,65);
+ assert.equal(courses.length,15);assert.equal(new Set(courses.map(c=>c.id)).size,15);assert.equal(apps.length,95);
  assert.deepEqual([...new Set(courses.map(c=>c.category))].sort(),directoryCategories.map(c=>c.id).sort());
  const steps=courses.flatMap(c=>c.steps);assert.equal(steps.length,58);assert.deepEqual([...new Set(steps.map(s=>s.appId))].sort(),apps.filter(a=>!a.url.startsWith("/everyday/")&&!a.url.startsWith("/atlas/")).map(a=>a.id).sort());
  for(const c of courses){assert.ok(c.steps.length>=3);assert.equal(new Set(c.steps.map(s=>s.appId)).size,c.steps.length);assert.equal(getCourse(c.id),c);for(const s of c.steps){assert.ok(s.minutes>=5&&s.minutes<=60);assert.ok(practiceLessons.find(p=>p.id===s.appId));assert.ok(coursesForApp(s.appId).includes(c));}}

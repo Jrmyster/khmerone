@@ -15,8 +15,8 @@ const outfile=join(tmp,'phase6.mjs');
 await build({stdin:{contents:"export {apps} from './data/apps';export * from './data/phase6/catalog';export * from './lib/everyday';export * from './lib/directory';export {practiceLessons} from './data/phase3';",resolveDir:process.cwd()},bundle:true,platform:'node',format:'esm',outfile});
 const {apps,phaseSixApps,utilityIds,practiceLessons,pageSelection,fitImage,webLink,replaceSelection,isoDate,monthCells,filterDirectory,initialFilters,directoryMeta}=await import(pathToFileURL(outfile).href);
 test('six everyday tools extend the 49 original records without replacing or duplicating them',()=>{
- assert.equal(apps.length,65);assert.equal(phaseSixApps.length,6);assert.equal(new Set(apps.map(x=>x.id)).size,65);
- assert.deepEqual(apps.filter(x=>!utilityIds.includes(x.id)&&!x.id.startsWith("atlas-")).map(x=>x.id).sort(),practiceLessons.map(x=>x.id).sort());
+ assert.equal(apps.length,95);assert.equal(phaseSixApps.length,6);assert.equal(new Set(apps.map(x=>x.id)).size,95);
+ assert.deepEqual(apps.filter(x=>!utilityIds.includes(x.id)&&!x.id.startsWith("life-")&&!x.id.startsWith("atlas-")).map(x=>x.id).sort(),practiceLessons.map(x=>x.id).sort());
  for(const a of phaseSixApps){assert.ok(a.title.en);assert.match(a.title.km,/[\u1780-\u17ff]/);assert.ok(a.url.startsWith('/everyday/'));assert.equal(a.offlineReady,false);assert.equal(directoryMeta(a).external,false);assert.equal(directoryMeta(a).connection,'online');assert.ok(filterDirectory(apps,{...initialFilters,q:a.title.km},[]).find(x=>x.id===a.id));}
 });
 test('all new routes and Khmer descriptions indexed',async()=>{
