@@ -51,8 +51,10 @@
 .directory-release .directory-intro,.everyday-main:has(.everyday-hub-grid) .everyday-intro,.gw-subject,.personal-main .personal-hero,.gw-settings h1,.gw-explore{border-radius:15px;padding:clamp(22px,3vw,50px);background:var(--surface);margin:0 0 15px;overflow:hidden;position:relative;isolation:isolate}
 .directory-release .directory-intro{min-height:clamp(210px,19vw,315px);display:flex;flex-direction:column;justify-content:center}
 .directory-release .directory-intro h1,.gw-settings h1,.gw-explore{font-weight:760;font-size:clamp(2rem,3.4vw,3.45rem);line-height:1.16;letter-spacing:-.025em}
-.directory-release .directory-intro h1{max-width:15ch}
-.directory-release .directory-intro p{max-width:44ch;font-size:1.08rem;line-height:1.5}
+.directory-release .directory-intro h1{max-width:23ch;text-wrap:balance;text-shadow:0 2px 8px #04071888}
+:root[data-gateway-ready=true][data-low-data=false][data-contrast=false] .directory-intro h1 span{color:#ffda84}
+:root[data-gateway-ready=true][data-low-data=false] .directory-release .directory-intro p{color:#f5f6ff}
+.directory-release .directory-intro p{max-width:44ch;text-wrap:balance;font-size:1.08rem;line-height:1.5}
 :root[data-gateway-ready=true][data-low-data=false] :is(.directory-intro,.everyday-main:has(.everyday-hub-grid) .everyday-intro,.personal-main .personal-hero,.gw-settings h1,.gw-explore){color:white;background:linear-gradient(90deg,#080c24f5 0%,#0d1133ba 33%,transparent 78%),var(--gw-banner,url(/gateway/sky.webp)) center 51%/cover no-repeat}
 .everyday-main .everyday-intro{--gw-banner:url(/gateway/desk.webp)}
 .personal-main .personal-hero,.gw-settings h1,.gw-explore{--gw-banner:url(/gateway/temple.webp)}
@@ -206,7 +208,7 @@
 .directory-release:has(>.gw-solar-field) .category-browser .category-browser-heading{padding-bottom:clamp(96px,28vw,148px);align-items:center}
 .directory-release:has(>.gw-solar-field) .category-browser .category-browser-heading h2{padding:6px 4px}
 .site-shell [data-page=home] .directory-intro :is(h1,p){text-shadow:0 2px 5px #02071b}
-.site-shell [data-page=home] .directory-intro p{background:linear-gradient(90deg,#090f2a88,transparent)}
+:root[data-low-data=false][data-gateway-ready=true] .site-shell [data-page=home] .directory-intro p{background:linear-gradient(90deg,#090f2ab3,#090f2a88);border-radius:6px;width:fit-content;padding:2px 6px}
 }
 :root[data-low-data=true] .site-shell .directory-intro{padding-top:12px;min-height:0}
 :root[data-contrast=true] .gw-logo{color:#fff}
