@@ -1,3 +1,4 @@
+import atlasIndex from './atlas-index.json';
 import { phaseSixApps } from "./phase6/catalog";
 import { phaseTwoApps } from "./phase2/catalog";
 import { recoveredApps } from "./recovered-apps";
@@ -364,4 +365,13 @@ export const apps: AppEntry[] = [
     icon: "school", url: "/teacher-toolkit", offlineReady: true,
   },
   ...recoveredApps, ...learningLabs, microscopeApp, brainScanApp, bodyWorksApp, phetMathApp, codapApp, ...phaseTwoApps, ...phaseSixApps,
+  ...atlasIndex.map((entry):AppEntry=>({
+    id:'atlas-'+entry.id, url:'/atlas/'+entry.id+'/', title:entry.title,
+    category:AppCategory[entry.category as keyof typeof AppCategory],
+    icon:entry.icon as AppEntry['icon'], categoryLabel:bi('3D studio','ស្ទូឌីយោ 3D'),
+    audience:bi('Students and teachers','សិស្ស និងគ្រូ'), grades:['lower-secondary','high-school','vocational-adult'],
+    tagline:entry.summary,description:entry.summary,offlineReady:false,hasBilingualToggle:true,
+    features:[bi('Interactive 3D and text lessons','មេរៀនអត្ថបទ និងរូបបីវិមាត្រ'),bi('Quiz and optional offline pack','សំណួរ និងកញ្ចប់ក្រៅបណ្ដាញ')],
+    tags:['3D','atlas','បីវិមាត្រ',entry.id]
+  })),
 ];

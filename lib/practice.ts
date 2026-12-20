@@ -1,7 +1,7 @@
 import type { Question } from '../data/phase3/types';
 import { navigationPath } from './directory-navigation';
 
-export const practiceHref = (id: string) => '/practice/' + encodeURIComponent(id);
+export const practiceHref = (id: string) => id.startsWith('atlas-') ? '/atlas/'+encodeURIComponent(id.slice(6))+'/#quiz' : '/practice/' + encodeURIComponent(id);
 export const practiceRouteIds: Record<string,string> = {
   '/learning/dictionary':'learning-dictionary','/learning/speaking':'learning-speaking','/learning/quiz-maker':'learning-quiz-maker',
   '/learning/stories':'learning-stories','/learning/announcements':'learning-announcements','/learning/translation':'learning-translation',

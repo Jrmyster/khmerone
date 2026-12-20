@@ -5,3 +5,4 @@ await mkdir(root+'/controls',{recursive:true});
 for(const [source,target] of [['build/three.module.min.js','three.module.min.js'],['examples/jsm/controls/OrbitControls.js','controls/OrbitControls.js'],['LICENSE','LICENSE.txt']]){
  await copyFile('node_modules/three/'+source,root+'/'+target);
 }
+await import('./prepare-atlas.mjs');

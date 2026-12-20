@@ -118,7 +118,11 @@ for (const name of ['language','science','teaching','work','health','community']
   }
   visitCourse(source);
 }
-for (const file of (await readdir('public', { recursive: true })).filter(file => file.endsWith('.html') && !file.includes('/vendor/') && !file.includes('/node_modules/')).sort()) {
+// Atlas routes are generated directories. Index the actual lesson text once at its canonical URL.
+const atlas=JSON.parse(await readFile('data/atlas.json','utf8'));
+pages.push({href:'/atlas/',title:'3D studio',fields:['3D studio','ស្ទូឌីយោ 3D']});
+for(const d of atlas)pages.push({href:'/atlas/'+d.id+'/',title:d.title.en,fields:d.items.flatMap(row=>row.slice(0,6))});
+for (const file of (await readdir('public', { recursive: true })).filter(file => file.endsWith('.html') && !normalizedPath(file).startsWith('atlas/') && !file.includes('/vendor/') && !file.includes('/node_modules/')).sort()) {
   const html = await readFile('public/' + file, 'utf8');
   const text = decode(html.replace(/<!--[^]*?-->/g, ' ').replace(/<(script|style)\b[^>]*>[^]*?<\/\1>/gi, ' ').replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
   const fields = [text];

@@ -22,6 +22,7 @@ const eslintConfig = defineConfig([
     // Generated, unmodified OCR vendor assets.
     "public/everyday-ocr-v7/**",
     "public/engine-v170/**",
+    "public/atlas/renderer.js",
   ]),
   {
     files: ["components/ui/**/*.{ts,tsx}", "hooks/use-mobile.ts"],

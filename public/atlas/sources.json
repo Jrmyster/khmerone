@@ -1,0 +1,137 @@
+[
+ [
+  "triceratops",
+  "triceratops-horridus-marsh-1889-d8c623be",
+  "Smithsonian Institution, NMNH - Paleobiology Dept.",
+  "CC0-1.0",
+  "https://huggingface.co/datasets/codepawl/smithsonian-3d-glb/resolve/main/lods/triceratops-horridus-marsh-1889-d8c623be/triceratops-horridus-marsh-1889-d8c623be_lod3.glb",
+  null,
+  219164
+ ],
+ [
+  "corallium-gotoense",
+  "corallium-gotoense-75c61f95",
+  "Smithsonian Institution, NMNH - Invertebrate Zoology Dept.",
+  "CC0-1.0",
+  "https://huggingface.co/datasets/codepawl/smithsonian-3d-glb/resolve/main/lods/corallium-gotoense-75c61f95/corallium-gotoense-75c61f95_lod3.glb",
+  null,
+  100184
+ ],
+ [
+  "stegosaurus-stenops-marsh-1887-a",
+  "stegosaurus-stenops-marsh-1887-a-tail-spike-68adcbc1",
+  "Smithsonian Institution, NMNH - Paleobiology Dept.",
+  "CC0-1.0",
+  "https://huggingface.co/datasets/codepawl/smithsonian-3d-glb/resolve/main/lods/stegosaurus-stenops-marsh-1887-a-tail-spike-68adcbc1/stegosaurus-stenops-marsh-1887-a-tail-spike-68adcbc1_lod3.glb",
+  null,
+  83100
+ ],
+ [
+  "1903-wright",
+  "1903-wright-flyer-d8c62e5e",
+  "Smithsonian Institution, National Air and Space Museum",
+  "CC0-1.0",
+  "https://huggingface.co/datasets/codepawl/smithsonian-3d-glb/resolve/main/lods/1903-wright-flyer-d8c62e5e/1903-wright-flyer-d8c62e5e_lod3.glb",
+  null,
+  526396
+ ],
+ [
+  "skylab",
+  "skylab",
+  "NASA (3D Resources)",
+  "NASA media usage guidelines (no US copyright)",
+  "https://huggingface.co/datasets/codepawl/nasa-3d-glb/resolve/main/lods/skylab/skylab_lod3.glb",
+  null,
+  36612
+ ],
+ [
+  "hubble-space-telescope-a",
+  "hubble-space-telescope-a",
+  "NASA (3D Resources)",
+  "NASA media usage guidelines (no US copyright)",
+  "https://huggingface.co/datasets/codepawl/nasa-3d-glb/resolve/main/objects/hubble-space-telescope-a/hubble-space-telescope-a.glb",
+  null,
+  188596
+ ],
+ [
+  "apollo-lunar-module",
+  "apollo-lunar-module",
+  "NASA (3D Resources)",
+  "NASA media usage guidelines (no US copyright)",
+  "https://huggingface.co/datasets/codepawl/nasa-3d-glb/resolve/main/objects/apollo-lunar-module/apollo-lunar-module.glb",
+  null,
+  671028
+ ],
+ [
+  "apple",
+  "food-kit/apple-half",
+  "Kenney",
+  "CC0-1.0",
+  "https://huggingface.co/datasets/rxr1/kenney-glb/resolve/main/engine/food-kit__apple-half/food-kit__apple-half.glb",
+  "https://kenney.nl/assets/food-kit",
+  20984
+ ],
+ [
+  "banana",
+  "food-kit/banana",
+  "Kenney",
+  "CC0-1.0",
+  "https://huggingface.co/datasets/rxr1/kenney-glb/resolve/main/engine/food-kit__banana/food-kit__banana.glb",
+  "https://kenney.nl/assets/food-kit",
+  19588
+ ],
+ [
+  "bread",
+  "food-kit/bread",
+  "Kenney",
+  "CC0-1.0",
+  "https://huggingface.co/datasets/rxr1/kenney-glb/resolve/main/engine/food-kit__bread/food-kit__bread.glb",
+  "https://kenney.nl/assets/food-kit",
+  21388
+ ],
+ [
+  "chair",
+  "furniture-kit/chair",
+  "Kenney",
+  "CC0-1.0",
+  "https://huggingface.co/datasets/rxr1/kenney-glb/resolve/main/engine/furniture-kit__chair/furniture-kit__chair.glb",
+  "https://kenney.nl/assets/furniture-kit",
+  7524
+ ],
+ [
+  "desk",
+  "furniture-kit/desk",
+  "Kenney",
+  "CC0-1.0",
+  "https://huggingface.co/datasets/rxr1/kenney-glb/resolve/main/engine/furniture-kit__desk/furniture-kit__desk.glb",
+  "https://kenney.nl/assets/furniture-kit",
+  10892
+ ],
+ [
+  "laptop",
+  "furniture-kit/laptop",
+  "Kenney",
+  "CC0-1.0",
+  "https://huggingface.co/datasets/rxr1/kenney-glb/resolve/main/engine/furniture-kit__laptop/furniture-kit__laptop.glb",
+  "https://kenney.nl/assets/furniture-kit",
+  4928
+ ],
+ [
+  "windmill",
+  "city-kit-industrial/windmill-low",
+  "Kenney",
+  "CC0-1.0",
+  "https://huggingface.co/datasets/rxr1/kenney-glb/resolve/main/engine/city-kit-industrial__windmill-low/city-kit-industrial__windmill-low.glb",
+  "https://kenney.nl/assets/city-kit-industrial",
+  38000
+ ],
+ [
+  "character-robot",
+  "mini-characters/character-robot",
+  "Kenney",
+  "CC0-1.0",
+  "https://huggingface.co/datasets/rxr1/kenney-glb/resolve/main/engine/mini-characters__character-robot/mini-characters__character-robot.glb",
+  "https://kenney.nl/assets/mini-characters",
+  120088
+ ]
+]

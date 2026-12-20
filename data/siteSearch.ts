@@ -32,6 +32,7 @@ function withParent(parentId: string, document: Omit<SearchDocument, 'category' 
 // Read directly from the content that renders the site; additions to these collections
 // are searchable on the next build without maintaining a second vocabulary list.
 export const siteSearchDocuments: SearchDocument[] = [
+  { id: 'page-atlas', href: '/atlas/', kind: 'page', title: bi('3D studio','ស្ទូឌីយោ 3D'), summary: bi('Choose a model and take a quiz.','ជ្រើសគំរូ និងឆ្លើយសំណួរ។'), fields: ['3D'] },
   { id: 'page-home', href: '/', kind: 'page', title: bi('Khmer One', 'ខ្មែរ វ័ន'), summary: bi('Free bilingual learning tools for Cambodia.', 'ឧបករណ៍សិក្សាឥតគិតថ្លៃសម្រាប់កម្ពុជា។'), fields: ['KhmerOne Khmer One Cambodia education school students teachers offline STEM health finance enterprise'] },
   { id: 'page-learning', href: '/learning', kind: 'page', title: bi('Learning studio', 'កន្លែងសិក្សា'), summary: bi('Eight tools to listen, learn, create and share.', 'ឧបករណ៍ប្រាំបីសម្រាប់ស្តាប់ រៀន បង្កើត និងចែករំលែក។'), fields: ['learning studio tools dictionary speaking quizzes stories announcements translation classroom exchange'] },
   { id: 'page-search', href: '/search', kind: 'page', title: bi('Search Khmer One', 'ស្វែងរកក្នុងខ្មែរ វ័ន'), summary: bi('Find apps, words, stories, lessons and school resources.', 'ស្វែងរកកម្មវិធី ពាក្យ រឿង មេរៀន និងធនធានសាលា។'), fields: ['search find browse discover ស្វែងរក'] },

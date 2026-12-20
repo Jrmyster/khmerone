@@ -39,7 +39,7 @@ test('every catalog app, local page and public HTML page has a search destinatio
     if (!/(^|\/)page\.tsx$/.test(normalized) || normalized.includes('[brandAlias]')) continue;
     if (normalized.includes('[tool]')) { for (const tool of learningTools) assert.ok(destinations.has('/learning/' + tool.id), tool.id); }
     else if (normalized.includes('courses/[id]')) { for (const course of courses) assert.ok(destinations.has('/courses/' + course.id), course.id); }
-    else if (normalized.includes('practice/[id]')) { for (const app of apps.filter(a=>!a.url.startsWith('/everyday/'))) assert.ok(destinations.has('/practice/' + app.id), app.id); }
+    else if (normalized.includes('practice/[id]')) { for (const app of apps.filter(a=>!a.url.startsWith('/everyday/'))) assert.ok(destinations.has(app.id.startsWith('atlas-') ? app.url : '/practice/' + app.id), app.id); }
     else if (normalized.includes('ministries/[slug]')) {
       for (const name of ['community','economy','people']) {
         const source=await readFile('data/ministry-guides/'+name+'.ts','utf8');
@@ -48,7 +48,7 @@ test('every catalog app, local page and public HTML page has a search destinatio
     }
     else assert.ok(destinations.has('/' + normalized.replace(/(^|\/)page\.tsx$/, '')), normalized);
   }
-  for (const file of (await readdir('public', { recursive: true })).filter(file => file.endsWith('.html') && !file.includes('/vendor/') && !file.includes('/node_modules/'))) assert.ok(destinations.has('/' + file.replace(/\\/g, '/')), file);
+  for (const file of (await readdir('public', { recursive: true })).filter(file => file.endsWith('.html') && !file.includes('/vendor/') && !file.includes('/node_modules/'))) assert.ok(destinations.has('/' + file.replace(/\\/g, '/').replace(/^(atlas\/.*)index\.html$/, '$1')), file);
   const generated = JSON.parse(await readFile('data/publicSearch.generated.json', 'utf8'));
   for (const page of generated) {
     const document=documents.find(document=>document.href===page.href);

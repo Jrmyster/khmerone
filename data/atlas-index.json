@@ -1,0 +1,142 @@
+[
+  {
+    "id": "body",
+    "title": {
+      "en": "Human Body Explorer",
+      "km": "ស្វែងយល់ពីរាងកាយមនុស្ស"
+    },
+    "summary": {
+      "en": "Follow oxygen from the lungs through the heart to the brain.",
+      "km": "តាមដានអុកស៊ីសែនពីសួតតាមបេះដូងទៅខួរក្បាល។"
+    },
+    "category": "Health",
+    "icon": "anatomy",
+    "color": "#ff849f"
+  },
+  {
+    "id": "space",
+    "title": {
+      "en": "Khmer Space Explorer",
+      "km": "រុករកអវកាស"
+    },
+    "summary": {
+      "en": "Compare three spacecraft built for very different missions.",
+      "km": "ប្រៀបធៀបយានអវកាសបីដែលមានបេសកកម្មខុសគ្នា។"
+    },
+    "category": "Stem",
+    "icon": "world",
+    "color": "#92b8ff"
+  },
+  {
+    "id": "museum",
+    "title": {
+      "en": "Virtual Science Museum",
+      "km": "សារមន្ទីរវិទ្យាសាស្ត្រនិម្មិត"
+    },
+    "summary": {
+      "en": "Investigate fossils and coral from the Smithsonian collections.",
+      "km": "សិក្សាផូស៊ីល និងផ្កាថ្មពីសារមន្ទីរស្មីតសូនៀន។"
+    },
+    "category": "Stem",
+    "icon": "lab",
+    "color": "#ffbf78"
+  },
+  {
+    "id": "words",
+    "title": {
+      "en": "3D English Vocabulary",
+      "km": "ពាក្យអង់គ្លេសបីវិមាត្រ"
+    },
+    "summary": {
+      "en": "Explore food and classroom objects. Listen and practise a sentence.",
+      "km": "ស្គាល់អាហារ និងវត្ថុក្នុងថ្នាក់។ ស្ដាប់ហើយហាត់និយាយជាប្រយោគ។"
+    },
+    "category": "Languages",
+    "icon": "language",
+    "color": "#78dfb0"
+  },
+  {
+    "id": "computer",
+    "title": {
+      "en": "Virtual Computer Workshop",
+      "km": "រោងជាងកុំព្យូទ័រនិម្មិត"
+    },
+    "summary": {
+      "en": "Separate a computer into parts and trace the path of a file.",
+      "km": "បំបែកកុំព្យូទ័រជាផ្នែកៗ ហើយតាមដានដំណើរឯកសារ។"
+    },
+    "category": "Stem",
+    "icon": "speed",
+    "color": "#63e0ff"
+  },
+  {
+    "id": "geometry",
+    "title": {
+      "en": "3D Geometry Lab",
+      "km": "ពិសោធន៍ធរណីមាត្របីវិមាត្រ"
+    },
+    "summary": {
+      "en": "Resize solids and compare surface area with volume.",
+      "km": "ប្ដូរទំហំរូបធរណីមាត្រ និងប្រៀបធៀបផ្ទៃក្រឡាជាមួយមាឌ។"
+    },
+    "category": "Stem",
+    "icon": "lab",
+    "color": "#b8a1ff"
+  },
+  {
+    "id": "flight",
+    "title": {
+      "en": "Aircraft Engineering Lab",
+      "km": "ពិសោធន៍វិស្វកម្មយន្តហោះ"
+    },
+    "summary": {
+      "en": "Inspect the 1903 Wright Flyer and test a simplified wing.",
+      "km": "ពិនិត្យយន្តហោះរ៉ៃត៍ឆ្នាំ ១៩០៣ និងសាកល្បងស្លាបគំរូ។"
+    },
+    "category": "Stem",
+    "icon": "world",
+    "color": "#7dd4ff"
+  },
+  {
+    "id": "village",
+    "title": {
+      "en": "Build a Sustainable Village",
+      "km": "សង់ភូមិមានចីរភាព"
+    },
+    "summary": {
+      "en": "Plan a village with limited land for homes, fields and trees.",
+      "km": "រៀបចំដីមានកំណត់សម្រាប់ផ្ទះ ស្រែ និងដើមឈើ។"
+    },
+    "category": "SocialStudies",
+    "icon": "world",
+    "color": "#8ce68c"
+  },
+  {
+    "id": "solar",
+    "title": {
+      "en": "Solar Energy Simulator",
+      "km": "ក្លែងធ្វើថាមពលព្រះអាទិត្យ"
+    },
+    "summary": {
+      "en": "Size a solar array for a classroom and compare wind power.",
+      "km": "កំណត់ទំហំប្រព័ន្ធសូឡាសម្រាប់ថ្នាក់រៀន និងប្រៀបធៀបថាមពលខ្យល់។"
+    },
+    "category": "Stem",
+    "icon": "lab",
+    "color": "#ffcd61"
+  },
+  {
+    "id": "tomorrow",
+    "title": {
+      "en": "Cambodia Tomorrow Simulator",
+      "km": "កម្ពុជាថ្ងៃស្អែក"
+    },
+    "summary": {
+      "en": "Share limited power between a school, a water pump and automation.",
+      "km": "បែងចែកថាមពលមានកំណត់ឱ្យសាលា ម៉ាស៊ីនបូមទឹក និងស្វ័យប្រវត្តិកម្ម។"
+    },
+    "category": "SocialStudies",
+    "icon": "world",
+    "color": "#e8a8ff"
+  }
+]

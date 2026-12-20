@@ -14,7 +14,7 @@ await build({stdin:{contents:"export {apps} from './data/apps'; export {courses}
 const {apps,courses,practiceLessons,diagnosticItems,reviewCards,schoolConnections,learningKeys,diagnosticOptions,readAssessment,recommendations,readReview,scheduleReview,dueReviews,resumeHref,makeMaterial,materialHtml,courseProgressKey,progressKey}=await import(pathToFileURL(outfile).href);
 const day=86400000;
 test('preserves all 49 tools, 15 pathways, 58 ordered steps and 98 knowledge questions',()=>{
- assert.equal(apps.length,55);assert.equal(courses.length,15);assert.equal(courses.flatMap(c=>c.steps).length,58);assert.equal(practiceLessons.length,49);assert.equal(reviewCards.filter(c=>c.kind==='knowledge').length,98);
+ assert.equal(apps.length,65);assert.equal(courses.length,15);assert.equal(courses.flatMap(c=>c.steps).length,58);assert.equal(practiceLessons.length,49);assert.equal(reviewCards.filter(c=>c.kind==='knowledge').length,98);
 });
 test('diagnostic has twelve questions, six categories, exactly one correct option and varied answer positions',()=>{
  assert.equal(diagnosticItems.length,12);assert.equal(new Set(diagnosticItems.map(q=>q.category)).size,6);const positions=new Set();
