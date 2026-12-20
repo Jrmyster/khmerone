@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef} from 'react';
-/** Only the filaments need repainting. The photosphere remains a compressed WebP. */
+/** Flowing convection bands and filaments over a static, low-cost solar texture. */
 export function SolarCorona({still}:{still:boolean}){
  const canvas=useRef<HTMLCanvasElement>(null);
  useEffect(()=>{
@@ -11,6 +11,32 @@ export function SolarCorona({still}:{still:boolean}){
   const paint=()=>{
    const time=performance.now()/1000;
    ctx.clearRect(0,0,400,400);
+   // Advect hot ribbons around drifting vortices, fading at the solar limb.
+   ctx.save();
+   ctx.translate(193,193);
+   ctx.beginPath();ctx.arc(0,0,133,0,2*Math.PI);ctx.clip();
+   ctx.globalCompositeOperation='lighter';
+   for(let i=0;i<36;i++){
+    const phase=i*2.399;
+    const orbit=115*Math.sqrt((i+.5)/36);
+    const turn=phase+time*.095+Math.sin(phase+time*.57)*.13;
+    ctx.save();
+    ctx.translate(orbit*Math.cos(turn),orbit*Math.sin(turn));
+    ctx.rotate(turn+time*(i%2?.42:-.37));
+    const heat=.5+.5*Math.sin(time*1.6+phase);
+    for(let k=0;k<3;k++){
+     ctx.beginPath();
+     ctx.moveTo(-42,8+k*4);
+     ctx.bezierCurveTo(-15,-38+heat*23+k*6,38,-27+k*5,20,9+k*3);
+     ctx.bezierCurveTo(11,26,-12,12,-2,4+k*2);
+     ctx.strokeStyle='rgba(255,75,6,.06)';ctx.lineWidth=13;ctx.stroke();
+     ctx.setLineDash([24,125]);ctx.lineDashOffset=-((time*39+i*23+k*4)%149);
+     ctx.strokeStyle='rgba(255,192,57,'+(.12+heat*.38)+')';
+     ctx.lineWidth=2.7;ctx.stroke();ctx.setLineDash([]);
+    }
+    ctx.restore();
+   }
+   ctx.restore();
    ctx.globalCompositeOperation='lighter';
    for(let i=0;i<13;i++){
     const phase=i*2.399,angle=phase+0.065*Math.sin(time*.44+phase);
@@ -34,5 +60,5 @@ export function SolarCorona({still}:{still:boolean}){
   observer.observe(surface);motion.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);
   return()=>{observer.disconnect();window.clearInterval(timer);motion.removeEventListener('change',sync);document.removeEventListener('visibilitychange',sync)};
  },[still]);
- return <span className="gw-sun" aria-hidden="true"><canvas ref={canvas} width="400" height="400"/></span>
+ return <span className="gw-solar-field" aria-hidden="true"><span className="gw-sun"><canvas ref={canvas} width="400" height="400"/></span></span>
 }

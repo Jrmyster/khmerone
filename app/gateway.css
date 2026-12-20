@@ -182,13 +182,20 @@
 :root:is([data-low-data=true],[data-motion=reduce]) *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.site-shell>.gw-rail,.site-shell>.gw-dock,.gw-photo,.gw-modes{display:none!important}.site-shell:has(.gw-rail){padding:0!important}}
-.gw-sun{display:block;position:absolute;pointer-events:none;top:0;left:60%;width:clamp(136px,13vw,232px);aspect-ratio:1;transform:translateX(-50%);z-index:-1;mix-blend-mode:screen;background:center/contain no-repeat url(/gateway/sun.webp);animation:gw-radiance 5s ease-in-out infinite alternate}
-.gw-sun canvas{width:100%;height:100%}
-@keyframes gw-radiance{from{filter:brightness(.95) saturate(1.18)}to{filter:brightness(1.23) saturate(1.32)}}
+/* A sunrise behind the directory. Its zero-height anchor follows the search bar on phones. */
+.directory-workspace:has(.gw-solar-field){isolation:isolate}
+.gw-solar-field{position:relative;display:block;height:0;flex:none;z-index:-1;pointer-events:none;--rise:clamp(88px,8vw,124px)}
+.gw-solar-field::before,.gw-sun{content:"";position:absolute;left:51%;top:var(--rise);transform:translate(-50%,-50%);aspect-ratio:1}
+.gw-solar-field::before{width:110%;aspect-ratio:2.8;background:radial-gradient(ellipse,#ffad40a6 0%,#f3541359 24%,#98184636 46%,transparent 72%)}
+.gw-sun{width:calc(var(--rise) * 2.6);background:center/contain no-repeat url(/gateway/sun.webp);mask-image:radial-gradient(circle at 48.3% 48.3%,black 49%,transparent 69%)}
+.gw-sun canvas{display:block;width:100%;height:100%}
+.gw-solar-field + .category-browser .category-browser-heading{min-height:clamp(88px,8vw,124px)}
 @media(max-width:999px){
-.gw-sun{left:auto;right:2%;width:115px;transform:none}
-.site-shell [data-page=home] .directory-intro{padding-top:80px;min-height:232px}
-.site-shell [data-page=home] .directory-intro h1{max-width:78%}
+.gw-solar-field{--rise:78px}
+.gw-solar-field + .category-browser .category-browser-heading{min-height:78px;align-items:flex-start}
+.gw-solar-field::before{width:148%;aspect-ratio:2}
+.gw-solar-field + .category-browser .category-browser-heading h2{padding:6px 4px;background:var(--canvas);border-radius:8px}
+.gw-solar-field + .category-browser .category-all{background:var(--surface-strong)}
 .site-shell [data-page=home] .directory-intro :is(h1,p){text-shadow:0 2px 5px #02071b}
 .site-shell [data-page=home] .directory-intro p{background:linear-gradient(90deg,#090f2a88,transparent)}
 }
@@ -201,6 +208,4 @@
 :root:not([data-theme=light],[data-theme=sepia]) .gw-logo:before{mix-blend-mode:screen}
 .site-shell .directory-results-head h1,.personal-main .personal-hero h1,.everyday-main .everyday-intro h1,.site-shell .compact-tool-card h3{font-weight:720}
 @media(max-width:759px){:root[data-low-data=true] .site-shell :is(.gw-list,.gw-search-results) .compact-tool-card{display:flex}}
-/* Block the skyline only beneath the solar disk, leaving the outer flares luminous. */
-.directory-intro:has(.gw-sun)::before{content:"";position:absolute;pointer-events:none;z-index:-2;top:0;left:60%;width:clamp(136px,13vw,232px);aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(circle closest-side at 48.3% 48.3%,#170400 0% 68%,transparent 75%)}
-@media(max-width:999px){.directory-intro:has(.gw-sun)::before{left:auto;right:2%;width:115px;transform:none}}
+@media print{.gw-solar-field{display:none}}
