@@ -6,7 +6,7 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   {
-    files: ["components/TeacherAudioMaker.tsx", "components/learning/**/*.tsx", "components/SiteSearch.tsx", "components/ComputerEngineeringLab.tsx", "components/TeacherToolkit.tsx", "components/KhmerOneBar.tsx"],
+    files: ["components/TeacherAudioMaker.tsx", "components/learning/**/*.tsx", "components/SiteSearch.tsx", "components/ComputerEngineeringLab.tsx", "components/TeacherToolkit.tsx", "components/KhmerOneBar.tsx", "components/phase6/**/*.tsx"],
     rules: {
       // Native navigation preserves the verified workaround for Vinext Link transition failures.
       "@next/next/no-html-link-for-pages": "off",
@@ -19,6 +19,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated, unmodified OCR vendor assets.
+    "public/everyday-ocr-v7/**",
   ]),
   {
     files: ["components/ui/**/*.{ts,tsx}", "hooks/use-mobile.ts"],

@@ -17,9 +17,9 @@ export function DocumentScanner({t}:{t:T}){
   try{
    const image=await loadImage(file);const dims=fitImage(image.naturalWidth,image.naturalHeight,2200),canvas=document.createElement('canvas');canvas.width=dims.width;canvas.height=dims.height;
    const ctx=canvas.getContext('2d');if(!ctx)throw Error('canvas');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(image,0,0,canvas.width,canvas.height);
-   const url=location.origin+base+'/tesseract.esm.min.js';const module=await import(/* @vite-ignore */ url) as {default:typeof Tesseract};
+   const url=location.origin+base+'/tesseract.esm.min.js';const ocrModule=await import(/* @vite-ignore */ url) as {default:typeof Tesseract};
    if(token.current!==run)return;
-   w=await module.default.createWorker(lang==='both'?['khm','eng']:[lang],1,{workerPath:location.origin+base+'/worker.min.js',corePath:location.origin+base,langPath:location.origin+base,workerBlobURL:false,legacyCore:false,legacyLang:false,logger:m=>{if(token.current===run){setStatus(m.status==='recognizing text'?'recognize':'load');setPercent(Math.round(m.progress*100));}}});
+   w=await ocrModule.default.createWorker(lang==='both'?['khm','eng']:[lang],1,{workerPath:location.origin+base+'/worker.min.js',corePath:location.origin+base,langPath:location.origin+base,workerBlobURL:false,legacyCore:false,legacyLang:false,logger:m=>{if(token.current===run){setStatus(m.status==='recognizing text'?'recognize':'load');setPercent(Math.round(m.progress*100));}}});
    if(token.current!==run){await w.terminate();return;}worker.current=w;
    const output=await w.recognize(canvas);
    if(token.current===run){const text=output.data.text.trim();setResult(text);setStatus(text?'done':'empty');}

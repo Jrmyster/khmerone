@@ -11,6 +11,8 @@ export function fileLabel(name:string,bytes:number){return name+' · '+sizeLabel
 export function sizeLabel(bytes:number){return bytes>=1048576?(bytes/1048576).toFixed(2)+' MB':Math.max(1,Math.round(bytes/1024))+' KB';}
 export function usePreview(blob:Blob|null){
  const [url,setUrl]=useState('');
+ // Object URLs are browser resources; synchronize and revoke them with the selected blob.
+ // eslint-disable-next-line react-hooks/set-state-in-effect
  useEffect(()=>{if(!blob){setUrl('');return;}const value=URL.createObjectURL(blob);setUrl(value);return()=>URL.revokeObjectURL(value);},[blob]);
  return url;
 }

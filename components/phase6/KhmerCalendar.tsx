@@ -8,6 +8,8 @@ function today(){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Phnom_P
 const weekdays=[['Sun','អា'],['Mon','ច'],['Tue','អ'],['Wed','ពុ'],['Thu','ព្រ'],['Fri','សុ'],['Sat','សៅ']];
 export function KhmerCalendar({t,locale}:{t:T;locale:Locale}){
  const [selected,setSelected]=useState('2026-12-20'),[now,setNow]=useState('2026-12-20'),[invalid,setInvalid]=useState(false);
+ // Reconcile the rendered date with Cambodia time after hydration.
+ // eslint-disable-next-line react-hooks/set-state-in-effect
  useEffect(()=>{const d=today();setSelected(d);setNow(d)},[]);
  const y=Number(selected.slice(0,4)),m=Number(selected.slice(5,7)),d=Number(selected.slice(8,10));
  const local=locale==='km',number=(n:number)=>local?toKhmerNumber(n):String(n);
