@@ -86,6 +86,7 @@ export default function Home() {
     if (importRef.current) importRef.current.value = '';
   };
   const connectionDetail = (app: AppEntry) => {
+    if (['vocabulary-review','science-measurement','classroom-tools','spreadsheet-practice','hygiene-learning','cambodia-geography'].includes(app.id)) return en ? 'Open online. Core activities run in the browser without a separate service; offline reopening is not guaranteed.' : 'បើកពេលមានអ៊ីនធឺណិត។ សកម្មភាពដំណើរការក្នុងកម្មវិធីរុករកដោយមិនប្រើសេវាផ្សេង។ មិនធានាថាអាចបើកឡើងវិញក្រៅបណ្ដាញបានទេ។';
     if (['learning-labs','eye-optics','virtual-microscope','brain-scan-explorer','body-works'].includes(app.id)) return en ? 'Open online and download the learning pack. Wait for confirmation; optional audio and linked external sites may still need internet.' : 'បើកពេលមានអ៊ីនធឺណិត ហើយទាញយកកញ្ចប់មេរៀន។ រង់ចាំការបញ្ជាក់។ សំឡេង និងគេហទំព័រខាងក្រៅអាចត្រូវការអ៊ីនធឺណិត។';
     if (['phet-math','codap-evidence-lab'].includes(app.id)) return en ? 'Khmer One guide; the separate PhET or CODAP activity needs internet and is not included in the offline pack.' : 'មគ្គុទ្ទេសក៍ខ្មែរ វ័ន។ សកម្មភាព PhET ឬ CODAP ត្រូវការអ៊ីនធឺណិត និងមិនរួមក្នុងកញ្ចប់ក្រៅបណ្ដាញទេ។';
     if (app.id === 'teacher-toolkit') return en ? 'Open online and select Make available offline. Wait for confirmation, then test airplane mode. Drafts remain on this browser.' : 'បើកពេលមានអ៊ីនធឺណិត រួចជ្រើសប្រើក្រៅបណ្ដាញ។ រង់ចាំបញ្ជាក់ ហើយសាកល្បងបិទអ៊ីនធឺណិត។ សេចក្ដីព្រាងនៅលើកម្មវិធីរុករកនេះ។';

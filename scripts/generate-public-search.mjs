@@ -23,7 +23,7 @@ function readableStrings(source) {
     if (ts.isStringLiteralLike(node)) {
       const parent = node.parent;
       if (ts.isJsxAttribute(parent) && ['title', 'alt', 'placeholder', 'aria-label'].includes(propertyName(parent))) strings.push(node.text);
-      if (ts.isCallExpression(parent) && ts.isIdentifier(parent.expression) && ['tr', 'bi', 'text', 'choose'].includes(parent.expression.text)) strings.push(node.text);
+      if (ts.isCallExpression(parent) && ts.isIdentifier(parent.expression) && (['tr', 'bi', 'text', 'choose'].includes(parent.expression.text) || (source.fileName.includes('/components/phase2/') && parent.expression.text === 't'))) strings.push(node.text);
       if (ts.isPropertyAssignment(parent) && parent.initializer === node) {
         let localized = false;
         for (let ancestor = parent; ancestor; ancestor = ancestor.parent) if (ts.isPropertyAssignment(ancestor) && ['en', 'km'].includes(propertyName(ancestor))) localized = true;
@@ -65,7 +65,14 @@ for (const file of (await readdir('app', { recursive: true })).map(normalizedPat
   const routes = route === '/ministries/[slug]' ? ministrySlugs : route === '/learning/[tool]' ? Object.keys(toolComponents).map(tool => '/learning/' + tool) : [route];
   if (routes.some(path => path.includes('['))) throw new Error(`Add concrete public destinations for ${route} to the search generator.`);
   for (const href of routes) {
-    const fields = [...new Set(await pageText('app/' + file, href))];
+    const indexed = await pageText('app/' + file, href);
+    const phaseData = { '/vocabulary-review':['vocabulary'], '/hygiene-learning':['hygieneSteps','hygieneQuestions'], '/cambodia-geography':['provinces','regions','geographyQuestions'] }[href];
+    if (phaseData) {
+      const content = await sourceFile(normalizedPath(resolve('data/phase2/lessons.ts')));
+      function collect(node) { if (ts.isStringLiteralLike(node)) indexed.push(node.text); ts.forEachChild(node, collect); }
+      for (const statement of content.statements) if (ts.isVariableStatement(statement)) for (const declaration of statement.declarationList.declarations) if (ts.isIdentifier(declaration.name) && phaseData.includes(declaration.name.text) && declaration.initializer) collect(declaration.initializer);
+    }
+    const fields = [...new Set(indexed)];
     const source = await sourceFile(normalizedPath(resolve('app/' + file)));
     let title = href === '/' ? 'Khmer One' : href.split('/').pop().replace(/-/g, ' ');
     function findTitle(node) { if (ts.isPropertyAssignment(node) && propertyName(node) === 'title' && ts.isStringLiteralLike(node.initializer)) title = node.initializer.text; ts.forEachChild(node, findTitle); }
