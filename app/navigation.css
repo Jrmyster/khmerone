@@ -102,3 +102,8 @@ body:has(.directory-release) .cosmic-jungle-background { opacity:.22; }
 }
 @media(max-width:365px) { .portal-bar-inner { gap:4px; padding-inline:8px; }.portal-brand { gap:4px; }.portal-brand strong { font-size:14px; } }
 @media print { .portal-bar,.portal-return,.directory-back,.directory-category-select,.directory-search-tabs,.active-filters,.directory-help { display:none!important; } }
+
+/* Phase 3 practice entry points preserve Open, Save and Details actions. */
+.tool-practice-link{display:inline-flex;align-items:center;min-height:44px;color:var(--cyan);font-weight:650;text-decoration:underline;text-underline-offset:3px;align-self:flex-start;overflow-wrap:anywhere}
+.portal-return{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center}.portal-return .portal-practice{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media print{.tool-practice-link,.portal-practice{display:none!important}}

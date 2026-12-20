@@ -25,7 +25,19 @@ export const vocabulary=[
  ['community','Community','សហគមន៍','Our community works together.','សហគមន៍របស់យើងធ្វើការជាមួយគ្នា។'],
  ['healthy','Healthy','មានសុខភាពល្អ','Clean water helps us stay healthy.','ទឹកស្អាតជួយឱ្យយើងមានសុខភាពល្អ។'],
  ['future','Future','អនាគត','We are learning for the future.','យើងកំពុងរៀនសម្រាប់អនាគត។'],
-].map(([id,en,km,exampleEn,exampleKm],index)=>({id,word:bi(en,km),example:bi(exampleEn,exampleKm),topic:index<8?'school':index<16?'science':'daily'}));
+ ['library','Library','បណ្ណាល័យ','We study in the library.','យើងសិក្សាក្នុងបណ្ណាល័យ។'],
+ ['compare','Compare','ប្រៀបធៀប','Compare the two answers.','ប្រៀបធៀបចម្លើយទាំងពីរ។'],
+ ['explain','Explain','ពន្យល់','Explain your reasoning.','ពន្យល់ការគិតរបស់អ្នក។'],
+ ['group','Group','ក្រុម','Work in a small group.','ធ្វើការក្នុងក្រុមតូច។'],
+ ['volume','Volume','មាឌ','Measure the volume of water.','វាស់មាឌទឹក។'],
+ ['density','Density','ដង់ស៊ីតេ','Density equals mass divided by volume.','ដង់ស៊ីតេស្មើម៉ាសចែកមាឌ។'],
+ ['force','Force','កម្លាំង','A force can change motion.','កម្លាំងអាចផ្លាស់ប្តូរចលនា។'],
+ ['prediction','Prediction','ការព្យាករ','Make a prediction before testing.','ធ្វើការព្យាករមុនសាកល្បង។'],
+ ['budget','Budget','ថវិកា','Make a budget for supplies.','រៀបចំថវិកាសម្រាប់សម្ភារៈ។'],
+ ['direction','Direction','ទិសដៅ','Which direction is north?','តើទិសណាជាទិសខាងជើង?'],
+ ['cooperate','Cooperate','សហការ','We cooperate to solve a problem.','យើងសហការដើម្បីដោះស្រាយបញ្ហា។'],
+ ['resource','Resource','ធនធាន','Share learning resources.','ចែករំលែកធនធានសិក្សា។'],
+].map(([id,en,km,exampleEn,exampleKm],index)=>({id,word:bi(en,km),example:bi(exampleEn,exampleKm),topic:index<8||(index>=24&&index<28)?'school':(index>=8&&index<16)||(index>=28&&index<32)?'science':'daily'}));
 
 export const hygieneSteps=[
  {id:'wet',text:bi('Wet hands with clean running water and apply soap.','ធ្វើឱ្យដៃសើមដោយទឹកស្អាតដែលហូរ រួចប្រើសាប៊ូ។')},
@@ -53,4 +65,14 @@ export const geographyQuestions=[
  {q:bi('Find Stung Treng in the north.','រកខេត្តស្ទឹងត្រែងនៅភាគខាងជើង។'),answer:'KH-19'},
  {q:bi('Find Koh Kong on the southwest coast.','រកខេត្តកោះកុងនៅឆ្នេរភាគនិរតី។'),answer:'KH-9'},
  {q:bi('Find Kampong Chhnang, near Tonle Sap.','រកខេត្តកំពង់ឆ្នាំង នៅជិតទន្លេសាប។'),answer:'KH-4'},
+ {q:bi('Find Battambang.','រកខេត្តបាត់ដំបង។'),answer:'KH-2'},
+ {q:bi('Find Kampot.','រកខេត្តកំពត។'),answer:'KH-7'},
+ {q:bi('Find Mondulkiri.','រកខេត្តមណ្ឌលគិរី។'),answer:'KH-11'},
+ {q:bi('Find Kratie.','រកខេត្តក្រចេះ។'),answer:'KH-10'},
+ {q:bi('Find Preah Vihear.','រកខេត្តព្រះវិហារ។'),answer:'KH-13'},
+ {q:bi('Find Takeo.','រកខេត្តតាកែវ។'),answer:'KH-21'},
+ {q:bi('Find Banteay Meanchey.','រកខេត្តបន្ទាយមានជ័យ។'),answer:'KH-1'},
+ {q:bi('Find Kampong Thom.','រកខេត្តកំពង់ធំ។'),answer:'KH-6'},
+ {q:bi('Find Prey Veng.','រកខេត្តព្រៃវែង។'),answer:'KH-14'},
+ {q:bi('Find Kep.','រកខេត្តកែប។'),answer:'KH-23'},
 ];

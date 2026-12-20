@@ -5,7 +5,11 @@ import {convertUnit,quantityRatio,roundSignificant,units,nearlyEqual,type Dimens
 import {ToolFrame,translate} from './ToolFrame';
 const number=(s:string)=>s.trim()===''?NaN:Number(s);
 const format=(n:number)=>Number(n.toPrecision(10)).toString();
-const practice=[{en:'Convert 2.5 m to cm.',km:'បម្លែង 2.5 m ទៅ cm។',answer:250,unit:'cm',why:'2.5 × 100 = 250 cm'},{en:'A block has mass 24 g and volume 8 mL. Find its density.',km:'វត្ថុមានម៉ាស 24 g និងមាឌ 8 mL។ គណនាដង់ស៊ីតេ។',answer:3,unit:'g/mL',why:'24 ÷ 8 = 3 g/mL'},{en:'0.5 mol in 2 L of solution. Find its concentration.',km:'0.5 mol ក្នុងសូលុយស្យុង 2 L។ គណនាកំហាប់។',answer:.25,unit:'mol/L',why:'0.5 ÷ 2 = 0.25 mol/L'},{en:'Convert 0 °C to kelvin.',km:'បម្លែង 0 °C ទៅ K។',answer:273.15,unit:'K',why:'0 + 273.15 = 273.15 K'}];
+const practice=[{en:'Convert 2.5 m to cm.',km:'បម្លែង 2.5 m ទៅ cm។',answer:250,unit:'cm',why:'2.5 × 100 = 250 cm'},{en:'A block has mass 24 g and volume 8 mL. Find its density.',km:'វត្ថុមានម៉ាស 24 g និងមាឌ 8 mL។ គណនាដង់ស៊ីតេ។',answer:3,unit:'g/mL',why:'24 ÷ 8 = 3 g/mL'},{en:'0.5 mol in 2 L of solution. Find its concentration.',km:'0.5 mol ក្នុងសូលុយស្យុង 2 L។ គណនាកំហាប់។',answer:.25,unit:'mol/L',why:'0.5 ÷ 2 = 0.25 mol/L'},{en:'Convert 0 °C to kelvin.',km:'បម្លែង 0 °C ទៅ K។',answer:273.15,unit:'K',why:'0 + 273.15 = 273.15 K'},
+{en:'Convert 0.75 L to mL.',km:'បម្លែង 0.75 L ទៅ mL។',answer:750,unit:'mL',why:'0.75 × 1000 = 750 mL'},
+{en:'Convert 180 seconds to minutes.',km:'បម្លែង 180 វិនាទីទៅនាទី។',answer:3,unit:'min',why:'180 ÷ 60 = 3 min'},
+{en:'A mass of 45 g has volume 15 mL. Find density.',km:'ម៉ាស 45 g មានមាឌ 15 mL។ គណនាដង់ស៊ីតេ។',answer:3,unit:'g/mL',why:'45 ÷ 15 = 3 g/mL'},
+{en:'Find the molarity of 1.2 mol in 3 L of solution.',km:'គណនាកំហាប់ម៉ូលនៃ 1.2 mol ក្នុងសូលុយស្យុង 3 L។',answer:.4,unit:'mol/L',why:'1.2 ÷ 3 = 0.4 mol/L'}];
 export function ScienceMeasurement(){
  const settings=usePortalSettings(),t=translate(settings.locale);
  const [dim,setDim]=useState<Dimension>('length'),[from,setFrom]=useState('m'),[to,setTo]=useState('cm'),[value,setValue]=useState('2.5'),[mode,setMode]=useState('density'),[n,setN]=useState('24'),[d,setD]=useState('8'),[sig,setSig]=useState('0.004568'),[digits,setDigits]=useState('3'),[q,setQ]=useState(0),[answer,setAnswer]=useState(''),[checked,setChecked]=useState(false);

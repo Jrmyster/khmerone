@@ -59,6 +59,7 @@ async function pageText(file, route, seen = new Set()) {
   return fields;
 }
 for (const file of (await readdir('app', { recursive: true })).map(normalizedPath).filter(file => /(^|\/)page\.tsx$/.test(file)).sort()) {
+  if (file.includes('practice/[id]')) continue; // Indexed individually below.
   if (file.includes('[brandAlias]')) continue; // Aliases resolve to the already indexed home page.
   const route = '/' + file.replace(/(^|\/)page\.tsx$/, '');
   const ministrySlugs = route === '/ministries/[slug]' ? (await Promise.all(['community','economy','people'].map(name => readFile('data/ministry-guides/'+name+'.ts', 'utf8')))).flatMap(source => [...source.matchAll(/slug:\s*'([^']+)'/g)].map(match => '/ministries/'+match[1])) : [];
@@ -79,6 +80,22 @@ for (const file of (await readdir('app', { recursive: true })).map(normalizedPat
     findTitle(source);
     pages.push({ href, title, fields });
   }
+}
+// Each tool-specific companion lesson gets only its own bilingual search text.
+for (const name of ['language','stem','life','community']) {
+  const source = await sourceFile(normalizedPath(resolve('data/phase3/'+name+'.ts')));
+  function visitPractice(node) {
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 'l') {
+      const [id,title,concept,task] = node.arguments;
+      if (!ts.isStringLiteral(id) || !ts.isArrayLiteralExpression(title)) throw new Error('Invalid practice lesson');
+      const fields = [];
+      function collect(node) { if (ts.isStringLiteralLike(node)) fields.push(node.text); ts.forEachChild(node, collect); }
+      for (const field of [title,concept,task]) collect(field);
+      pages.push({href:'/practice/'+id.text,title:title.elements[0].text+' · Guided practice',fields:[...new Set(fields)]});
+    }
+    ts.forEachChild(node, visitPractice);
+  }
+  visitPractice(source);
 }
 for (const file of (await readdir('public', { recursive: true })).filter(file => file.endsWith('.html') && !file.includes('/vendor/') && !file.includes('/node_modules/')).sort()) {
   const html = await readFile('public/' + file, 'utf8');

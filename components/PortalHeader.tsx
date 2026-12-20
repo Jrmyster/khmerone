@@ -5,6 +5,7 @@ import { ArrowLeft, Bookmark, Languages, Menu, Search } from 'lucide-react';
 import { ThemeSwitcher } from './ThemeSwitcher';
 import { AngkorWatIcon } from './AngkorWatIcon';
 import { usePortalSettings } from '@/hooks/usePortalSettings';
+import { practiceHref, practiceId } from '@/lib/practice';
 import { markDirectoryReturn, readDirectoryReturn, type DirectoryReturn } from '@/lib/directory-navigation';
 
 export function PortalHeader({ settings, tool = false }: { settings: ReturnType<typeof usePortalSettings>; tool?: boolean }) {
@@ -12,8 +13,9 @@ export function PortalHeader({ settings, tool = false }: { settings: ReturnType<
   const en = locale === 'en';
   const menu = useRef<HTMLDetailsElement>(null);
   const [back, setBack] = useState<DirectoryReturn | null>(null);
+  const [practice, setPractice] = useState<string | null>(null);
   useEffect(() => {
-    const frame = requestAnimationFrame(() => { if (tool) setBack(readDirectoryReturn()); });
+    const frame = requestAnimationFrame(() => { if (tool) {setBack(readDirectoryReturn()); setPractice(practiceId(location.pathname,location.hash));} });
     const close = (event: PointerEvent) => { if (event.target instanceof Node && !menu.current?.contains(event.target)) menu.current?.removeAttribute('open'); };
     const escape = (event: KeyboardEvent) => { if (event.key === 'Escape' && menu.current?.open && !menu.current.querySelector('.theme-picker')) { menu.current.open = false; menu.current.querySelector('summary')?.focus(); } };
     document.addEventListener('pointerdown', close); document.addEventListener('keydown', escape);
@@ -36,6 +38,6 @@ export function PortalHeader({ settings, tool = false }: { settings: ReturnType<
         </div>
       </details>
     </div></header>
-    {tool && <div className="wrap portal-return"><a href={back?.href || '/?view=tools#directory'} onClick={() => { if (back) markDirectoryReturn(); }}><ArrowLeft size={17}/>{back ? (en ? 'Back to your results' : 'ត្រឡប់ទៅលទ្ធផលរបស់អ្នក') : (en ? 'Browse tools' : 'រកមើលឧបករណ៍')}</a></div>}
+    {tool && <div className="wrap portal-return"><a href={back?.href || '/?view=tools#directory'} onClick={() => { if (back) markDirectoryReturn(); }}><ArrowLeft size={17}/>{back ? (en ? 'Back to your results' : 'ត្រឡប់ទៅលទ្ធផលរបស់អ្នក') : (en ? 'Browse tools' : 'រកមើលឧបករណ៍')}</a>{practice && <a className="portal-practice" href={practiceHref(practice)}>{en ? 'Guided practice' : 'សកម្មភាពហាត់'} →</a>}</div>}
   </>;
 }

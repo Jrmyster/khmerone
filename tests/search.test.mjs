@@ -38,6 +38,7 @@ test('every catalog app, local page and public HTML page has a search destinatio
     const normalized = file.replace(/\\/g, '/');
     if (!/(^|\/)page\.tsx$/.test(normalized) || normalized.includes('[brandAlias]')) continue;
     if (normalized.includes('[tool]')) { for (const tool of learningTools) assert.ok(destinations.has('/learning/' + tool.id), tool.id); }
+    else if (normalized.includes('practice/[id]')) { for (const app of apps) assert.ok(destinations.has('/practice/' + app.id), app.id); }
     else if (normalized.includes('ministries/[slug]')) {
       for (const name of ['community','economy','people']) {
         const source=await readFile('data/ministry-guides/'+name+'.ts','utf8');
