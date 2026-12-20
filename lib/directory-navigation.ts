@@ -5,7 +5,7 @@ export function directoryView(path: string, search: string, hash: string): Direc
   if (view === 'tools' || view === 'content' || view === 'collections') return view;
   if (path === '/search') return 'content';
   if (hash === '#collections') return 'collections';
-  if (['#directory', '#apps', '#directory-results'].includes(hash) || ['q', 'category', 'audience', 'grade', 'language', 'connection', 'format', 'saved', 'tools'].some(k => p.has(k))) return 'tools';
+  if (['#directory', '#apps', '#directory-results', '#educational-tools'].includes(hash) || ['q', 'category', 'audience', 'grade', 'language', 'connection', 'format', 'saved', 'tools'].some(k => p.has(k))) return 'tools';
   return 'home';
 }
 export function safeDirectoryHref(href: unknown): href is string {
@@ -13,7 +13,7 @@ export function safeDirectoryHref(href: unknown): href is string {
   try { const u = new URL(href, 'https://directory.invalid'); return u.origin === 'https://directory.invalid' && (u.pathname === '/' || u.pathname === '/search'); } catch { return false; }
 }
 export function navigationPath(path: string) {
-  return path === '/engine-lab.html' ? '/engine-lab' : path;
+  return path.replace(/\/index\.html$/, '').replace(/\/$/, '').replace(/^(\/engine-lab|\/codap-lab)\.html$/, '$1') || '/';
 }
 export const returnKey = 'khmerone-directory-return-v1';
 export type DirectoryReturn = { href: string; destination: string; scroll: number; focusId?: string };

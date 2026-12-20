@@ -86,6 +86,8 @@ export default function Home() {
     if (importRef.current) importRef.current.value = '';
   };
   const connectionDetail = (app: AppEntry) => {
+    if (['learning-labs','eye-optics','virtual-microscope','brain-scan-explorer','body-works'].includes(app.id)) return en ? 'Open online and download the learning pack. Wait for confirmation; optional audio and linked external sites may still need internet.' : 'បើកពេលមានអ៊ីនធឺណិត ហើយទាញយកកញ្ចប់មេរៀន។ រង់ចាំការបញ្ជាក់។ សំឡេង និងគេហទំព័រខាងក្រៅអាចត្រូវការអ៊ីនធឺណិត។';
+    if (['phet-math','codap-evidence-lab'].includes(app.id)) return en ? 'Khmer One guide; the separate PhET or CODAP activity needs internet and is not included in the offline pack.' : 'មគ្គុទ្ទេសក៍ខ្មែរ វ័ន។ សកម្មភាព PhET ឬ CODAP ត្រូវការអ៊ីនធឺណិត និងមិនរួមក្នុងកញ្ចប់ក្រៅបណ្ដាញទេ។';
     if (app.id === 'teacher-toolkit') return en ? 'Open online and select Make available offline. Wait for confirmation, then test airplane mode. Drafts remain on this browser.' : 'បើកពេលមានអ៊ីនធឺណិត រួចជ្រើសប្រើក្រៅបណ្ដាញ។ រង់ចាំបញ្ជាក់ ហើយសាកល្បងបិទអ៊ីនធឺណិត។ សេចក្ដីព្រាងនៅលើកម្មវិធីរុករកនេះ។';
     if (['learning-dictionary', 'learning-stories'].includes(app.id)) return en ? 'Download the offline text pack first. The downloaded HTML file contains reading text; voice generation needs internet.' : 'ទាញយកកញ្ចប់អត្ថបទជាមុន។ ឯកសារ HTML មានអត្ថបទអាន។ ការបង្កើតសំឡេងត្រូវការអ៊ីនធឺណិត។';
     if (directoryMeta(app).connection === 'partial') return en ? 'Creating speech or translating requires the online service. Download generated audio or export/print your work before disconnecting.' : 'ការបង្កើតសំឡេង ឬបកប្រែត្រូវការអ៊ីនធឺណិត។ ទាញយកសំឡេង ឬបោះពុម្ពការងារមុនផ្ដាច់អ៊ីនធឺណិត។';

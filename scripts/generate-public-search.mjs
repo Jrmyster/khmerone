@@ -61,7 +61,8 @@ async function pageText(file, route, seen = new Set()) {
 for (const file of (await readdir('app', { recursive: true })).map(normalizedPath).filter(file => /(^|\/)page\.tsx$/.test(file)).sort()) {
   if (file.includes('[brandAlias]')) continue; // Aliases resolve to the already indexed home page.
   const route = '/' + file.replace(/(^|\/)page\.tsx$/, '');
-  const routes = route === '/learning/[tool]' ? Object.keys(toolComponents).map(tool => '/learning/' + tool) : [route];
+  const ministrySlugs = route === '/ministries/[slug]' ? (await Promise.all(['community','economy','people'].map(name => readFile('data/ministry-guides/'+name+'.ts', 'utf8')))).flatMap(source => [...source.matchAll(/slug:\s*'([^']+)'/g)].map(match => '/ministries/'+match[1])) : [];
+  const routes = route === '/ministries/[slug]' ? ministrySlugs : route === '/learning/[tool]' ? Object.keys(toolComponents).map(tool => '/learning/' + tool) : [route];
   if (routes.some(path => path.includes('['))) throw new Error(`Add concrete public destinations for ${route} to the search generator.`);
   for (const href of routes) {
     const fields = [...new Set(await pageText('app/' + file, href))];
@@ -72,7 +73,7 @@ for (const file of (await readdir('app', { recursive: true })).map(normalizedPat
     pages.push({ href, title, fields });
   }
 }
-for (const file of (await readdir('public', { recursive: true })).filter(file => file.endsWith('.html')).sort()) {
+for (const file of (await readdir('public', { recursive: true })).filter(file => file.endsWith('.html') && !file.includes('/vendor/') && !file.includes('/node_modules/')).sort()) {
   const html = await readFile('public/' + file, 'utf8');
   const text = decode(html.replace(/<!--[^]*?-->/g, ' ').replace(/<(script|style)\b[^>]*>[^]*?<\/\1>/gi, ' ').replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
   const fields = [text];

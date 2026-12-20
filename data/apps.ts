@@ -1,3 +1,10 @@
+import { recoveredApps } from "./recovered-apps";
+import { learningLabs } from "./learning-labs";
+import { microscopeApp } from "./microscope";
+import { brainScanApp } from "./brain-scan";
+import { bodyWorksApp } from "./body-works";
+import { phetMathApp } from "./phet-app";
+import { codapApp } from "./codap";
 import { AppCategory, type AppEntry, type GradeLevel, type LocalizedText } from "@/types/app";
 
 export const gradeLabels: Record<GradeLevel, LocalizedText> = {
@@ -354,4 +361,5 @@ export const apps: AppEntry[] = [
     tags: ["teacher", "toolkit", "lesson plans", "worksheets", "quizzes", "rubrics", "classroom", "English", "mathematics", "science", "present simple", "school vocabulary", "fractions", "percentages", "circuits", "Ohm's law", "water cycle", "print", "PDF", "offline", "គ្រូបង្រៀន", "ផែនការមេរៀន", "សន្លឹកកិច្ចការ"],
     icon: "school", url: "/teacher-toolkit", offlineReady: true,
   },
+  ...recoveredApps, ...learningLabs, microscopeApp, brainScanApp, bodyWorksApp, phetMathApp, codapApp,
 ];
