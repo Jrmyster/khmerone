@@ -1,4 +1,5 @@
 'use client';
+import {Simple,useMode} from '@/components/life/Simple';
 import {Rasmey, DirectoryBuddy} from '@/components/Rasmey';
 import {RasmeySky} from '@/components/RasmeySky';
 import {Artwork} from '@/components/Gateway';
@@ -100,6 +101,7 @@ export default function Home() {
     if (importRef.current) importRef.current.value = '';
   };
   const connectionDetail = (app: AppEntry) => {
+    if(['life-dictate','life-listen'].includes(app.id))return en?'Requires compatible speech support. A network connection may be needed.':'ត្រូវការមុខងារសំឡេងដែលគាំទ្រ និងអាចត្រូវការអ៊ីនធឺណិត។';
     if(app.id.startsWith('life-')) return app.guideProvider?(en?'Khmer One guide. Provider links require internet and may have different languages and access rules.':'មគ្គុទ្ទេសក៍ខ្មែរវ័ន។ តំណត្រូវការអ៊ីនធឺណិត ហើយអាចមានភាសា និងលក្ខខណ្ឌផ្សេង។'):(en?'Open online or download the separate offline kit from Everyday tools.':'បើកអនឡាញ ឬទាញយកកញ្ចប់ក្រៅបណ្ដាញពីឧបករណ៍ប្រចាំថ្ងៃ។');
     if(app.id.startsWith('atlas-')) return en?'Open the lesson and save it offline first. Narration needs a compatible device voice.':'បើកមេរៀន រួចរក្សាទុកក្រៅបណ្ដាញ។ ការអានឮៗត្រូវការសំឡេងដែលឧបករណ៍គាំទ្រ។';
     if (['vocabulary-review','science-measurement','classroom-tools','spreadsheet-practice','hygiene-learning','cambodia-geography'].includes(app.id)) return en ? 'Open online. Core activities run in the browser without a separate service; offline reopening is not guaranteed.' : 'បើកពេលមានអ៊ីនធឺណិត។ សកម្មភាពដំណើរការក្នុងកម្មវិធីរុករកដោយមិនប្រើសេវាផ្សេង។ មិនធានាថាអាចបើកឡើងវិញក្រៅបណ្ដាញបានទេ។';
@@ -110,12 +112,15 @@ export default function Home() {
     if (directoryMeta(app).connection === 'partial') return en ? 'Creating speech or translating requires the online service. Download generated audio or export/print your work before disconnecting.' : 'ការបង្កើតសំឡេង ឬបកប្រែត្រូវការអ៊ីនធឺណិត។ ទាញយកសំឡេង ឬបោះពុម្ពការងារមុនផ្ដាច់អ៊ីនធឺណិត។';
     return en ? 'Open with internet access. A listing does not include this site in Khmer One’s offline downloads. Check the destination’s own availability and permissions.' : 'បើកដោយមានអ៊ីនធឺណិត។ តំណនេះមិនបញ្ចូលគេហទំព័រនោះក្នុងការទាញយកក្រៅបណ្ដាញរបស់ខ្មែរវ័នទេ។';
   };
+  const mode=useMode();
+  if(view==='home'&&mode.simple)return <Simple low={settings.lowData||settings.contrast} locale={locale} language={settings.setLocale} advanced={()=>mode.choose(false)}/>;
   const showRasmey=settings.ready && !settings.lowData && !settings.contrast;
   return <div className={`site-shell directory-release ${locale === 'km' ? 'khmer' : 'english'}`}>{view==="home" && showRasmey && <RasmeySky/>}<PortalHeader settings={settings} view={view} saved={filters.saved}/>
     <main id="main" data-page={view}>
       {view !== 'collections' && <section id="directory" className="wrap directory-workspace" aria-label={en ? 'Tool directory' : 'បញ្ជីឧបករណ៍'}><span id="apps"/>
         <label className="directory-search"><Search aria-hidden="true" size={23}/><span className="sr-only">{en ? 'Search in English or Khmer' : 'ស្វែងរកជាខ្មែរ ឬអង់គ្លេស'}</span><input id="search-tools" ref={searchRef} type="search" maxLength={240} value={filters.q} placeholder={en ? 'Search tools, words or lessons…' : 'ស្វែងរកឧបករណ៍ ពាក្យ ឬមេរៀន…'} onChange={e => update({q:e.target.value}, false, true, view === 'content' ? 'content' : 'tools')}/>{filters.q && <button onClick={() => { update({q:''}, false, true, view === 'content' ? 'content' : 'tools'); searchRef.current?.focus(); }} aria-label={en ? 'Clear search' : 'លុបពាក្យស្វែងរក'}>×</button>}</label>
         {view === 'home' && <section className="directory-intro">
+          <button className="mode18" onClick={()=>mode.choose(true)}>{en?'Simple mode':'របៀបងាយស្រួល'} →</button>
           <h1>{en ? <><span>{apps.length}</span> apps, tools &amp; guides</> : <>កម្មវិធី ឧបករណ៍ និងការណែនាំ <span>{String(apps.length).replace(/[0-9]/g, digit => '០១២៣៤៥៦៧៨៩'[Number(digit)])}</span> មុខ</>}</h1>
           <p>{en ? 'Search by name or browse by category.' : 'ស្វែងរកតាមឈ្មោះ ឬមើលតាមប្រភេទ។'}</p>
         </section>}

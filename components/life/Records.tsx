@@ -47,6 +47,16 @@ export function Records({ id, locale, offline }: Props) {
   const heading = t('Date', 'កាលបរិច្ឆេទ');
   const save = (action: string) => {
     try {
+      if (!offline && sessionStorage.getItem('ko-shared') === '1') {
+        if (action === 'clear') {
+          update([]);
+          set({});
+          select('');
+          return;
+        }
+        setMsg(t('Shared phone. Export instead.', 'ទូរស័ព្ទប្រើរួម។ សូមនាំចេញ។'));
+        return;
+      }
       if (action === 'save') {
         if (
           localStorage.getItem(key) &&

@@ -1,4 +1,5 @@
 'use client';
+import { Pilot } from './Pilot';
 /* eslint-disable @next/next/no-html-link-for-pages */
 import {
   ArrowUpRight,
@@ -11,6 +12,8 @@ import {
   GraduationCap,
   Languages,
 } from 'lucide-react';
+import sections from '../../data/sections.json';
+import { Speak } from './Speech';
 import rows from '@/data/life.json';
 import { PortalHeader } from '@/components/PortalHeader';
 import { usePortalSettings } from '@/hooks/usePortalSettings';
@@ -28,6 +31,7 @@ const groups = [
     'ធនធានកម្ពុជា',
     'dictionary books plp sisters cpd skills jobs money parenting nssf bus maps camcert',
   ],
+  ...sections,
 ];
 const icons: Record<string, typeof Leaf> = {
   'social-studies': Landmark,
@@ -60,7 +64,25 @@ export function LifeHub({ locale }: Pick<Props, 'locale'>) {
       <nav className="life-jump" aria-label={t('Jump to a section', 'ទៅកាន់ផ្នែក')}>
         <a href="#devices">{t('Documents & devices', 'ឯកសារ និងឧបករណ៍')}</a>
         {groups.map(([en, km], i) => (
-          <a key={en} href={'#' + ['daily', 'rural', 'home-school', 'providers'][i]}>
+          <a
+            key={en}
+            href={
+              '#' +
+              [
+                'daily',
+                'rural',
+                'home-school',
+                'providers',
+                'money-tools',
+                'farming',
+                'housing',
+                'transport',
+                'business',
+                'families',
+                'digital',
+              ][i]
+            }
+          >
             {t(en, km)}
           </a>
         ))}
@@ -68,7 +90,7 @@ export function LifeHub({ locale }: Pick<Props, 'locale'>) {
       <Navigator locale={locale} />
       <a className="life-link" download href="/khmer-life.html">
         <Download size={19} />
-        {t('Download 14 tools for offline use', 'ទាញយកឧបករណ៍ ១៤ សម្រាប់ក្រៅបណ្ដាញ')}
+        {t('Download 62 tools for offline use', 'ទាញយកឧបករណ៍ ៦២ សម្រាប់ក្រៅបណ្ដាញ')}
       </a>
       <p>
         {t(
@@ -77,7 +99,24 @@ export function LifeHub({ locale }: Pick<Props, 'locale'>) {
         )}
       </p>
       {groups.map(([en, km, list], i) => (
-        <section key={en} id={['daily', 'rural', 'home-school', 'providers'][i]}>
+        <section
+          key={en}
+          id={
+            [
+              'daily',
+              'rural',
+              'home-school',
+              'providers',
+              'money-tools',
+              'farming',
+              'housing',
+              'transport',
+              'business',
+              'families',
+              'digital',
+            ][i]
+          }
+        >
           <h2>{t(en, km)}</h2>
           <div className="life-cards">
             {list.split(' ').map((id) => {
@@ -97,6 +136,7 @@ export function LifeHub({ locale }: Pick<Props, 'locale'>) {
           </div>
         </section>
       ))}
+      <Pilot locale={locale} />
     </section>
   );
 }
@@ -113,7 +153,7 @@ export function LifePage({ id }: { id: string }) {
       <main className="life wrap" id="main" lang={locale} data-topic={r.category}>
         <nav className="no-paper">
           <a href="/everyday#life">← {t('Everyday tools', 'ឧបករណ៍ប្រចាំថ្ងៃ')}</a>
-          <a href="/everyday#rural">{t('Farm & village', 'កសិកម្ម និងភូមិ')}</a>
+          <a href="/">{t('Home', 'ដើម')}</a>
         </nav>
         <header>
           <Icon size={36} aria-hidden />
@@ -122,6 +162,7 @@ export function LifePage({ id }: { id: string }) {
           </small>
           <h1>{r.title[locale]}</h1>
           <p>{r.summary[locale]}</p>
+          <Speak locale={locale} text={r.title[locale] + '. ' + r.summary[locale]} />
         </header>
         {r.provider ? (
           <article className="life-panel">
@@ -193,7 +234,7 @@ export function LifePage({ id }: { id: string }) {
               </a>
             ))}
           </nav>
-          {!r.provider && (
+          {!r.provider && !['listen', 'dictate'].includes(r.id) && (
             <a className="life-link" href="/everyday#life">
               <Download size={18} />
               {t('Offline kit & instructions', 'កញ្ចប់ក្រៅបណ្ដាញ និងការណែនាំ')}

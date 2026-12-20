@@ -1147,6 +1147,556 @@
     ]
   },
   {
+    "href": "/everyday/loan",
+    "title": "Loan repayments",
+    "fields": [
+      "Loan repayments",
+      "ការសងប្រាក់កម្ចី",
+      "Estimate fixed monthly payments on a declining balance, without fees.",
+      "ប៉ាន់ស្មានប្រាក់បង់ថេរប្រចាំខែតាមសមតុល្យថយចុះ មិនគិតថ្លៃសេវា។",
+      "money salary household"
+    ]
+  },
+  {
+    "href": "/everyday/salary",
+    "title": "Pay & overtime",
+    "fields": [
+      "Pay & overtime",
+      "ប្រាក់ឈ្នួល និងម៉ោងបន្ថែម",
+      "Use your agreed hourly rates and deductions to estimate take-home pay.",
+      "បញ្ចូលអត្រាតាមម៉ោង និងការកាត់ទុក ដើម្បីប៉ាន់ស្មានប្រាក់ទទួល។",
+      "money salary household"
+    ]
+  },
+  {
+    "href": "/everyday/split",
+    "title": "Split a bill",
+    "fields": [
+      "Split a bill",
+      "ចែកថ្លៃគ្នា",
+      "Divide a total evenly and handle leftover riel.",
+      "ចែកប្រាក់ស្មើគ្នា និងរកប្រាក់រៀលដែលនៅសល់។",
+      "money salary household"
+    ]
+  },
+  {
+    "href": "/everyday/goal",
+    "title": "Savings goal",
+    "fields": [
+      "Savings goal",
+      "គោលដៅសន្សំ",
+      "See how many months remain at your current pace.",
+      "មើលថាត្រូវសន្សំប៉ុន្មានខែទៀត។",
+      "money salary household"
+    ]
+  },
+  {
+    "href": "/everyday/send",
+    "title": "Compare transfers",
+    "fields": [
+      "Compare transfers",
+      "ប្រៀបធៀបការផ្ទេរប្រាក់",
+      "Compare riel received after USD fees at two quoted rates.",
+      "ប្រៀបធៀបប្រាក់រៀលទទួល ក្រោយកាត់ថ្លៃសេវាជាដុល្លារតាមអត្រាពីរ។",
+      "money salary household"
+    ]
+  },
+  {
+    "href": "/everyday/installments",
+    "title": "Pay now or later",
+    "fields": [
+      "Pay now or later",
+      "បង់ភ្លាម ឬបង់រំលស់",
+      "Compare cash price with the deposit and all instalments.",
+      "ប្រៀបធៀបតម្លៃសាច់ប្រាក់នឹងប្រាក់កក់ និងរំលស់សរុប។",
+      "money salary household"
+    ]
+  },
+  {
+    "href": "/everyday/count",
+    "title": "Count riel",
+    "fields": [
+      "Count riel",
+      "រាប់លុយរៀល",
+      "Add up illustrated practice notes and check your answer.",
+      "បូកតម្លៃក្រដាសប្រាក់គំរូ ហើយផ្ទៀងផ្ទាត់ចម្លើយ។",
+      "money salary household"
+    ]
+  },
+  {
+    "href": "/everyday/crops",
+    "title": "Crop calendar",
+    "fields": [
+      "Crop calendar",
+      "ប្រតិទិនដំណាំ",
+      "Schedule planting, tending and harvest dates by field.",
+      "កំណត់ថ្ងៃដាំ ថែទាំ និងប្រមូលផលតាមស្រែ។",
+      "farm agriculture"
+    ]
+  },
+  {
+    "href": "/everyday/irrigation",
+    "title": "Irrigation volume",
+    "fields": [
+      "Irrigation volume",
+      "បរិមាណទឹកស្រោច",
+      "Convert field area and water depth into litres before losses.",
+      "បម្លែងផ្ទៃដី និងកម្ពស់ទឹកទៅជាលីត្រ មុនការបាត់បង់។",
+      "farm agriculture"
+    ]
+  },
+  {
+    "href": "/everyday/animals",
+    "title": "Livestock records",
+    "fields": [
+      "Livestock records",
+      "កំណត់ត្រាបសុសត្វ",
+      "Record births, sales, costs and herd changes.",
+      "កត់ត្រាកូនកើត ការលក់ ចំណាយ និងចំនួនសត្វ។",
+      "farm agriculture"
+    ]
+  },
+  {
+    "href": "/everyday/buyers",
+    "title": "Compare buyers",
+    "fields": [
+      "Compare buyers",
+      "ប្រៀបធៀបអ្នកទិញ",
+      "Record offers per kilogram for one crop and compare buyers.",
+      "កត់តម្លៃក្នុងមួយគីឡូក្រាមសម្រាប់ដំណាំមួយ និងប្រៀបធៀបអ្នកទិញ។",
+      "farm agriculture"
+    ]
+  },
+  {
+    "href": "/everyday/seed",
+    "title": "Seed quantity",
+    "fields": [
+      "Seed quantity",
+      "បរិមាណពូជ",
+      "Use a local adviser’s seed rate and your field size.",
+      "ប្រើអត្រាពូជពីអ្នកជំនាញក្នុងតំបន់ និងទំហំដី។",
+      "farm agriculture"
+    ]
+  },
+  {
+    "href": "/everyday/pond",
+    "title": "Fish pond",
+    "fields": [
+      "Fish pond",
+      "ស្រះត្រី",
+      "Estimate rectangular pond volume and monthly running costs.",
+      "ប៉ាន់ស្មានមាឌស្រះចតុកោណកែង និងចំណាយប្រចាំខែ។",
+      "farm agriculture"
+    ]
+  },
+  {
+    "href": "/everyday/equipment",
+    "title": "Rent or buy equipment",
+    "fields": [
+      "Rent or buy equipment",
+      "ជួល ឬទិញឧបករណ៍",
+      "Compare the cost for your expected days of use.",
+      "ប្រៀបធៀបចំណាយតាមចំនួនថ្ងៃប្រើប្រាស់។",
+      "farm agriculture"
+    ]
+  },
+  {
+    "href": "/everyday/power",
+    "title": "Electricity bill",
+    "fields": [
+      "Electricity bill",
+      "វិក្កយបត្រអគ្គិសនី",
+      "Estimate a flat-rate bill from two readings and your supplier’s rate.",
+      "ប៉ាន់ស្មានវិក្កយបត្រតាមលេខកុងទ័រពីរដង និងអត្រាថេរ។",
+      "house construction bills"
+    ]
+  },
+  {
+    "href": "/everyday/appliance",
+    "title": "Appliance energy",
+    "fields": [
+      "Appliance energy",
+      "ថាមពលឧបករណ៍",
+      "Estimate use from watts and daily running hours.",
+      "ប៉ាន់ស្មានតាមចំនួនវ៉ាត់ និងម៉ោងប្រើក្នុងមួយថ្ងៃ។",
+      "house construction bills"
+    ]
+  },
+  {
+    "href": "/everyday/water",
+    "title": "Water bill",
+    "fields": [
+      "Water bill",
+      "វិក្កយបត្រទឹក",
+      "Check cubic metres used and estimate a flat-rate bill.",
+      "ពិនិត្យម៉ែត្រគូបទឹកដែលប្រើ និងគណនាតាមអត្រាថេរ។",
+      "house construction bills"
+    ]
+  },
+  {
+    "href": "/everyday/materials",
+    "title": "Building materials",
+    "fields": [
+      "Building materials",
+      "សម្ភារៈសំណង់",
+      "Estimate bricks, tiles or paint from coverage and allowance for waste.",
+      "គណនាឥដ្ឋ ការ៉ូ ឬថ្នាំលាប តាមផ្ទៃគ្របដណ្ដប់ និងការខាតបង់។",
+      "house construction bills"
+    ]
+  },
+  {
+    "href": "/everyday/solar",
+    "title": "Solar planner",
+    "fields": [
+      "Solar planner",
+      "គម្រោងថាមពលព្រះអាទិត្យ",
+      "Estimate panel output and savings for energy used on site.",
+      "ប៉ាន់ស្មានទិន្នផលផ្ទាំងសូឡា និងប្រាក់សន្សំពីការប្រើផ្ទាល់។",
+      "house construction bills"
+    ]
+  },
+  {
+    "href": "/everyday/rent",
+    "title": "Compare rentals",
+    "fields": [
+      "Compare rentals",
+      "ប្រៀបធៀបផ្ទះជួល",
+      "Compare monthly costs and the money needed to move in.",
+      "ប្រៀបធៀបចំណាយប្រចាំខែ និងប្រាក់ត្រូវការពេលចូលនៅ។",
+      "house construction bills"
+    ]
+  },
+  {
+    "href": "/everyday/homecare",
+    "title": "Home maintenance",
+    "fields": [
+      "Home maintenance",
+      "ថែទាំផ្ទះ",
+      "Plan repairs, costs and upcoming checks.",
+      "រៀបចំការជួសជុល ចំណាយ និងការត្រួតពិនិត្យ។",
+      "house construction bills"
+    ]
+  },
+  {
+    "href": "/everyday/fuel",
+    "title": "Motorcycle fuel",
+    "fields": [
+      "Motorcycle fuel",
+      "ប្រេងម៉ូតូ",
+      "Estimate daily litres and monthly fuel costs.",
+      "ប៉ាន់ស្មានលីត្រប្រចាំថ្ងៃ និងថ្លៃប្រេងប្រចាំខែ។",
+      "travel transport motorcycle"
+    ]
+  },
+  {
+    "href": "/everyday/service",
+    "title": "Vehicle service book",
+    "fields": [
+      "Vehicle service book",
+      "កំណត់ត្រាថែទាំយានយន្ត",
+      "Record mileage, repairs, costs and the next service.",
+      "កត់ចម្ងាយ ការជួសជុល ថ្លៃ និងថ្ងៃថែទាំបន្ទាប់។",
+      "travel transport motorcycle"
+    ]
+  },
+  {
+    "href": "/everyday/tuktuk",
+    "title": "Tuk-tuk earnings",
+    "fields": [
+      "Tuk-tuk earnings",
+      "ចំណូលរ៉ឺម៉ក",
+      "Subtract fuel, rent and upkeep from fares.",
+      "ដកថ្លៃប្រេង ជួល និងថែទាំពីថ្លៃដឹកអ្នកដំណើរ។",
+      "travel transport motorcycle"
+    ]
+  },
+  {
+    "href": "/everyday/trip",
+    "title": "Trip comparison",
+    "fields": [
+      "Trip comparison",
+      "ប្រៀបធៀបថ្លៃធ្វើដំណើរ",
+      "Compare fares for your group against hiring a vehicle.",
+      "ប្រៀបធៀបថ្លៃសំបុត្រសម្រាប់ក្រុមនឹងថ្លៃជួលយានយន្ត។",
+      "travel transport motorcycle"
+    ]
+  },
+  {
+    "href": "/everyday/signs",
+    "title": "Road sign practice",
+    "fields": [
+      "Road sign practice",
+      "ហាត់ស្គាល់ផ្លាកសញ្ញា",
+      "Identify illustrated warning signs in a practice quiz.",
+      "ហាត់ស្គាល់ផ្លាកសញ្ញាព្រមានតាមរូបភាព។",
+      "travel transport motorcycle"
+    ]
+  },
+  {
+    "href": "/everyday/vehicle",
+    "title": "Used vehicle checklist",
+    "fields": [
+      "Used vehicle checklist",
+      "ពិនិត្យយានយន្តមួយទឹក",
+      "Prepare questions for the seller and an independent mechanic.",
+      "ត្រៀមសំណួរសម្រាប់អ្នកលក់ និងជាងឯករាជ្យ។",
+      "travel transport motorcycle"
+    ]
+  },
+  {
+    "href": "/everyday/shop",
+    "title": "Digital shopkeeper",
+    "fields": [
+      "Digital shopkeeper",
+      "បញ្ជីលក់ដូរ",
+      "Record sales and expenses to see the net total.",
+      "កត់ការលក់ និងចំណាយ ដើម្បីដឹងចំណូលសុទ្ធ។",
+      "business vendor market"
+    ]
+  },
+  {
+    "href": "/everyday/stock",
+    "title": "Inventory",
+    "fields": [
+      "Inventory",
+      "បញ្ជីស្តុក",
+      "Count items and highlight stock below a chosen level.",
+      "រាប់ទំនិញ និងសម្គាល់ស្តុកទាបជាងកម្រិតកំណត់។",
+      "business vendor market"
+    ]
+  },
+  {
+    "href": "/everyday/receipt",
+    "title": "Receipt maker",
+    "fields": [
+      "Receipt maker",
+      "បង្កើតបង្កាន់ដៃ",
+      "Print an itemised bilingual receipt in riel.",
+      "បោះពុម្ពបង្កាន់ដៃពីរភាសាជាប្រាក់រៀល។",
+      "business vendor market"
+    ]
+  },
+  {
+    "href": "/everyday/price",
+    "title": "Selling price",
+    "fields": [
+      "Selling price",
+      "តម្លៃលក់",
+      "Compare unit cost, markup, margin and profit.",
+      "ប្រៀបធៀបថ្លៃដើម អត្រាបន្ថែម និងប្រាក់ចំណេញ។",
+      "business vendor market"
+    ]
+  },
+  {
+    "href": "/everyday/menu",
+    "title": "Menu designer",
+    "fields": [
+      "Menu designer",
+      "រចនាម៉ឺនុយ",
+      "Design a printable menu with Khmer and English names.",
+      "រចនាម៉ឺនុយបោះពុម្ពជាខ្មែរ និងអង់គ្លេស។",
+      "business vendor market"
+    ]
+  },
+  {
+    "href": "/everyday/poster",
+    "title": "Shop sign designer",
+    "fields": [
+      "Shop sign designer",
+      "រចនាផ្លាកហាង",
+      "Make a colourful price sign or promotion.",
+      "ធ្វើផ្លាកតម្លៃ ឬផ្សព្វផ្សាយចម្រុះពណ៌។",
+      "business vendor market"
+    ]
+  },
+  {
+    "href": "/everyday/orders",
+    "title": "Order book",
+    "fields": [
+      "Order book",
+      "បញ្ជីបញ្ជាទិញ",
+      "Track deadlines, deposits and amounts owed using order numbers.",
+      "កត់ថ្ងៃកំណត់ ប្រាក់កក់ និងប្រាក់នៅខ្វះតាមលេខបញ្ជាទិញ។",
+      "business vendor market"
+    ]
+  },
+  {
+    "href": "/everyday/meals",
+    "title": "Meal budget",
+    "fields": [
+      "Meal budget",
+      "ថវិកាម្ហូប",
+      "Plan dishes with ingredients and compare cost against a budget.",
+      "រៀបចំមុខម្ហូប គ្រឿងផ្សំ និងប្រៀបធៀបថ្លៃនឹងថវិកា។",
+      "health family"
+    ]
+  },
+  {
+    "href": "/everyday/food",
+    "title": "Cambodian food explorer",
+    "fields": [
+      "Cambodian food explorer",
+      "ស្វែងយល់ពីអាហារខ្មែរ",
+      "Explore familiar foods by food group.",
+      "ស្វែងយល់ពីអាហារតាមក្រុម។",
+      "health family"
+    ]
+  },
+  {
+    "href": "/everyday/groceries",
+    "title": "Picture shopping list",
+    "fields": [
+      "Picture shopping list",
+      "បញ្ជីទិញទំនិញជារូប",
+      "Pick foods and total your planned spending.",
+      "ជ្រើសអាហារ និងបូកចំណាយដែលបានគ្រោង។",
+      "health family"
+    ]
+  },
+  {
+    "href": "/everyday/meds",
+    "title": "Medicine reminder",
+    "fields": [
+      "Medicine reminder",
+      "រំឭកពេលប្រើថ្នាំ",
+      "Make a calendar reminder using a clinician’s instructions.",
+      "បង្កើតការរំឭកក្នុងប្រតិទិនតាមការណែនាំរបស់អ្នកជំនាញសុខភាព។",
+      "health family"
+    ]
+  },
+  {
+    "href": "/everyday/calendar",
+    "title": "Family calendar",
+    "fields": [
+      "Family calendar",
+      "ប្រតិទិនគ្រួសារ",
+      "Organise school, family and appointment dates.",
+      "រៀបចំថ្ងៃសាលា កិច្ចការគ្រួសារ និងការណាត់ជួប។",
+      "health family"
+    ]
+  },
+  {
+    "href": "/everyday/contact",
+    "title": "Emergency contact card",
+    "fields": [
+      "Emergency contact card",
+      "បណ្ណទំនាក់ទំនងបន្ទាន់",
+      "Print a pocket card with contacts you choose.",
+      "បោះពុម្ពបណ្ណតូចដែលមានលេខទំនាក់ទំនងអ្នកជ្រើស។",
+      "health family"
+    ]
+  },
+  {
+    "href": "/everyday/foodsafe",
+    "title": "Food safety practice",
+    "fields": [
+      "Food safety practice",
+      "ហាត់សុវត្ថិភាពអាហារ",
+      "Test kitchen habits with illustrated choices.",
+      "សាកល្បងទម្លាប់ក្នុងផ្ទះបាយតាមជម្រើសរូបភាព។",
+      "health family"
+    ]
+  },
+  {
+    "href": "/everyday/phone",
+    "title": "My first smartphone",
+    "fields": [
+      "My first smartphone",
+      "រៀនប្រើទូរស័ព្ទ",
+      "Practise opening settings and changing screen brightness.",
+      "ហាត់បើកការកំណត់ និងកែពន្លឺអេក្រង់។",
+      "digital phone beginner"
+    ]
+  },
+  {
+    "href": "/everyday/chat",
+    "title": "Messaging practice",
+    "fields": [
+      "Messaging practice",
+      "ហាត់ផ្ញើសារ",
+      "Try Telegram-style text, photo and voice messages in a pretend chat.",
+      "ហាត់ផ្ញើអក្សរ រូបថត និងសំឡេងក្នុងការសន្ទនាគំរូ។",
+      "digital phone beginner"
+    ]
+  },
+  {
+    "href": "/everyday/map",
+    "title": "Maps practice",
+    "fields": [
+      "Maps practice",
+      "ហាត់ប្រើផែនទី",
+      "Find a place and follow a route in a fictional village.",
+      "រកទីកន្លែង ហើយតាមផ្លូវក្នុងភូមិគំរូ។",
+      "digital phone beginner"
+    ]
+  },
+  {
+    "href": "/everyday/payment",
+    "title": "Payment practice",
+    "fields": [
+      "Payment practice",
+      "ហាត់ទូទាត់",
+      "Match a fictional recipient and amount before approving.",
+      "ផ្ទៀងផ្ទាត់ឈ្មោះ និងប្រាក់គំរូមុនបញ្ជាក់។",
+      "digital phone beginner"
+    ]
+  },
+  {
+    "href": "/everyday/dictate",
+    "title": "Khmer dictation",
+    "fields": [
+      "Khmer dictation",
+      "បម្លែងសំឡេងជាអក្សរ",
+      "Speak and edit text on a compatible device. May require internet.",
+      "និយាយ និងកែអក្សរលើឧបករណ៍ដែលគាំទ្រ។ អាចត្រូវការអ៊ីនធឺណិត។",
+      "digital phone beginner"
+    ]
+  },
+  {
+    "href": "/everyday/listen",
+    "title": "Read this to me",
+    "fields": [
+      "Read this to me",
+      "អានឱ្យខ្ញុំស្ដាប់",
+      "Paste text to hear a compatible device voice.",
+      "បិទភ្ជាប់អក្សរដើម្បីស្ដាប់សំឡេងឧបករណ៍ដែលគាំទ្រ។",
+      "digital phone beginner"
+    ]
+  },
+  {
+    "href": "/everyday/online",
+    "title": "Internet safety school",
+    "fields": [
+      "Internet safety school",
+      "រៀនសុវត្ថិភាពអ៊ីនធឺណិត",
+      "Practise checking accounts, sources and advertisements.",
+      "ហាត់ពិនិត្យគណនី ប្រភព និងការផ្សាយពាណិជ្ជកម្ម។",
+      "digital phone beginner"
+    ]
+  },
+  {
+    "href": "/everyday/storage",
+    "title": "Phone storage practice",
+    "fields": [
+      "Phone storage practice",
+      "ហាត់គ្រប់គ្រងកន្លែងផ្ទុក",
+      "Free space on a simulated phone without touching real files.",
+      "រៀបចំកន្លែងផ្ទុកលើទូរស័ព្ទគំរូដោយមិនប៉ះឯកសារពិត។",
+      "digital phone beginner"
+    ]
+  },
+  {
+    "href": "/everyday/forms",
+    "title": "Online form practice",
+    "fields": [
+      "Online form practice",
+      "ហាត់បំពេញទម្រង់",
+      "Learn required fields using fictional details only.",
+      "ហាត់បំពេញប្រអប់ចាំបាច់តាមព័ត៌មានប្រឌិត។",
+      "digital phone beginner"
+    ]
+  },
+  {
     "href": "/everyday/document-scanner",
     "title": "Khmer Document Scanner | Khmer One",
     "fields": [
@@ -1174,16 +1724,26 @@
       "←",
       "KHMER ONE /",
       "App Store ↗",
+      ".",
+      "·",
       "Khmer One",
       "ខ្មែរ វ័ន",
       "ខ្មែរ",
       "EN",
       "School Connect Cambodia",
       "Cambodia Tomorrow",
-      "·",
       "ក្ដារលាយពណ៌",
       "Painter's Palette",
       "៛",
+      "↗",
+      "✓",
+      "🌤️ 12:30",
+      "×",
+      "MB",
+      "Dara · 1234",
+      "🏠 →",
+      "🏠 ━ 🏫 ━ 🛒 ━ 🏥",
+      "Emergency · បន្ទាន់",
       "A ·",
       "៛ B ·",
       "=",
@@ -1196,7 +1756,6 @@
       "USD",
       "៛ · $",
       "__________________",
-      ".",
       "/ 3",
       "↓",
       "1. Choose a printed document photo",
@@ -1283,16 +1842,26 @@
       "←",
       "KHMER ONE /",
       "App Store ↗",
+      ".",
+      "·",
       "Khmer One",
       "ខ្មែរ វ័ន",
       "ខ្មែរ",
       "EN",
       "School Connect Cambodia",
       "Cambodia Tomorrow",
-      "·",
       "ក្ដារលាយពណ៌",
       "Painter's Palette",
       "៛",
+      "↗",
+      "✓",
+      "🌤️ 12:30",
+      "×",
+      "MB",
+      "Dara · 1234",
+      "🏠 →",
+      "🏠 ━ 🏫 ━ 🛒 ━ 🏥",
+      "Emergency · បន្ទាន់",
       "A ·",
       "៛ B ·",
       "=",
@@ -1305,7 +1874,6 @@
       "USD",
       "៛ · $",
       "__________________",
-      ".",
       "/ 3",
       "↓",
       "1. Choose a photo",
@@ -1344,7 +1912,6 @@
       "មើលរូបភាពបង្រួម",
       "Original",
       "ដើម",
-      "×",
       "New image",
       "រូបភាពថ្មី",
       "Size change",
@@ -1395,16 +1962,26 @@
       "←",
       "KHMER ONE /",
       "App Store ↗",
+      ".",
+      "·",
       "Khmer One",
       "ខ្មែរ វ័ន",
       "ខ្មែរ",
       "EN",
       "School Connect Cambodia",
       "Cambodia Tomorrow",
-      "·",
       "ក្ដារលាយពណ៌",
       "Painter's Palette",
       "៛",
+      "↗",
+      "✓",
+      "🌤️ 12:30",
+      "×",
+      "MB",
+      "Dara · 1234",
+      "🏠 →",
+      "🏠 ━ 🏫 ━ 🛒 ━ 🏥",
+      "Emergency · បន្ទាន់",
       "A ·",
       "៛ B ·",
       "=",
@@ -1417,7 +1994,6 @@
       "USD",
       "៛ · $",
       "__________________",
-      ".",
       "/ 3",
       "↓",
       "Choose a date",
@@ -1490,16 +2066,26 @@
       "←",
       "KHMER ONE /",
       "App Store ↗",
+      ".",
+      "·",
       "Khmer One",
       "ខ្មែរ វ័ន",
       "ខ្មែរ",
       "EN",
       "School Connect Cambodia",
       "Cambodia Tomorrow",
-      "·",
       "ក្ដារលាយពណ៌",
       "Painter's Palette",
       "៛",
+      "↗",
+      "✓",
+      "🌤️ 12:30",
+      "×",
+      "MB",
+      "Dara · 1234",
+      "🏠 →",
+      "🏠 ━ 🏫 ━ 🛒 ━ 🏥",
+      "Emergency · បន្ទាន់",
       "A ·",
       "៛ B ·",
       "=",
@@ -1512,7 +2098,6 @@
       "USD",
       "៛ · $",
       "__________________",
-      ".",
       "/ 3",
       "↓",
       "Consonants",
@@ -1587,16 +2172,26 @@
       "←",
       "KHMER ONE /",
       "App Store ↗",
+      ".",
+      "·",
       "Khmer One",
       "ខ្មែរ វ័ន",
       "ខ្មែរ",
       "EN",
       "School Connect Cambodia",
       "Cambodia Tomorrow",
-      "·",
       "ក្ដារលាយពណ៌",
       "Painter's Palette",
       "៛",
+      "↗",
+      "✓",
+      "🌤️ 12:30",
+      "×",
+      "MB",
+      "Dara · 1234",
+      "🏠 →",
+      "🏠 ━ 🏫 ━ 🛒 ━ 🏥",
+      "Emergency · បន្ទាន់",
       "A ·",
       "៛ B ·",
       "=",
@@ -1609,7 +2204,6 @@
       "USD",
       "៛ · $",
       "__________________",
-      ".",
       "/ 3",
       "↓",
       "Copy text",
@@ -1648,16 +2242,26 @@
       "←",
       "KHMER ONE /",
       "App Store ↗",
+      ".",
+      "·",
       "Khmer One",
       "ខ្មែរ វ័ន",
       "ខ្មែរ",
       "EN",
       "School Connect Cambodia",
       "Cambodia Tomorrow",
-      "·",
       "ក្ដារលាយពណ៌",
       "Painter's Palette",
       "៛",
+      "↗",
+      "✓",
+      "🌤️ 12:30",
+      "×",
+      "MB",
+      "Dara · 1234",
+      "🏠 →",
+      "🏠 ━ 🏫 ━ 🛒 ━ 🏥",
+      "Emergency · បន្ទាន់",
       "A ·",
       "៛ B ·",
       "=",
@@ -1670,7 +2274,6 @@
       "USD",
       "៛ · $",
       "__________________",
-      ".",
       "/ 3",
       "↓",
       "1. Add and arrange PDF files",
@@ -1756,16 +2359,26 @@
       "←",
       "KHMER ONE /",
       "App Store ↗",
+      ".",
+      "·",
       "Khmer One",
       "ខ្មែរ វ័ន",
       "ខ្មែរ",
       "EN",
       "School Connect Cambodia",
       "Cambodia Tomorrow",
-      "·",
       "ក្ដារលាយពណ៌",
       "Painter's Palette",
       "៛",
+      "↗",
+      "✓",
+      "🌤️ 12:30",
+      "×",
+      "MB",
+      "Dara · 1234",
+      "🏠 →",
+      "🏠 ━ 🏫 ━ 🛒 ━ 🏥",
+      "Emergency · បន្ទាន់",
       "A ·",
       "៛ B ·",
       "=",
@@ -1778,7 +2391,6 @@
       "USD",
       "៛ · $",
       "__________________",
-      ".",
       "/ 3",
       "↓",
       "1. Choose a QR code image",
@@ -6601,15 +7213,20 @@
       "ខ្មែរ",
       "English",
       "×",
+      "→",
       "apps, tools & guides",
       "កម្មវិធី ឧបករណ៍ និងការណែនាំ",
       "មុខ",
-      "→",
       "←",
       "Import saved tools",
       "Khmer One ·",
-      "z Z",
+      "⌂",
+      "KHMER ONE /",
+      "★",
+      "/12",
+      "⚙",
       "↓",
+      "z Z",
       "Khmer One",
       "ខ្មែរ វ័ន",
       "EN",
@@ -7286,6 +7903,14 @@
     "href": "/settings",
     "title": "settings",
     "fields": [
+      "→",
+      "⌂",
+      "KHMER ONE /",
+      "←",
+      "★",
+      "/12",
+      "⚙",
+      "↓",
       "Khmer One",
       "ខ្មែរ វ័ន",
       "ខ្មែរ",
@@ -7293,7 +7918,6 @@
       "School Connect Cambodia",
       "Cambodia Tomorrow",
       "·",
-      "→",
       "ក្ដារលាយពណ៌",
       "Painter's Palette"
     ]

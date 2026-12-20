@@ -1,0 +1,170 @@
+.simple18 {
+  position: relative;
+  max-width: 960px;
+  margin: auto;
+  padding: 14px 14px 64px;
+  color: var(--text);
+  font-size: 1.12rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.simple18 nav,
+.simple18 footer,
+.simple18 header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.simple18 header,
+.simple18 article,
+.simple18 aside {
+  border: 1px solid #587da6;
+  border-radius: 20px;
+  background: #101f39;
+  color: white;
+  padding: 16px;
+}
+.simple18 header {
+  justify-content: center;
+  background: radial-gradient(ellipse at left, #17466b, #081934);
+  gap: 16px;
+}
+.simple18 header > span {
+  width: clamp(68px, 20vw, 145px);
+  aspect-ratio: 1;
+  background: center/contain no-repeat url(/gateway/rasmey.webp);
+}
+.simple18 header div {
+  flex: 1;
+  min-width: 145px;
+}
+.simple18 h1 {
+  color: white;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  margin: 6px 0;
+  line-height: 1.55;
+}
+.simple18 small {
+  display: block;
+  color: #b0e5ff;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.simple18 section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.simple18 article {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 9px;
+  padding: 11px;
+}
+.simple18 button,
+.simple18 nav a,
+.voice18 button,
+.simple18 input[type='search'] {
+  background: #193858;
+  color: white;
+  padding: 9px 12px;
+  border-radius: 13px;
+  border: 1px solid #547b9e;
+  min-height: 48px;
+  min-width: 48px;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  max-width: 100%;
+}
+.simple18 input[type='search'] {
+  display: block;
+  width: 100%;
+  margin-bottom: 14px;
+}
+.simple18 article a,
+.simple18 aside a {
+  color: #ffdb88;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1.22rem;
+}
+.simple18 .tile18 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  border: none;
+  padding: 0;
+  background: none;
+}
+.simple18 .tile18 span {
+  display: block;
+  height: 118px;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  margin-bottom: 10px;
+}
+.simple18 .tile18 b {
+  display: block;
+  font-size: 2rem;
+}
+.simple18 button[aria-pressed='true'],
+.simple18 button:hover,
+.simple18 nav a:hover {
+  background: #80f3de;
+  color: #051735;
+}
+.simple18 :focus-visible {
+  outline: 3px solid #f1ac35;
+  outline-offset: 3px;
+}
+.simple18 input[type='checkbox'] {
+  width: 22px;
+  height: 22px;
+  vertical-align: middle;
+}
+.simple18 [role='status']:not(:empty) {
+  position: sticky;
+  top: 4px;
+  background: #412405;
+  color: white;
+  padding: 8px;
+  z-index: 3;
+}
+.simple18 footer {
+  margin: 0;
+}
+.voice18 small {
+  display: block;
+}
+@media (max-width: 550px) {
+  .simple18 section:has(.tile18) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .simple18 .tile18 {
+    font-size: 1.05rem;
+  }
+  .simple18 .tile18 span {
+    height: 85px;
+  }
+  .simple18 nav button,
+  .simple18 nav a,
+  .simple18 .voice18 button {
+    font-size: 1rem;
+    padding: 8px;
+  }
+  .simple18 article {
+    padding: 8px;
+  }
+}
+@media (max-width: 1080px) {
+  .simple18 > nav:first-child {
+    padding-left: 56px;
+  }
+}

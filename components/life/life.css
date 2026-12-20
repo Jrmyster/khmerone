@@ -363,3 +363,10 @@ main.life {
     font-size: clamp(19px, 6.4vw, 26px);
   }
 }
+.life .paper-style{border:4px double #227d85;text-align:center}
+.life .style1{background:#fff1d9;color:#84270a;border-color:#b35422}
+.life .style2{background:#f0e4ff;color:#532273;border-color:#835a9d}
+.life .poster strong{font-size:2.4rem}
+.life .poster h2{font-size:2.7rem}
+.life .pocket{max-width:95mm}
+@media print{.life .paper-style,.life .paper-style *{print-color-adjust:exact;color:inherit!important}.life .paper-style{color:#122342!important}.life .style1{color:#84270a!important}.life .style2{color:#532273!important}}

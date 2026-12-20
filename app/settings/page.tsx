@@ -1,15 +1,18 @@
 'use client';
+import Link from 'next/link';
+import {useMode} from '@/components/life/Simple';
 import {PortalHeader} from '@/components/PortalHeader';
 import {Artwork} from '@/components/Gateway';
 import {usePortalSettings} from '@/hooks/usePortalSettings';
 import {themePresets,rainbowAccents} from '@/data/themes';
 export default function Preferences(){
- const s=usePortalSettings(),t=(a:string,b:string)=>s.locale==='en'?a:b;
+ const mode=useMode();const s=usePortalSettings(),t=(a:string,b:string)=>s.locale==='en'?a:b;
  const toggle=(label:string,on:boolean,set:(value:boolean)=>void)=><button className="gw-switch" role="switch" aria-checked={on} onClick={()=>set(!on)}>{label}<span aria-hidden="true">{on?t('On','បើក'):t('Off','បិទ')}</span></button>;
  const themes=(more:boolean)=>themePresets.filter(x=>['gateway','khmer-sunrise','light'].includes(x.id)!==more).map(x=><button key={x.id} aria-pressed={s.theme===x.id} onClick={()=>s.setTheme(x.id)}>{!more&&<Artwork name={x.id==='gateway'?'sky-sm':x.id==='light'?'cambodia-community-services':'khmer-history-guide'}/>}{x[s.locale]}</button>);
  return <div className="site-shell gw-settings"><PortalHeader settings={s}/><main id="main" className="wrap">
  <h1>{t('Appearance & accessibility','រូបរាង និងមធ្យោបាយងាយស្រួល')}</h1>
  <div className="gw-options"><div>
+ <section><h2>{t('Homepage','ទំព័រដើម')}</h2>{toggle(t('Simple mode','របៀបងាយស្រួល'),mode.simple,mode.choose)}<Link className="directory-button" href="/">{t('View home','មើលទំព័រដើម')} →</Link></section>
  <section><h2>{t('Language','ភាសា')}</h2><div className="gw-group">{(['km','en'] as const).map(l=><button lang={l} key={l} aria-pressed={s.locale===l} onClick={()=>s.setLocale(l)}>{l==='km'?'ខ្មែរ':'English'}</button>)}</div></section>
  <section><h2>{t('Appearance','រូបរាង')}</h2><div className="gw-themes">{themes(false)}</div>
  <details><summary>{t('More themes','រូបរាងបន្ថែម')}</summary><div className="gw-group">{themes(true)}</div></details>

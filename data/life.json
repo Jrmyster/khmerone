@@ -508,5 +508,855 @@
     "url": "https://cdp.moeys.gov.kh/",
     "related": "class",
     "ios": ""
+  },
+  {
+    "id": "loan",
+    "category": "finance",
+    "title": {
+      "en": "Loan repayments",
+      "km": "ការសងប្រាក់កម្ចី"
+    },
+    "summary": {
+      "en": "Estimate fixed monthly payments on a declining balance, without fees.",
+      "km": "ប៉ាន់ស្មានប្រាក់បង់ថេរប្រចាំខែតាមសមតុល្យថយចុះ មិនគិតថ្លៃសេវា។"
+    },
+    "tags": "money salary household",
+    "provider": "",
+    "url": "",
+    "related": "salary count",
+    "ios": ""
+  },
+  {
+    "id": "salary",
+    "category": "finance",
+    "title": {
+      "en": "Pay & overtime",
+      "km": "ប្រាក់ឈ្នួល និងម៉ោងបន្ថែម"
+    },
+    "summary": {
+      "en": "Use your agreed hourly rates and deductions to estimate take-home pay.",
+      "km": "បញ្ចូលអត្រាតាមម៉ោង និងការកាត់ទុក ដើម្បីប៉ាន់ស្មានប្រាក់ទទួល។"
+    },
+    "tags": "money salary household",
+    "provider": "",
+    "url": "",
+    "related": "split loan",
+    "ios": ""
+  },
+  {
+    "id": "split",
+    "category": "finance",
+    "title": {
+      "en": "Split a bill",
+      "km": "ចែកថ្លៃគ្នា"
+    },
+    "summary": {
+      "en": "Divide a total evenly and handle leftover riel.",
+      "km": "ចែកប្រាក់ស្មើគ្នា និងរកប្រាក់រៀលដែលនៅសល់។"
+    },
+    "tags": "money salary household",
+    "provider": "",
+    "url": "",
+    "related": "goal salary",
+    "ios": ""
+  },
+  {
+    "id": "goal",
+    "category": "finance",
+    "title": {
+      "en": "Savings goal",
+      "km": "គោលដៅសន្សំ"
+    },
+    "summary": {
+      "en": "See how many months remain at your current pace.",
+      "km": "មើលថាត្រូវសន្សំប៉ុន្មានខែទៀត។"
+    },
+    "tags": "money salary household",
+    "provider": "",
+    "url": "",
+    "related": "send split",
+    "ios": ""
+  },
+  {
+    "id": "send",
+    "category": "finance",
+    "title": {
+      "en": "Compare transfers",
+      "km": "ប្រៀបធៀបការផ្ទេរប្រាក់"
+    },
+    "summary": {
+      "en": "Compare riel received after USD fees at two quoted rates.",
+      "km": "ប្រៀបធៀបប្រាក់រៀលទទួល ក្រោយកាត់ថ្លៃសេវាជាដុល្លារតាមអត្រាពីរ។"
+    },
+    "tags": "money salary household",
+    "provider": "",
+    "url": "",
+    "related": "installments goal",
+    "ios": ""
+  },
+  {
+    "id": "installments",
+    "category": "finance",
+    "title": {
+      "en": "Pay now or later",
+      "km": "បង់ភ្លាម ឬបង់រំលស់"
+    },
+    "summary": {
+      "en": "Compare cash price with the deposit and all instalments.",
+      "km": "ប្រៀបធៀបតម្លៃសាច់ប្រាក់នឹងប្រាក់កក់ និងរំលស់សរុប។"
+    },
+    "tags": "money salary household",
+    "provider": "",
+    "url": "",
+    "related": "count send",
+    "ios": ""
+  },
+  {
+    "id": "count",
+    "category": "finance",
+    "title": {
+      "en": "Count riel",
+      "km": "រាប់លុយរៀល"
+    },
+    "summary": {
+      "en": "Add up illustrated practice notes and check your answer.",
+      "km": "បូកតម្លៃក្រដាសប្រាក់គំរូ ហើយផ្ទៀងផ្ទាត់ចម្លើយ។"
+    },
+    "tags": "money salary household",
+    "provider": "",
+    "url": "",
+    "related": "loan installments",
+    "ios": ""
+  },
+  {
+    "id": "crops",
+    "category": "stem",
+    "title": {
+      "en": "Crop calendar",
+      "km": "ប្រតិទិនដំណាំ"
+    },
+    "summary": {
+      "en": "Schedule planting, tending and harvest dates by field.",
+      "km": "កំណត់ថ្ងៃដាំ ថែទាំ និងប្រមូលផលតាមស្រែ។"
+    },
+    "tags": "farm agriculture",
+    "provider": "",
+    "url": "",
+    "related": "irrigation equipment",
+    "ios": ""
+  },
+  {
+    "id": "irrigation",
+    "category": "stem",
+    "title": {
+      "en": "Irrigation volume",
+      "km": "បរិមាណទឹកស្រោច"
+    },
+    "summary": {
+      "en": "Convert field area and water depth into litres before losses.",
+      "km": "បម្លែងផ្ទៃដី និងកម្ពស់ទឹកទៅជាលីត្រ មុនការបាត់បង់។"
+    },
+    "tags": "farm agriculture",
+    "provider": "",
+    "url": "",
+    "related": "animals crops",
+    "ios": ""
+  },
+  {
+    "id": "animals",
+    "category": "stem",
+    "title": {
+      "en": "Livestock records",
+      "km": "កំណត់ត្រាបសុសត្វ"
+    },
+    "summary": {
+      "en": "Record births, sales, costs and herd changes.",
+      "km": "កត់ត្រាកូនកើត ការលក់ ចំណាយ និងចំនួនសត្វ។"
+    },
+    "tags": "farm agriculture",
+    "provider": "",
+    "url": "",
+    "related": "buyers irrigation",
+    "ios": ""
+  },
+  {
+    "id": "buyers",
+    "category": "stem",
+    "title": {
+      "en": "Compare buyers",
+      "km": "ប្រៀបធៀបអ្នកទិញ"
+    },
+    "summary": {
+      "en": "Record offers per kilogram for one crop and compare buyers.",
+      "km": "កត់តម្លៃក្នុងមួយគីឡូក្រាមសម្រាប់ដំណាំមួយ និងប្រៀបធៀបអ្នកទិញ។"
+    },
+    "tags": "farm agriculture",
+    "provider": "",
+    "url": "",
+    "related": "seed animals",
+    "ios": ""
+  },
+  {
+    "id": "seed",
+    "category": "stem",
+    "title": {
+      "en": "Seed quantity",
+      "km": "បរិមាណពូជ"
+    },
+    "summary": {
+      "en": "Use a local adviser’s seed rate and your field size.",
+      "km": "ប្រើអត្រាពូជពីអ្នកជំនាញក្នុងតំបន់ និងទំហំដី។"
+    },
+    "tags": "farm agriculture",
+    "provider": "",
+    "url": "",
+    "related": "pond buyers",
+    "ios": ""
+  },
+  {
+    "id": "pond",
+    "category": "stem",
+    "title": {
+      "en": "Fish pond",
+      "km": "ស្រះត្រី"
+    },
+    "summary": {
+      "en": "Estimate rectangular pond volume and monthly running costs.",
+      "km": "ប៉ាន់ស្មានមាឌស្រះចតុកោណកែង និងចំណាយប្រចាំខែ។"
+    },
+    "tags": "farm agriculture",
+    "provider": "",
+    "url": "",
+    "related": "equipment seed",
+    "ios": ""
+  },
+  {
+    "id": "equipment",
+    "category": "stem",
+    "title": {
+      "en": "Rent or buy equipment",
+      "km": "ជួល ឬទិញឧបករណ៍"
+    },
+    "summary": {
+      "en": "Compare the cost for your expected days of use.",
+      "km": "ប្រៀបធៀបចំណាយតាមចំនួនថ្ងៃប្រើប្រាស់។"
+    },
+    "tags": "farm agriculture",
+    "provider": "",
+    "url": "",
+    "related": "crops pond",
+    "ios": ""
+  },
+  {
+    "id": "power",
+    "category": "stem",
+    "title": {
+      "en": "Electricity bill",
+      "km": "វិក្កយបត្រអគ្គិសនី"
+    },
+    "summary": {
+      "en": "Estimate a flat-rate bill from two readings and your supplier’s rate.",
+      "km": "ប៉ាន់ស្មានវិក្កយបត្រតាមលេខកុងទ័រពីរដង និងអត្រាថេរ។"
+    },
+    "tags": "house construction bills",
+    "provider": "",
+    "url": "",
+    "related": "appliance homecare",
+    "ios": ""
+  },
+  {
+    "id": "appliance",
+    "category": "stem",
+    "title": {
+      "en": "Appliance energy",
+      "km": "ថាមពលឧបករណ៍"
+    },
+    "summary": {
+      "en": "Estimate use from watts and daily running hours.",
+      "km": "ប៉ាន់ស្មានតាមចំនួនវ៉ាត់ និងម៉ោងប្រើក្នុងមួយថ្ងៃ។"
+    },
+    "tags": "house construction bills",
+    "provider": "",
+    "url": "",
+    "related": "water power",
+    "ios": ""
+  },
+  {
+    "id": "water",
+    "category": "stem",
+    "title": {
+      "en": "Water bill",
+      "km": "វិក្កយបត្រទឹក"
+    },
+    "summary": {
+      "en": "Check cubic metres used and estimate a flat-rate bill.",
+      "km": "ពិនិត្យម៉ែត្រគូបទឹកដែលប្រើ និងគណនាតាមអត្រាថេរ។"
+    },
+    "tags": "house construction bills",
+    "provider": "",
+    "url": "",
+    "related": "materials appliance",
+    "ios": ""
+  },
+  {
+    "id": "materials",
+    "category": "stem",
+    "title": {
+      "en": "Building materials",
+      "km": "សម្ភារៈសំណង់"
+    },
+    "summary": {
+      "en": "Estimate bricks, tiles or paint from coverage and allowance for waste.",
+      "km": "គណនាឥដ្ឋ ការ៉ូ ឬថ្នាំលាប តាមផ្ទៃគ្របដណ្ដប់ និងការខាតបង់។"
+    },
+    "tags": "house construction bills",
+    "provider": "",
+    "url": "",
+    "related": "solar water",
+    "ios": ""
+  },
+  {
+    "id": "solar",
+    "category": "stem",
+    "title": {
+      "en": "Solar planner",
+      "km": "គម្រោងថាមពលព្រះអាទិត្យ"
+    },
+    "summary": {
+      "en": "Estimate panel output and savings for energy used on site.",
+      "km": "ប៉ាន់ស្មានទិន្នផលផ្ទាំងសូឡា និងប្រាក់សន្សំពីការប្រើផ្ទាល់។"
+    },
+    "tags": "house construction bills",
+    "provider": "",
+    "url": "",
+    "related": "rent materials",
+    "ios": ""
+  },
+  {
+    "id": "rent",
+    "category": "stem",
+    "title": {
+      "en": "Compare rentals",
+      "km": "ប្រៀបធៀបផ្ទះជួល"
+    },
+    "summary": {
+      "en": "Compare monthly costs and the money needed to move in.",
+      "km": "ប្រៀបធៀបចំណាយប្រចាំខែ និងប្រាក់ត្រូវការពេលចូលនៅ។"
+    },
+    "tags": "house construction bills",
+    "provider": "",
+    "url": "",
+    "related": "homecare solar",
+    "ios": ""
+  },
+  {
+    "id": "homecare",
+    "category": "stem",
+    "title": {
+      "en": "Home maintenance",
+      "km": "ថែទាំផ្ទះ"
+    },
+    "summary": {
+      "en": "Plan repairs, costs and upcoming checks.",
+      "km": "រៀបចំការជួសជុល ចំណាយ និងការត្រួតពិនិត្យ។"
+    },
+    "tags": "house construction bills",
+    "provider": "",
+    "url": "",
+    "related": "power rent",
+    "ios": ""
+  },
+  {
+    "id": "fuel",
+    "category": "social-studies",
+    "title": {
+      "en": "Motorcycle fuel",
+      "km": "ប្រេងម៉ូតូ"
+    },
+    "summary": {
+      "en": "Estimate daily litres and monthly fuel costs.",
+      "km": "ប៉ាន់ស្មានលីត្រប្រចាំថ្ងៃ និងថ្លៃប្រេងប្រចាំខែ។"
+    },
+    "tags": "travel transport motorcycle",
+    "provider": "",
+    "url": "",
+    "related": "service vehicle",
+    "ios": ""
+  },
+  {
+    "id": "service",
+    "category": "social-studies",
+    "title": {
+      "en": "Vehicle service book",
+      "km": "កំណត់ត្រាថែទាំយានយន្ត"
+    },
+    "summary": {
+      "en": "Record mileage, repairs, costs and the next service.",
+      "km": "កត់ចម្ងាយ ការជួសជុល ថ្លៃ និងថ្ងៃថែទាំបន្ទាប់។"
+    },
+    "tags": "travel transport motorcycle",
+    "provider": "",
+    "url": "",
+    "related": "tuktuk fuel",
+    "ios": ""
+  },
+  {
+    "id": "tuktuk",
+    "category": "social-studies",
+    "title": {
+      "en": "Tuk-tuk earnings",
+      "km": "ចំណូលរ៉ឺម៉ក"
+    },
+    "summary": {
+      "en": "Subtract fuel, rent and upkeep from fares.",
+      "km": "ដកថ្លៃប្រេង ជួល និងថែទាំពីថ្លៃដឹកអ្នកដំណើរ។"
+    },
+    "tags": "travel transport motorcycle",
+    "provider": "",
+    "url": "",
+    "related": "trip service",
+    "ios": ""
+  },
+  {
+    "id": "trip",
+    "category": "social-studies",
+    "title": {
+      "en": "Trip comparison",
+      "km": "ប្រៀបធៀបថ្លៃធ្វើដំណើរ"
+    },
+    "summary": {
+      "en": "Compare fares for your group against hiring a vehicle.",
+      "km": "ប្រៀបធៀបថ្លៃសំបុត្រសម្រាប់ក្រុមនឹងថ្លៃជួលយានយន្ត។"
+    },
+    "tags": "travel transport motorcycle",
+    "provider": "",
+    "url": "",
+    "related": "signs tuktuk",
+    "ios": ""
+  },
+  {
+    "id": "signs",
+    "category": "social-studies",
+    "title": {
+      "en": "Road sign practice",
+      "km": "ហាត់ស្គាល់ផ្លាកសញ្ញា"
+    },
+    "summary": {
+      "en": "Identify illustrated warning signs in a practice quiz.",
+      "km": "ហាត់ស្គាល់ផ្លាកសញ្ញាព្រមានតាមរូបភាព។"
+    },
+    "tags": "travel transport motorcycle",
+    "provider": "",
+    "url": "",
+    "related": "vehicle trip",
+    "ios": ""
+  },
+  {
+    "id": "vehicle",
+    "category": "social-studies",
+    "title": {
+      "en": "Used vehicle checklist",
+      "km": "ពិនិត្យយានយន្តមួយទឹក"
+    },
+    "summary": {
+      "en": "Prepare questions for the seller and an independent mechanic.",
+      "km": "ត្រៀមសំណួរសម្រាប់អ្នកលក់ និងជាងឯករាជ្យ។"
+    },
+    "tags": "travel transport motorcycle",
+    "provider": "",
+    "url": "",
+    "related": "fuel signs",
+    "ios": ""
+  },
+  {
+    "id": "shop",
+    "category": "finance",
+    "title": {
+      "en": "Digital shopkeeper",
+      "km": "បញ្ជីលក់ដូរ"
+    },
+    "summary": {
+      "en": "Record sales and expenses to see the net total.",
+      "km": "កត់ការលក់ និងចំណាយ ដើម្បីដឹងចំណូលសុទ្ធ។"
+    },
+    "tags": "business vendor market",
+    "provider": "",
+    "url": "",
+    "related": "stock orders",
+    "ios": ""
+  },
+  {
+    "id": "stock",
+    "category": "finance",
+    "title": {
+      "en": "Inventory",
+      "km": "បញ្ជីស្តុក"
+    },
+    "summary": {
+      "en": "Count items and highlight stock below a chosen level.",
+      "km": "រាប់ទំនិញ និងសម្គាល់ស្តុកទាបជាងកម្រិតកំណត់។"
+    },
+    "tags": "business vendor market",
+    "provider": "",
+    "url": "",
+    "related": "receipt shop",
+    "ios": ""
+  },
+  {
+    "id": "receipt",
+    "category": "finance",
+    "title": {
+      "en": "Receipt maker",
+      "km": "បង្កើតបង្កាន់ដៃ"
+    },
+    "summary": {
+      "en": "Print an itemised bilingual receipt in riel.",
+      "km": "បោះពុម្ពបង្កាន់ដៃពីរភាសាជាប្រាក់រៀល។"
+    },
+    "tags": "business vendor market",
+    "provider": "",
+    "url": "",
+    "related": "price stock",
+    "ios": ""
+  },
+  {
+    "id": "price",
+    "category": "finance",
+    "title": {
+      "en": "Selling price",
+      "km": "តម្លៃលក់"
+    },
+    "summary": {
+      "en": "Compare unit cost, markup, margin and profit.",
+      "km": "ប្រៀបធៀបថ្លៃដើម អត្រាបន្ថែម និងប្រាក់ចំណេញ។"
+    },
+    "tags": "business vendor market",
+    "provider": "",
+    "url": "",
+    "related": "menu receipt",
+    "ios": ""
+  },
+  {
+    "id": "menu",
+    "category": "finance",
+    "title": {
+      "en": "Menu designer",
+      "km": "រចនាម៉ឺនុយ"
+    },
+    "summary": {
+      "en": "Design a printable menu with Khmer and English names.",
+      "km": "រចនាម៉ឺនុយបោះពុម្ពជាខ្មែរ និងអង់គ្លេស។"
+    },
+    "tags": "business vendor market",
+    "provider": "",
+    "url": "",
+    "related": "poster price",
+    "ios": ""
+  },
+  {
+    "id": "poster",
+    "category": "finance",
+    "title": {
+      "en": "Shop sign designer",
+      "km": "រចនាផ្លាកហាង"
+    },
+    "summary": {
+      "en": "Make a colourful price sign or promotion.",
+      "km": "ធ្វើផ្លាកតម្លៃ ឬផ្សព្វផ្សាយចម្រុះពណ៌។"
+    },
+    "tags": "business vendor market",
+    "provider": "",
+    "url": "",
+    "related": "orders menu",
+    "ios": ""
+  },
+  {
+    "id": "orders",
+    "category": "finance",
+    "title": {
+      "en": "Order book",
+      "km": "បញ្ជីបញ្ជាទិញ"
+    },
+    "summary": {
+      "en": "Track deadlines, deposits and amounts owed using order numbers.",
+      "km": "កត់ថ្ងៃកំណត់ ប្រាក់កក់ និងប្រាក់នៅខ្វះតាមលេខបញ្ជាទិញ។"
+    },
+    "tags": "business vendor market",
+    "provider": "",
+    "url": "",
+    "related": "shop poster",
+    "ios": ""
+  },
+  {
+    "id": "meals",
+    "category": "health",
+    "title": {
+      "en": "Meal budget",
+      "km": "ថវិកាម្ហូប"
+    },
+    "summary": {
+      "en": "Plan dishes with ingredients and compare cost against a budget.",
+      "km": "រៀបចំមុខម្ហូប គ្រឿងផ្សំ និងប្រៀបធៀបថ្លៃនឹងថវិកា។"
+    },
+    "tags": "health family",
+    "provider": "",
+    "url": "",
+    "related": "food foodsafe",
+    "ios": ""
+  },
+  {
+    "id": "food",
+    "category": "health",
+    "title": {
+      "en": "Cambodian food explorer",
+      "km": "ស្វែងយល់ពីអាហារខ្មែរ"
+    },
+    "summary": {
+      "en": "Explore familiar foods by food group.",
+      "km": "ស្វែងយល់ពីអាហារតាមក្រុម។"
+    },
+    "tags": "health family",
+    "provider": "",
+    "url": "",
+    "related": "groceries meals",
+    "ios": ""
+  },
+  {
+    "id": "groceries",
+    "category": "health",
+    "title": {
+      "en": "Picture shopping list",
+      "km": "បញ្ជីទិញទំនិញជារូប"
+    },
+    "summary": {
+      "en": "Pick foods and total your planned spending.",
+      "km": "ជ្រើសអាហារ និងបូកចំណាយដែលបានគ្រោង។"
+    },
+    "tags": "health family",
+    "provider": "",
+    "url": "",
+    "related": "meds food",
+    "ios": ""
+  },
+  {
+    "id": "meds",
+    "category": "health",
+    "title": {
+      "en": "Medicine reminder",
+      "km": "រំឭកពេលប្រើថ្នាំ"
+    },
+    "summary": {
+      "en": "Make a calendar reminder using a clinician’s instructions.",
+      "km": "បង្កើតការរំឭកក្នុងប្រតិទិនតាមការណែនាំរបស់អ្នកជំនាញសុខភាព។"
+    },
+    "tags": "health family",
+    "provider": "",
+    "url": "",
+    "related": "calendar groceries",
+    "ios": ""
+  },
+  {
+    "id": "calendar",
+    "category": "health",
+    "title": {
+      "en": "Family calendar",
+      "km": "ប្រតិទិនគ្រួសារ"
+    },
+    "summary": {
+      "en": "Organise school, family and appointment dates.",
+      "km": "រៀបចំថ្ងៃសាលា កិច្ចការគ្រួសារ និងការណាត់ជួប។"
+    },
+    "tags": "health family",
+    "provider": "",
+    "url": "",
+    "related": "contact meds",
+    "ios": ""
+  },
+  {
+    "id": "contact",
+    "category": "health",
+    "title": {
+      "en": "Emergency contact card",
+      "km": "បណ្ណទំនាក់ទំនងបន្ទាន់"
+    },
+    "summary": {
+      "en": "Print a pocket card with contacts you choose.",
+      "km": "បោះពុម្ពបណ្ណតូចដែលមានលេខទំនាក់ទំនងអ្នកជ្រើស។"
+    },
+    "tags": "health family",
+    "provider": "",
+    "url": "",
+    "related": "foodsafe calendar",
+    "ios": ""
+  },
+  {
+    "id": "foodsafe",
+    "category": "health",
+    "title": {
+      "en": "Food safety practice",
+      "km": "ហាត់សុវត្ថិភាពអាហារ"
+    },
+    "summary": {
+      "en": "Test kitchen habits with illustrated choices.",
+      "km": "សាកល្បងទម្លាប់ក្នុងផ្ទះបាយតាមជម្រើសរូបភាព។"
+    },
+    "tags": "health family",
+    "provider": "",
+    "url": "",
+    "related": "meals contact",
+    "ios": ""
+  },
+  {
+    "id": "phone",
+    "category": "utilities",
+    "title": {
+      "en": "My first smartphone",
+      "km": "រៀនប្រើទូរស័ព្ទ"
+    },
+    "summary": {
+      "en": "Practise opening settings and changing screen brightness.",
+      "km": "ហាត់បើកការកំណត់ និងកែពន្លឺអេក្រង់។"
+    },
+    "tags": "digital phone beginner",
+    "provider": "",
+    "url": "",
+    "related": "chat forms",
+    "ios": ""
+  },
+  {
+    "id": "chat",
+    "category": "utilities",
+    "title": {
+      "en": "Messaging practice",
+      "km": "ហាត់ផ្ញើសារ"
+    },
+    "summary": {
+      "en": "Try Telegram-style text, photo and voice messages in a pretend chat.",
+      "km": "ហាត់ផ្ញើអក្សរ រូបថត និងសំឡេងក្នុងការសន្ទនាគំរូ។"
+    },
+    "tags": "digital phone beginner",
+    "provider": "",
+    "url": "",
+    "related": "map phone",
+    "ios": ""
+  },
+  {
+    "id": "map",
+    "category": "utilities",
+    "title": {
+      "en": "Maps practice",
+      "km": "ហាត់ប្រើផែនទី"
+    },
+    "summary": {
+      "en": "Find a place and follow a route in a fictional village.",
+      "km": "រកទីកន្លែង ហើយតាមផ្លូវក្នុងភូមិគំរូ។"
+    },
+    "tags": "digital phone beginner",
+    "provider": "",
+    "url": "",
+    "related": "payment chat",
+    "ios": ""
+  },
+  {
+    "id": "payment",
+    "category": "utilities",
+    "title": {
+      "en": "Payment practice",
+      "km": "ហាត់ទូទាត់"
+    },
+    "summary": {
+      "en": "Match a fictional recipient and amount before approving.",
+      "km": "ផ្ទៀងផ្ទាត់ឈ្មោះ និងប្រាក់គំរូមុនបញ្ជាក់។"
+    },
+    "tags": "digital phone beginner",
+    "provider": "",
+    "url": "",
+    "related": "dictate map",
+    "ios": ""
+  },
+  {
+    "id": "dictate",
+    "category": "utilities",
+    "title": {
+      "en": "Khmer dictation",
+      "km": "បម្លែងសំឡេងជាអក្សរ"
+    },
+    "summary": {
+      "en": "Speak and edit text on a compatible device. May require internet.",
+      "km": "និយាយ និងកែអក្សរលើឧបករណ៍ដែលគាំទ្រ។ អាចត្រូវការអ៊ីនធឺណិត។"
+    },
+    "tags": "digital phone beginner",
+    "provider": "",
+    "url": "",
+    "related": "listen payment",
+    "ios": ""
+  },
+  {
+    "id": "listen",
+    "category": "utilities",
+    "title": {
+      "en": "Read this to me",
+      "km": "អានឱ្យខ្ញុំស្ដាប់"
+    },
+    "summary": {
+      "en": "Paste text to hear a compatible device voice.",
+      "km": "បិទភ្ជាប់អក្សរដើម្បីស្ដាប់សំឡេងឧបករណ៍ដែលគាំទ្រ។"
+    },
+    "tags": "digital phone beginner",
+    "provider": "",
+    "url": "",
+    "related": "online dictate",
+    "ios": ""
+  },
+  {
+    "id": "online",
+    "category": "utilities",
+    "title": {
+      "en": "Internet safety school",
+      "km": "រៀនសុវត្ថិភាពអ៊ីនធឺណិត"
+    },
+    "summary": {
+      "en": "Practise checking accounts, sources and advertisements.",
+      "km": "ហាត់ពិនិត្យគណនី ប្រភព និងការផ្សាយពាណិជ្ជកម្ម។"
+    },
+    "tags": "digital phone beginner",
+    "provider": "",
+    "url": "",
+    "related": "storage listen",
+    "ios": ""
+  },
+  {
+    "id": "storage",
+    "category": "utilities",
+    "title": {
+      "en": "Phone storage practice",
+      "km": "ហាត់គ្រប់គ្រងកន្លែងផ្ទុក"
+    },
+    "summary": {
+      "en": "Free space on a simulated phone without touching real files.",
+      "km": "រៀបចំកន្លែងផ្ទុកលើទូរស័ព្ទគំរូដោយមិនប៉ះឯកសារពិត។"
+    },
+    "tags": "digital phone beginner",
+    "provider": "",
+    "url": "",
+    "related": "forms online",
+    "ios": ""
+  },
+  {
+    "id": "forms",
+    "category": "utilities",
+    "title": {
+      "en": "Online form practice",
+      "km": "ហាត់បំពេញទម្រង់"
+    },
+    "summary": {
+      "en": "Learn required fields using fictional details only.",
+      "km": "ហាត់បំពេញប្រអប់ចាំបាច់តាមព័ត៌មានប្រឌិត។"
+    },
+    "tags": "digital phone beginner",
+    "provider": "",
+    "url": "",
+    "related": "phone storage",
+    "ios": ""
   }
 ]

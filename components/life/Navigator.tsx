@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { Speak } from './Speech';
 import rows from '../../data/life.json';
 import { translator, type Props } from './shared';
 
@@ -12,7 +13,10 @@ const paths = [
   ['Prepare documents', 'រៀបចំឯកសារ', 'repair scanner pdf cv'],
   ['Stay safe online', 'សុវត្ថិភាពអនឡាញ', 'scam camcert qr'],
   ['Help my family', 'ជួយគ្រួសារ', 'family clinic parenting budget'],
-  ['Get around', 'ធ្វើដំណើរ', 'bus maps weather alerts'],
+  ['Run a shop', 'លក់ដូរ', 'shop stock price receipt menu orders poster'],
+  ['Learn my phone', 'រៀនទូរស័ព្ទ', 'phone chat forms map payment storage online listen dictate'],
+  ['Plan my home', 'រៀបចំផ្ទះ', 'power water appliance solar materials rent homecare'],
+  ['Get around', 'ធ្វើដំណើរ', 'bus maps weather alerts fuel tuktuk trip'],
 ];
 const existing = [
   ['speaking', '/learning/speaking', 'Speaking practice', 'ហាត់និយាយ'],
@@ -30,6 +34,7 @@ export function Navigator({ locale }: Pick<Props, 'locale'>) {
   const key = 'ko-rasmey-goal-v1';
   function remember(value: number) {
     try {
+      if (sessionStorage.getItem('ko-shared') === '1') return fail(true);
       if (value === -1) localStorage.removeItem(key);
       else localStorage.setItem(key, paths[value][2]);
       save(value);
@@ -43,6 +48,7 @@ export function Navigator({ locale }: Pick<Props, 'locale'>) {
     if (!el || loaded) return;
     load(true);
     try {
+      if (sessionStorage.getItem('ko-shared') === '1') return;
       const pref = localStorage.getItem(key);
       const i = paths.findIndex((path) => path[2] === pref);
       setGoal(i);
@@ -54,6 +60,24 @@ export function Navigator({ locale }: Pick<Props, 'locale'>) {
   return (
     <section className="life-nav" ref={restore} lang={locale}>
       <h3>{t('How can I help you?', 'តើខ្ញុំអាចជួយអ្នកអ្វីបានខ្លះ?')}</h3>
+      <Speak
+        locale={locale}
+        text={
+          goal < 0
+            ? t('How can I help you? Choose what you want to do.', 'តើខ្ញុំអាចជួយអ្នកអ្វីបានខ្លះ? ជ្រើសរើសការងារ។')
+            : [
+                t(paths[goal][0], paths[goal][1]),
+                ...paths[goal][2].split(' ').map((k) => {
+                  const r = rows.find((x) => x.id === k),
+                    other = existing.find((x) => x[0] === k);
+                  if (local && (!r || r.provider || k === 'listen' || k === 'dictate')) return '';
+                  return r?.title[locale] || (other && t(other[2], other[3]));
+                }),
+              ]
+                .filter(Boolean)
+                .join(locale === 'km' ? '។ ' : '. ')
+        }
+      />
       <div>
         {paths.map(([en, km], i) => (
           <button type="button" key={i} onClick={() => setGoal(i)} aria-pressed={goal === i}>
@@ -69,22 +93,14 @@ export function Navigator({ locale }: Pick<Props, 'locale'>) {
           </label>
           {local && (
             <a href="/khmer-life.html" download>
-              {t('Download all 14 tools (HTML)', 'ទាញយកឧបករណ៍ ១៤ (HTML)')} ↓
+              {t('Download all 62 tools (HTML)', 'ទាញយកឧបករណ៍ ៦២ (HTML)')} ↓
             </a>
-          )}
-          {local && goal === 8 && (
-            <p>
-              {t(
-                'Travel services are outside the kit. Turn off this filter to see them.',
-                'សេវាធ្វើដំណើរនៅក្រៅកញ្ចប់។ បិទតម្រងនេះដើម្បីមើល។',
-              )}
-            </p>
           )}
           <ol aria-live="polite">
             {paths[goal][2].split(' ').map((k) => {
               const r = rows.find((x) => x.id === k),
                 other = existing.find((x) => x[0] === k);
-              if (local && (!r || r.provider)) return null;
+              if (local && (!r || r.provider || k === 'listen' || k === 'dictate')) return null;
               return (
                 <li key={k}>
                   <a href={r ? '/everyday/' + r.id : other![1]}>

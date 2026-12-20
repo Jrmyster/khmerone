@@ -29,7 +29,7 @@ function Kit() {
             }}
           >
             {rows
-              .filter((r) => !r.provider)
+              .filter((r) => !r.provider && !['listen', 'dictate'].includes(r.id))
               .map((r) => (
                 <option key={r.id} value={r.id}>
                   {r.title[locale]}

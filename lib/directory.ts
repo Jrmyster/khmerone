@@ -18,7 +18,7 @@ const services = new Set(['ministries','posts-and-telecommunications','interior'
 const simulations = new Set(['engine-lab', 'computer-engineering', 'world-game', 'khmer-lab-tech', 'learning-labs', 'phet-math', 'codap-evidence-lab', ...anatomy]);
 export function directoryMeta(app: AppEntry) {
   const life=app.id.startsWith('life-');
-  const portable=life&&!app.guideProvider;
+  const portable=life&&!app.guideProvider&&!['life-listen','life-dictate'].includes(app.id);
   const atlas=app.id.startsWith('atlas-');
   const external = Boolean(app.url?.startsWith('https://'));
   const categories: DirectorySelection[] = [directoryCategoryFor(app)];
@@ -34,6 +34,8 @@ export function directoryMeta(app: AppEntry) {
   const audiences: Audience[] = teaching.has(app.id) ? ['teacher'] : ['student', 'teacher'];
   if (everyday.has(app.id) || services.has(app.id) || ['chhouk-baby', 'khmercancer', 'school-connect-cambodia', 'finlitkh', 'learning-stories','hygiene-learning','cambodia-geography'].includes(app.id)) audiences.push('family');
   if (life) audiences.push('family');
+  if(['life-phone','life-chat','life-forms','life-payment','life-online','life-storage','life-dictate','life-listen','life-map'].includes(app.id))categories.push('work-money-skills');
+  if(['life-fuel','life-tuktuk','life-buyers','life-equipment','life-rent'].includes(app.id))categories.push('work-money-skills');
   if (['life-reading','life-books','life-parenting'].includes(app.id)) categories.push('health-family');
   if (['life-math','life-reading'].includes(app.id)) categories.push('teaching-classroom');
   if (['life-farm','life-harvest','life-land','life-scam','life-repair','life-sisters'].includes(app.id)) categories.push('work-money-skills');
@@ -58,7 +60,7 @@ export function parseDirectoryState(search: string, ids: readonly string[]): Dir
     grade: allowed(p.get('grade'), ['primary', 'lower-secondary', 'high-school', 'vocational-adult']) as DirectoryFilters['grade'],
     language: allowed(p.get('language'), ['en', 'km']), connection: allowed(p.get('connection'), Object.keys(connectionLabels)),
     format: allowed(p.get('format'), ['simulation']), saved: p.get('saved') === '1',
-    shared: [...new Set((p.get('tools') || '').split(',').filter(id => ids.includes(id)))].slice(0, 100),
+    shared: [...new Set((p.get('tools') || '').split(',').filter(id => ids.includes(id)))].slice(0, 180),
   };
 }
 export function directoryQuery(f: DirectoryFilters): string {
@@ -86,7 +88,7 @@ export function parseSavedTools(raw: string | null, ids: readonly string[]): str
   if (!raw) return [];
   const value = JSON.parse(raw);
   const list = Array.isArray(value) ? value : value?.version === 1 ? value.tools : null;
-  if (!Array.isArray(list) || list.length > 100 || list.some(id => typeof id !== 'string')) throw new Error('Invalid saved tools');
+  if (!Array.isArray(list) || list.length > 180 || list.some(id => typeof id !== 'string')) throw new Error('Invalid saved tools');
   return [...new Set(list.filter(id => ids.includes(id)))];
 }
 export const collections = [

@@ -1,0 +1,15 @@
+<svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#247da0"/><stop offset=".55" stop-color="#ffd991"/><stop offset="1" stop-color="#457343"/></linearGradient>
+ <linearGradient id="rice" x2="0" y2="1"><stop stop-color="#f4c643"/><stop offset="1" stop-color="#679525"/></linearGradient>
+ <g id="p"><path d="M-5 0 Q0 -57 0 -86 Q5 -45 7 0" fill="#483834"/><path d="M0 -85Q-48 -91 -37 -67Q-23 -75 0 -85Q-23 -77 -18 -53L0 -85Q16 -79 20 -58Q27 -83 0 -85L38 -69Q42 -94 0 -85Q30 -85 26 -110Q7 -107 0 -85L-7 -117Q-20 -101 0 -85Q-20 -109 -33 -100Q-32 -84 0 -85" fill="#143f3e"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H500V220H0z"/><circle cx="302" cy="85" r="36" fill="#fff3c1"/>
+<path fill="#52776b" d="M0 75Q36 54 145 102Q207 66 302 111Q380 75 500 66V158H0z"/>
+<path fill="#296556" d="M0 96Q120 75 241 124Q453 65 500 100V148H0z"/>
+<path fill="url(#rice)" d="M0 117H500V220H0z"/>
+<path fill="#accfc2" d="M221 117L0 200V218L230 117M271 117L500 213V185L283 117M243 117L166 220H202L247 117M258 117L293 220H328L263 117"/>
+<path fill="#46702c" d="M0 138Q233 131 500 129V133Q233 134 0 143M0 168Q223 146 500 153V159Q240 150 0 177"/>
+<use href="#p" transform="translate(94 133) scale(.92)"/><use href="#p" transform="translate(140 122) scale(.65)"/><use href="#p" transform="translate(400 126) scale(.78)"/>
+<path fill="#653e2d" d="M321 120V98H367V120Z"/><path fill="#c76534" d="M310 102L333 83H361L379 102Z"/>
+</svg>

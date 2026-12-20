@@ -287,3 +287,4 @@
 @keyframes ras-look{from{transform:none}55%{transform:rotate(-12deg) translateY(-3%)}}
 :root[data-motion=reduce] :is(.ras-wave,.ras-page,.ras-zzz){display:none}
 @media print{.ras-button,.ras-search,.ras-discovery{display:none}}
+.site-shell .directory-intro button.mode18{position:relative;z-index:1;display:block;border-radius:22px;color:#03152c;background:#81eee2;min-height:44px;font:inherit;font-weight:700;border:1px solid #c3ffee;padding:6px 17px;margin:0 0 8px;cursor:pointer}

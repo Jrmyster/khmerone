@@ -13,7 +13,7 @@ const outfile=join(tmp,'phase3.mjs');
 await build({stdin:{contents:"export {apps} from './data/apps'; export * from './data/phase3'; export * from './lib/practice'; export {vocabulary,geographyQuestions,provinces} from './data/phase2/lessons';",resolveDir:process.cwd()},bundle:true,platform:'node',format:'esm',outfile});
 const {apps,practiceLessons,practiceHref,practiceId,questionOptions,readProgress,progressKey,vocabulary,geographyQuestions,provinces}=await import(pathToFileURL(outfile).href);
 test('exactly 49 existing apps and 49 distinct companion lessons, including 15 external listings',()=>{
- assert.equal(apps.length,95);assert.equal(practiceLessons.length,49);assert.equal(apps.filter(a=>a.url.startsWith('https://')).length,15);
+ assert.equal(apps.length,145);assert.equal(practiceLessons.length,49);assert.equal(apps.filter(a=>a.url.startsWith('https://')).length,15);
  assert.deepEqual(practiceLessons.map(l=>l.id).sort(),apps.filter(a=>!a.url.startsWith("/everyday/")&&!a.url.startsWith("/atlas/")).map(a=>a.id).sort());
  assert.equal(new Set(practiceLessons.map(l=>l.title[0])).size,49);
 });
