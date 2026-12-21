@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import { PortalHeader } from '@/components/PortalHeader';
 import { usePortalSettings } from '@/hooks/usePortalSettings';
 import { useState } from 'react';
@@ -64,7 +65,7 @@ export function Ministries({ guide, directory = [], initialLang = 'km', resource
     download(item.slug + '-' + lang + '.html', offlineHtml(item.title[lang], sections, t('Khmer One independent guide. Sources checked 31 October 2026.', 'មគ្គុទ្ទេសក៍ឯករាជ្យរបស់ខ្មែរ វ័ន។ បានពិនិត្យប្រភពនៅថ្ងៃទី៣១ ខែតុលា ឆ្នាំ២០២៦។')), 'text/html;charset=utf-8');
   }
 
-  return <><PortalHeader settings={portal} tool/><main id="main" className="gs-shell mg-shell" lang={lang}>
+  return <div className="site-shell"><PortalHeader settings={portal} tool/><main id="main" className="gs-shell mg-shell" lang={lang}>
     
     {guide ? <>
       <div className="mg-intro">
@@ -72,7 +73,7 @@ export function Ministries({ guide, directory = [], initialLang = 'km', resource
         <p className="gs-eyebrow">{guide.n} · {guide.ministry[lang]}</p>
         <h1>{guide.title[lang]}</h1>
         <p className="mg-summary">{guide.benefit[lang]}</p>
-        {guide.n === 4 && <a href="/" onClick={e => { e.preventDefault(); window.location.replace('/'); }}>{t('Quick exit to Khmer One home', 'ចាកចេញរហ័សទៅទំព័រដើម')}</a>}
+        {guide.n === 4 && <Link prefetch={false} href="/" onClick={e => { e.preventDefault(); window.location.replace('/'); }}>{t('Quick exit to Khmer One home', 'ចាកចេញរហ័សទៅទំព័រដើម')}</Link>}
       </div>
       <section className="mg-box"><h2>{t('Where to start', 'ចាប់ផ្តើមពីទីនេះ')}</h2>
         <ol>{guide.steps.map((step, i) => <li key={i}>{step[lang]}</li>)}</ol>
@@ -124,5 +125,5 @@ export function Ministries({ guide, directory = [], initialLang = 'km', resource
       </section>
     </>}
     <footer className="gs-footer"><p>{t('Independent Khmer One resource · Sources checked 31 October 2026', 'ធនធានឯករាជ្យរបស់ខ្មែរ វ័ន · បានពិនិត្យប្រភពនៅថ្ងៃទី៣១ ខែតុលា ឆ្នាំ២០២៦')}</p><ContentReview lang={lang} /></footer>
-  </main></>;
+  </main></div>;
 }

@@ -18,7 +18,7 @@ export function PhetMathResources() {
   const resources = level === "all" ? phetMathResources : phetMathResources.filter((resource) => resource.level === level);
   const resultCount = t.showing.replace("{count}", String(resources.length)).replace("{total}", String(phetMathResources.length));
 
-  return <><PortalHeader settings={portal} tool/><div className="pm-shell" lang={locale}>
+  return <div className="site-shell"><PortalHeader settings={portal} tool/><div className="pm-shell" lang={locale}>
 
 
     <main id="main" className="pm-main">
@@ -66,5 +66,5 @@ export function PhetMathResources() {
         <div className="pm-footer-links"><a href={phetMathLinks.attribution} target="_blank" rel="noopener noreferrer">{t.attributionLink}<ArrowUpRight size={16} aria-hidden="true" /><span className="pm-sr-only"> · {t.opensNewTab}</span></a><Link href="/?category=science-math-computing#directory"><ArrowLeft size={16} aria-hidden="true" />{t.back}</Link></div>
       </footer>
     </main>
-  </div></>;
+  </div></div>;
 }

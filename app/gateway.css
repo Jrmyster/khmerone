@@ -319,3 +319,11 @@
 body:has(.ko-script) :is(.gw-dock,.gw-rail,.portal-bar,.portal-return,.teacher-audio-shell main>*:not(.ko-script)){display:none!important}
 .ko-script{display:block!important;font-size:16pt;line-height:2;white-space:pre-wrap;color:black;background:white}
 }
+.ko-word-grid>div{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-block-end:1px dashed currentColor;padding-block:10px}
+.ko-match summary{display:flex;align-items:center;min-height:48px;cursor:pointer;text-decoration:underline}
+@media print{
+body:has(.ko-match) :is(.portal-bar,.gw-dock,.gw-rail,.portal-return,.phase2-intro,.phase2-note,.phase2-layout>section,.phase2-layout>aside>*:not(.ko-match),.ko-match details,.ko-match .phase2-controls){display:none!important}
+body:has(.ko-match) :is(.phase2-layout,.phase2-panel,.ko-match){display:block!important;width:100%!important;overflow:visible}
+.ko-match,.ko-match *{color:#111!important;background:white!important}
+.ko-word-grid>div{padding-block:22pt}
+}

@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import { PortalHeader } from '@/components/PortalHeader';
 import { usePortalSettings } from '@/hooks/usePortalSettings';
 import { useState } from 'react';
@@ -15,7 +16,7 @@ export function InteriorGuide() {
     t('What are the opening hours and official fee, if any?', 'តើការិយាល័យបើកម៉ោងប៉ុន្មាន ហើយមានតម្លៃផ្លូវការប៉ុន្មាន បើមាន?'),
     t('How can I check progress before returning?', 'តើខ្ញុំអាចសួរអំពីដំណើរការមុនត្រឡប់មកវិញដោយរបៀបណា?'),
   ];
-  return <><PortalHeader settings={portal} tool/><main id="main" className="gs-shell" lang={lang}>
+  return <div className="site-shell"><PortalHeader settings={portal} tool/><main id="main" className="gs-shell" lang={lang}>
     
     <section className="gs-hero">
       <div>
@@ -50,9 +51,9 @@ export function InteriorGuide() {
       <div className="gs-plan-actions"><button onClick={() => window.print()}>{t('Print checklist', 'បោះពុម្ពបញ្ជីសំណួរ')}</button></div>
     </section>
     <footer className="gs-footer">
-      <a href="/inspection">{t('Get help documenting a public service concern', 'មើលរបៀបកត់ត្រាបញ្ហាអំពីសេវាសាធារណៈ')}</a>
+      <Link prefetch={false} href="/inspection">{t('Get help documenting a public service concern', 'មើលរបៀបកត់ត្រាបញ្ហាអំពីសេវាសាធារណៈ')}</Link>
       <p>{t('Official sources checked on 31 October 2026.', 'បានពិនិត្យប្រភពផ្លូវការនៅថ្ងៃទី៣១ ខែតុលា ឆ្នាំ២០២៦។')}</p>
       <ContentReview lang={lang} />
     </footer>
-  </main></>;
+  </main></div>;
 }

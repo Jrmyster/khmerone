@@ -75,7 +75,7 @@ export function ComputerEngineeringLab() {
   }
   function selectLanguage(next: ProgrammingId) { setLanguage(next); setCopyState("idle"); }
 
-  return <><PortalHeader settings={portal} tool/><div className="ce-shell" lang={locale}>
+  return <div className="site-shell"><PortalHeader settings={portal} tool/><div className="ce-shell" lang={locale}>
     <main id="main" className="ce-main">
       <section className="ce-hero" aria-labelledby="ce-title">
         <div><span className="ce-eyebrow">{t.kicker}</span><h1 id="ce-title">{t.title}</h1><p>{t.intro}</p><span className="ce-learning-pill"><Binary size={17} aria-hidden="true" />{t.objectives}</span></div>
@@ -115,5 +115,5 @@ export function ComputerEngineeringLab() {
       </section>}
       <footer className="ce-footer"><p>{t.footer}</p><div><a href="/"><ArrowLeft size={17} aria-hidden="true" />{t.home}</a>{labApp?.url && <a href={labApp.url} target="_blank" rel="noopener noreferrer">{t.next}<ArrowUpRight size={17} aria-hidden="true" /></a>}</div></footer>
     </main>
-  </div></>;
+  </div></div>;
 }

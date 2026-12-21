@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import { PortalHeader } from '@/components/PortalHeader';
 import { usePortalSettings } from '@/hooks/usePortalSettings';
 import { useEffect, useState } from 'react';
@@ -23,7 +24,7 @@ export function CommunitySafety() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  return <><PortalHeader settings={portal} tool/><main id="main" className={`gs-shell cs-shell${large ? ' gs-large' : ''}`} lang={locale}>
+  return <div className="site-shell"><PortalHeader settings={portal} tool/><main id="main" className={`gs-shell cs-shell${large ? ' gs-large' : ''}`} lang={locale}>
     <a className="gs-skip" href="#cs-topics">{tr('Skip to guides', 'រំលងទៅមគ្គុទ្ទេសក៍')}</a>
     <div className="restored-tool-options"><button type="button" className="directory-button" aria-pressed={large} onClick={() => setLarge(!large)}>{tr("Larger text", "អក្សរធំ")}</button></div>
     <section className="gs-hero" aria-labelledby="cs-title">
@@ -50,7 +51,7 @@ export function CommunitySafety() {
         <ul>{topic.steps.map((step, i) => <li key={i}>{step[locale]}</li>)}</ul>
         <div className="cs-benefit"><h4>{tr('How this helps', 'អត្ថប្រយោជន៍')}</h4><p>{topic.benefit[locale]}</p></div>
         <div className="gs-links">{topic.sources.map(source => <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer"><span>{source.label[locale]}</span><ArrowUpRight size={18} aria-hidden="true" /><span className="gs-sr-only">{tr('Opens in a new tab', 'បើកក្នុងផ្ទាំងថ្មី')}</span></a>)}</div>
-        {topic.id === 'support' && <a className="gs-primary" href="/social-support">{tr('Open support directory', 'បើកបញ្ជីសេវាជំនួយ')}</a>}
+        {topic.id === 'support' && <Link prefetch={false} className="gs-primary" href="/social-support">{tr('Open support directory', 'បើកបញ្ជីសេវាជំនួយ')}</Link>}
       </article>)}</div>
     </section>
     <section className="gs-plan" id="cs-plan" aria-labelledby="cs-plan-title">
@@ -66,7 +67,7 @@ export function CommunitySafety() {
       </div>
       <p className="gs-small">{tr('Sources checked', 'បានពិនិត្យប្រភព')}: {safetyChecked}. {tr('Khmer translation has not been reviewed by a teacher or safety specialist.', 'ការបកប្រែខ្មែរមិនទាន់បានពិនិត្យដោយគ្រូ ឬអ្នកជំនាញសុវត្ថិភាព។')}</p>
     </section>
-    <section className="gs-directory"><div><h2>{tr('Looking for another public service?', 'កំពុងរកសេវាសាធារណៈផ្សេងទៀត?')}</h2><p>{tr('Find the responsible institution and prepare your next step.', 'ស្វែងរកស្ថាប័នទទួលបន្ទុក និងត្រៀមជំហានបន្ទាប់។')}</p></div><a href="/public-services">{tr('Government Services Finder', 'មគ្គុទ្ទេសក៍សេវារដ្ឋាភិបាល')} →</a></section>
+    <section className="gs-directory"><div><h2>{tr('Looking for another public service?', 'កំពុងរកសេវាសាធារណៈផ្សេងទៀត?')}</h2><p>{tr('Find the responsible institution and prepare your next step.', 'ស្វែងរកស្ថាប័នទទួលបន្ទុក និងត្រៀមជំហានបន្ទាប់។')}</p></div><Link prefetch={false} href="/public-services">{tr('Government Services Finder', 'មគ្គុទ្ទេសក៍សេវារដ្ឋាភិបាល')} →</Link></section>
     <footer className="gs-footer"><p>{tr('Use Feedback for website corrections only. It is not monitored for emergencies; do not send incident locations or private case details.', 'ប្រើមតិកែលម្អសម្រាប់កែគេហទំព័រប៉ុណ្ណោះ។ វាមិនត្រូវបានត្រួតពិនិត្យសម្រាប់អាសន្នទេ។ កុំផ្ញើទីតាំងហេតុការណ៍ ឬព័ត៌មានករណីឯកជន។')}</p><ContentReview lang={locale} /></footer>
-  </main></>;
+  </main></div>;
 }

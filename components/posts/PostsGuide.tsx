@@ -10,7 +10,7 @@ export function PostsGuide() {
   const { locale: lang } = portal;
   const t = (en: string, km: string) => lang === 'km' ? km : en;
 
-  return <><PortalHeader settings={portal} tool/><main id="main" className="gs-shell" lang={lang}>
+  return <div className="site-shell"><PortalHeader settings={portal} tool/><main id="main" className="gs-shell" lang={lang}>
     
     <section className="gs-hero">
       <div>
@@ -53,5 +53,5 @@ export function PostsGuide() {
       <p>{t('Independent Khmer One guide. Official sources checked on 31 October 2026.', 'មគ្គុទ្ទេសក៍ឯករាជ្យរបស់ខ្មែរ វ័ន។ បានពិនិត្យប្រភពផ្លូវការនៅថ្ងៃទី៣១ ខែតុលា ឆ្នាំ២០២៦។')}</p>
       <ContentReview lang={lang} />
     </footer>
-  </main></>;
+  </main></div>;
 }
