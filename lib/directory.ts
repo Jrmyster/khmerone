@@ -1,3 +1,4 @@
+import {courseLevels, featuredTeachers, phones, schoolTools, suggestions} from './classroom';
 import type { AppEntry, GradeLevel } from '../types/app';
 import { directoryCategories, directoryCategoryFor, type DirectorySelection } from './directory-categories';
 import { matchesSearchFields } from './search';
@@ -31,7 +32,9 @@ export function directoryMeta(app: AppEntry) {
   if (app.id === 'learning-labs') categories.push('teaching-classroom', 'english-reading');
   if (app.id === 'khmer-vocation') categories.push('work-money-skills');
   if (app.id === 'srey-enterprise' || app.id === 'school-connect-cambodia') categories.push('science-math-computing');
-  const audiences: Audience[] = teaching.has(app.id) ? ['teacher'] : ['student', 'teacher'];
+  const audiences: Audience[] = teaching.has(app.id) || ['life-class','life-cpd'].includes(app.id) ? ['teacher'] : ['student'];
+  if(schoolTools.has(app.id)&&!audiences.includes('teacher')) audiences.push('teacher');
+
   if (everyday.has(app.id) || services.has(app.id) || ['chhouk-baby', 'khmercancer', 'school-connect-cambodia', 'finlitkh', 'learning-stories','hygiene-learning','cambodia-geography'].includes(app.id)) audiences.push('family');
   if (life) audiences.push('family');
   if(['life-phone','life-chat','life-forms','life-payment','life-online','life-storage','life-dictate','life-listen','life-map'].includes(app.id))categories.push('work-money-skills');
@@ -43,7 +46,7 @@ export function directoryMeta(app: AppEntry) {
   if (app.id === 'srey-enterprise') audiences.push('girls');
   const connection: Connectivity = (portable || atlas || app.id === 'teacher-toolkit' || packs.has(app.id)) ? 'download' : ['learning-dictionary', 'learning-stories', 'learning-quiz-maker', 'learning-translation', 'teacher-audio', 'learning-announcements'].includes(app.id) ? 'partial' : external ? 'external' : 'online';
   const languages = ['human-atlas', 'khmer-history-guide'].includes(app.id) ? ['en'] : ['en', 'km'];
-  return { categories, audiences, connection, languages, format: atlas || simulations.has(app.id) ? 'simulation' : 'activity', external,
+  return { categories:[...new Set(categories)], audiences:[...new Set(audiences)], connection, languages, format: atlas || simulations.has(app.id) ? 'simulation' : 'activity', external,
     provider: external && app.url ? new URL(app.url).hostname : app.guideProvider || 'Khmer One',
     // A source review is not a live service check or endorsement.
     sourceReviewed: life || atlas || everyday.has(app.id) ? '2026-12-20' : ['vocabulary-review','science-measurement','classroom-tools','spreadsheet-practice','hygiene-learning','cambodia-geography'].includes(app.id) ? '2026-12-19' : packs.has(app.id) || services.has(app.id) || ['typing-garden','phet-math','codap-evidence-lab'].includes(app.id) ? '2026-12-19' : '2026-12-16', lastLiveChecked: null as string | null,
@@ -59,7 +62,7 @@ export function parseDirectoryState(search: string, ids: readonly string[]): Dir
     audience: allowed(p.get('audience'), ['student', 'teacher', 'family', 'girls']),
     grade: allowed(p.get('grade'), ['primary', 'lower-secondary', 'high-school', 'vocational-adult']) as DirectoryFilters['grade'],
     language: allowed(p.get('language'), ['en', 'km']), connection: allowed(p.get('connection'), Object.keys(connectionLabels)),
-    format: allowed(p.get('format'), ['simulation']), saved: p.get('saved') === '1',
+    format: allowed(p.get('format'), ['simulation','one-phone']), saved: p.get('saved') === '1',
     shared: [...new Set((p.get('tools') || '').split(',').filter(id => ids.includes(id)))].slice(0, 180),
   };
 }
@@ -71,18 +74,23 @@ export function directoryQuery(f: DirectoryFilters): string {
   if (f.shared.length) p.set('tools', f.shared.join(','));
   return p.size ? '?' + p.toString() : '';
 }
+const portableForClass=(id:string)=>phones.includes(id)||['life-market','life-count','life-scam','life-land','life-harvest','life-split','life-budget','life-trip','life-groceries','life-stock','life-receipt'].includes(id);
 export function filterDirectory(apps: AppEntry[], f: DirectoryFilters, saved: string[]) {
-  return apps.filter(app => {
+  const ranked=suggestions(f.q);
+  const list=apps.filter(app => {
     const m = directoryMeta(app);
     return (f.category === 'all' || m.categories.includes(f.category)) &&
       (f.audience === 'all' || m.audiences.includes(f.audience as Audience)) &&
-      (f.grade === 'all' || app.grades.includes(f.grade)) &&
+      (f.grade === 'all' || courseLevels(app).includes(f.grade)) &&
       (f.language === 'all' || m.languages.includes(f.language)) &&
       (f.connection === 'all' || m.connection === f.connection) &&
-      (f.format === 'all' || m.format === f.format) &&
+      (f.format === 'all' || m.format === f.format || (f.format==='one-phone' && (schoolTools.has(app.id)||portableForClass(app.id)))) &&
       (!f.saved || saved.includes(app.id)) && (!f.shared.length || f.shared.includes(app.id)) &&
-      matchesSearchFields([...Object.values(app.title), ...Object.values(app.tagline), ...Object.values(app.description), ...(app.tags || []), app.category, ...m.categories, ...Object.values(app.audience)], f.q);
+      (ranked.includes(app.id)||matchesSearchFields([...Object.values(app.title), ...Object.values(app.tagline), ...Object.values(app.description), ...(app.tags || []), app.category, ...m.categories, ...Object.values(app.audience)], f.q));
   });
+  const order=ranked.length?ranked:f.saved?saved: f.category==='teaching-classroom'||f.audience==='teacher'?featuredTeachers:[];
+  const weight=(a:AppEntry)=>order.includes(a.id)?order.indexOf(a.id):1000;
+  return order.length?list.sort((a,b)=>weight(a)-weight(b)):list
 }
 export function parseSavedTools(raw: string | null, ids: readonly string[]): string[] {
   if (!raw) return [];

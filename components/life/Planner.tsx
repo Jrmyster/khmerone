@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { plans, compute } from '../../lib/plans';
+import { plans, compute, classExamples } from '../../lib/plans';
 import { amount } from '../../lib/life';
 import { Actions, fmt, Result, translator, useFields, type Props } from './shared';
 import rows from '../../data/life.json';
@@ -9,6 +9,19 @@ export function Calculator({ id, locale }: Props) {
     { field, set, v } = useFields(),
     [en, km, out] = plans[id],
     labels = t(en, km).split('|');
+  const [sample, tip, kh] = classExamples[id];
+  const nums = labels.map((_, i) => amount(v[i], 5));
+  const reason =
+    ['power', 'water'].includes(id) && nums[1] < nums[0]
+      ? t('Current reading is lower. Check the order.', 'លេខថ្មីតូចជាង។ ពិនិត្យលំដាប់។')
+      : id === 'goal' && nums[2] === 0 && nums[0] > nums[1]
+        ? t('Enter monthly savings above zero.', 'បញ្ចូលការសន្សំលើសសូន្យ។')
+        : id === 'price' && nums.every((n) => Number.isFinite(n)) && (!nums[0] || !nums[1])
+          ? t(
+              'A zero base makes the percentage undefined. Profit = ',
+              'ភាគរយមិនកំណត់ពេលភាគបែងសូន្យ។ ចំណេញ = ',
+            ) + fmt((nums[1] - nums[0]) * nums[2])
+          : '';
   const results = compute(
     id,
     labels.map((_, i) => amount(v[i], 5)),
@@ -21,6 +34,19 @@ export function Calculator({ id, locale }: Props) {
           'សម្រាប់ប៉ាន់ស្មាន។ ប្រើរូបិយប័ណ្ណតែមួយ បើគ្មានស្លាកផ្សេង។ បញ្ចូល ០ សម្រាប់ថ្លៃដែលគ្មាន។',
         )}
       </p>
+      <button
+        className="quiet no-paper"
+        onClick={() => {
+          if (
+            !Object.values(v).some(Boolean) ||
+            confirm(t('Replace these values with a sample?', 'ជំនួសដោយតម្លៃគំរូ?'))
+          )
+            set(Object.fromEntries(sample.map((n, i) => [i, String(n)])));
+        }}
+      >
+        {t('Try a fictional example', 'សាកឧទាហរណ៍ប្រឌិត')}
+      </button>
+      <p>{t(tip, kh)}</p>
       <div className="life-grid">{labels.map((name, i) => field(String(i), name))}</div>
       <Result>
         {results.length
@@ -33,7 +59,8 @@ export function Calculator({ id, locale }: Props) {
                 </div>
               );
             })
-          : t('Complete all fields. Check units and values.', 'បំពេញគ្រប់ប្រអប់ ហើយពិនិត្យឯកតា និងតម្លៃ។')}
+          : reason ||
+            t('Complete all fields. Check units and values.', 'បំពេញគ្រប់ប្រអប់ ហើយពិនិត្យឯកតា និងតម្លៃ។')}
       </Result>
       <Actions locale={locale} clear={() => set({})} />
     </>
@@ -109,7 +136,9 @@ export function Notebook({ locale, id, offline }: Props) {
     (id !== 'crops' || (r[1] <= r[2] && r[2] <= r[3])) &&
     (id !== 'animals' || num(r, 1) + num(r, 2) >= num(r, 3) + num(r, 4)) &&
     (!['receipt', 'groceries'].includes(id) || (num(r, 1) > 0 && num(r, 1) * num(r, 2) < 1e12));
-  const valid = check(entry) && items.length < 500;
+  const excess = id === 'orders' && num(entry, 3) > num(entry, 2);
+  const clash = id === 'calendar' && items.some((r) => r[1] === entry[1] && r[2] === entry[2]);
+  const valid = !excess && check(entry) && items.length < 500;
   const total = (i: number) => items.reduce((a, r) => a + num(r, i), 0);
   const cost = items.reduce((a, r) => a + (id === 'meals' ? num(r, 2) : num(r, 1) * num(r, 2)), 0);
   const design = id === 'menu' || id === 'receipt',
@@ -135,7 +164,8 @@ export function Notebook({ locale, id, offline }: Props) {
         update(data.items);
         name(data.title);
       } else if (action === 'save') {
-        if (localStorage.getItem(key) && !confirm(t('Replace saved copy?', 'ជំនួសច្បាប់ដែលបានរក្សា?'))) return;
+        if (localStorage.getItem(key) && !confirm(t('Replace saved copy?', 'ជំនួសច្បាប់ដែលបានរក្សា?')))
+          return;
         localStorage.setItem(key, JSON.stringify({ items, title }));
       } else {
         update([]);
@@ -153,20 +183,23 @@ export function Notebook({ locale, id, offline }: Props) {
     const extra =
       id === 'animals'
         ? t('Remaining ', 'នៅសល់ ') + fmt(n(1) + n(2) - n(3) - n(4))
-        : id === 'stock' && n(1) < n(2)
-          ? t('⚠ Low stock', '⚠ ស្តុកទាប')
-          : id === 'orders'
-            ? t('Balance ', 'ប្រាក់នៅខ្វះ ') + fmt(n(2) - n(3)) + ' ៛'
-            : id === 'receipt' || id === 'groceries'
-              ? '= ' + fmt(n(1) * n(2)) + ' ៛'
-              : '';
+        : id === 'stock' && n(1) === n(2)
+          ? t('At threshold', 'ដល់កម្រិត')
+          : id === 'stock' && n(1) < n(2)
+            ? t('⚠ Low stock', '⚠ ស្តុកទាប')
+            : id === 'orders'
+              ? t('Balance ', 'ប្រាក់នៅខ្វះ ') + fmt(n(2) - n(3)) + ' ៛'
+              : id === 'receipt' || id === 'groceries'
+                ? '= ' + fmt(n(1) * n(2)) + ' ៛'
+                : '';
     return r.map((x, i) => labels[i] + ' · ' + x).join('   |   ') + '  ' + extra;
   });
   const sum =
     id === 'shop'
       ? t('Net ', 'សុទ្ធ ') + fmt(total(2) - total(3))
       : id === 'buyers' && items.length
-        ? t('Best offer ', 'តម្លៃខ្ពស់ ') + items.reduce((a, b) => (num(a, 1) >= num(b, 1) ? a : b)).join(' · ')
+        ? t('Best offer ', 'តម្លៃខ្ពស់ ') +
+          items.reduce((a, b) => (num(a, 1) >= num(b, 1) ? a : b)).join(' · ')
         : ['receipt', 'groceries', 'meals'].includes(id)
           ? 'Total • សរុប ' + fmt(cost)
           : id === 'animals'
@@ -196,13 +229,18 @@ export function Notebook({ locale, id, offline }: Props) {
             {['🍚', '🥚', '🥬', '🐟', '🍌', '🍅'].map((x, i) => (
               <button
                 key={x}
+                aria-label={
+                  t('Rice Egg Greens Fish Banana Tomato', 'អង្ករ ស៊ុត ស្ពៃ ត្រី ចេក ប៉េងប៉ោះ').split(' ')[i]
+                }
                 onClick={() =>
                   set({
                     ...v,
                     0:
                       x +
                       ' ' +
-                      t('Rice Egg Greens Fish Banana Tomato', 'អង្ករ ស៊ុត ស្ពៃ ត្រី ចេក ប៉េងប៉ោះ').split(' ')[i],
+                      t('Rice Egg Greens Fish Banana Tomato', 'អង្ករ ស៊ុត ស្ពៃ ត្រី ចេក ប៉េងប៉ោះ').split(' ')[
+                        i
+                      ],
                   })
                 }
               >
@@ -213,10 +251,22 @@ export function Notebook({ locale, id, offline }: Props) {
         )}
         <div className="life-grid">
           {labels.map((l, i) =>
-            field(String(i), l, m[i] === 'n' ? 'number' : m[i] === 't' ? 'text' : 'date'),
+            field(
+              String(i),
+              l,
+              id === 'calendar' && i === 2
+                ? 'time'
+                : m[i] === 'n'
+                  ? 'number'
+                  : m[i] === 't'
+                    ? 'text'
+                    : 'date',
+            ),
           )}
         </div>
-        {!valid && (
+        {clash && <p role="status">{t('An event already uses this time.', 'មានព្រឹត្តិការណ៍នៅម៉ោងនេះ។')}</p>}
+        {excess && <p role="status">{t('Deposit exceeds the price.', 'ប្រាក់កក់លើសតម្លៃ។')}</p>}
+        {!valid && !excess && (
           <p>
             {t(
               'Fill every box. Use whole numbers, 0 for none, and dates in order.',
@@ -228,7 +278,10 @@ export function Notebook({ locale, id, offline }: Props) {
           disabled={!valid}
           onClick={() => {
             const copy = [...items, entry];
-            if (m[1] === 'd') copy.sort((a, b) => a[1].localeCompare(b[1]));
+            if (m[1] === 'd')
+              copy.sort(
+                (a, b) => a[1].localeCompare(b[1]) || (id === 'calendar' ? a[2].localeCompare(b[2]) : 0),
+              );
             update(copy);
             set({});
             message('');

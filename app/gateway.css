@@ -288,3 +288,34 @@
 :root[data-motion=reduce] :is(.ras-wave,.ras-page,.ras-zzz){display:none}
 @media print{.ras-button,.ras-search,.ras-discovery{display:none}}
 .site-shell .directory-intro button.mode18{position:relative;z-index:1;display:block;border-radius:22px;color:#03152c;background:#81eee2;min-height:44px;font:inherit;font-weight:700;border:1px solid #c3ffee;padding:6px 17px;margin:0 0 8px;cursor:pointer}
+
+/* Standalone learning pages have their own header, outside the directory grid. */
+:not(.site-shell)>.gw-rail,:not(.site-shell)>.gw-dock{display:none}
+.site-shell [data-page=home] .directory-intro{min-height:144px;padding:20px 24px;position:relative}
+.site-shell [data-page=home] .directory-intro h1{font-size:clamp(1.55rem,2.45vw,2.2rem);max-width:32ch;margin:0}
+.site-shell [data-page=home] .directory-intro .mode18{width:auto;align-self:start;padding:7px 18px;margin:0 0 10px;min-height:44px;font-size:1rem}
+.ko-start{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;margin:14px 0}
+.ko-start :is(a,button){border:1px solid #537299;background:#173052;color:white;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 8px;line-height:1.5;font-weight:660;min-height:54px;text-align:center;cursor:pointer}
+.ko-start :is(a,button):first-child{background:#8df3de;color:#062640}
+.ko-start :is(a,button):nth-child(2){background:#ffd682;color:#321c05}
+.ko-start :is(a,button):hover{box-shadow:inset 0 0 0 2px currentColor}
+.ko-start svg{flex-shrink:0;width:21px}
+.ko-start:lang(km),.room-link:lang(km),.life:lang(km),.toolkit-shell:lang(km),.learning:lang(km){line-height:1.9;font-size:max(18px,1rem)}
+.ko-start:lang(km) :is(a,button){line-height:1.8}
+.room-link{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;color:inherit;font-weight:650;margin-inline-end:10px}
+.ko-privacy{padding:10px 15px;border-radius:14px;background:#ffedbb;color:#352505;margin:10px auto;font-weight:600;line-height:1.7}
+.ko-privacy button{background:#182b43;color:white;padding:10px 15px;margin-inline:8px;border-radius:10px}
+:where(.learn-panel,.life-panel,.toolkit-shell,.room-pane) :where(button,select){min-height:46px}
+@media(max-width:800px){.ko-start{grid-template-columns:1fr 1fr;gap:8px}.site-shell [data-page=home] .directory-intro{min-height:0;padding:16px}.ko-start :is(a,button){font-size:1rem}.portal-return{flex-wrap:wrap!important;height:auto!important;gap:8px!important}}
+@media(max-width:390px){.ko-start svg{display:none}}
+@media print{.ko-privacy,.ko-start,.room-link{display:none!important}}
+
+.ko-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;border-bottom:1px solid currentColor;overflow-wrap:anywhere}
+.learn-panel.ko-project{position:fixed;inset:0;z-index:10000;padding:4vw;overflow:auto;font-size:clamp(20px,3vw,42px);line-height:1.6;background:#101a35;color:white}
+.learn-panel.ko-project strong{display:block;color:#8cf3dc;margin-top:12px}
+.learn-panel.ko-project h2{font-size:1.15em;color:white}
+.ko-script{display:none}
+@media print{
+body:has(.ko-script) :is(.gw-dock,.gw-rail,.portal-bar,.portal-return,.teacher-audio-shell main>*:not(.ko-script)){display:none!important}
+.ko-script{display:block!important;font-size:16pt;line-height:2;white-space:pre-wrap;color:black;background:white}
+}

@@ -43,6 +43,7 @@ const overrides: Record<string, DirectoryCategory> = {
 };
 
 export function directoryCategoryFor(app: Pick<AppEntry, "id" | "category">): DirectoryCategory {
+  if (['life-phone','life-chat','life-forms','life-payment','life-online','life-storage','life-dictate','life-listen','life-map'].includes(app.id))return 'work-money-skills';
   if (overrides[app.id]) return overrides[app.id];
   switch (app.category) {
     case "languages": return "english-reading";

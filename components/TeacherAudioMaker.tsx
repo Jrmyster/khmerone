@@ -83,7 +83,8 @@ export function TeacherAudioMaker() {
     }
   }
 
-  return <><PortalHeader settings={portal} tool/><div className="teacher-audio-shell" lang={locale}>
+  const en=locale==='en'
+  return <div className="site-shell"><PortalHeader settings={portal} tool/><div className="teacher-audio-shell" lang={locale}>
     <main id="main" className="ta-main">
       <section className="ta-intro" aria-labelledby="ta-title"><span className="ta-kicker"><Mic2 size={16} aria-hidden="true" />{t.kicker}</span><h1 id="ta-title">{t.title}</h1><p>{t.intro}</p></section>
       <div className="ta-grid">
@@ -97,6 +98,10 @@ export function TeacherAudioMaker() {
           <p className="ta-help" id="ta-limit">{t.limit}</p>
           <fieldset className="ta-voices" disabled={busy}><legend>{t.voice}</legend>{AUDIO_VOICES.map((item, index) => <label key={item} className={voice === item ? "is-selected" : ""}><input type="radio" name="voice" value={item} checked={voice === item} onChange={() => { clearResult(); setVoice(item); }} /><Volume2 size={18} aria-hidden="true" /><span>{index === 0 ? t.sreymom : t.piseth}</span></label>)}</fieldset>
           <fieldset className="ta-speed" disabled={busy}><legend>{t.speed}</legend>{(["normal", "slower"] as const).map((item) => <label key={item}><input type="radio" name="speed" value={item} checked={speed === item} onChange={() => { clearResult(); setSpeed(item); }} />{t[item]}{item === "slower" && <small> (−20%)</small>}</label>)}</fieldset><p className="ta-help">{t.speedNote}</p>
+          <div className="ta-actions">
+          <button type="button" disabled={busy} onClick={()=>{if(!text||confirm(t.replace)){clearResult();setTemplate('');setVoice(AUDIO_VOICES[0]);setSpeed('slower');setText('សូមបើកសៀវភៅ ហើយអានជាមួយដៃគូ។')}}}>{en?'Slow class greeting':'សេចក្តីណែនាំយឺត'}</button>
+          <button type="button" disabled={!text.trim()} onClick={()=>window.print()}>{en?'Print script':'បោះពុម្ពអត្ថបទ'}</button>
+          </div>
           {!online && <p className="ta-error" role="status">{t.offline}</p>}
           {error && <p className="ta-error" role="alert">{t[error]}</p>}
           <div className="ta-actions"><button className="ta-primary" type="submit" disabled={busy || !online || !text.trim() || count > AUDIO_TEXT_LIMIT}>{busy ? <LoaderCircle className="ta-spin" size={20} aria-hidden="true" /> : <Mic2 size={20} aria-hidden="true" />}{busy ? t.generating : t.generate}</button>{busy ? <button type="button" onClick={cancel}>{t.cancel}</button> : <button type="button" disabled={!text && !result} onClick={() => { if (window.confirm(t.clearConfirm)) { clearResult(); setText(""); } }}>{t.clear}</button>}</div>
@@ -111,6 +116,7 @@ export function TeacherAudioMaker() {
         </aside>
       </div>
       <p className="ta-privacy">{t.privacy}</p>
+      <div className="ko-script" lang="km">{text}</div>
     </main>
-  </div></>;
+  </div></div>;
 }

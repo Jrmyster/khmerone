@@ -11,6 +11,7 @@ export function Field({
   text = false,
   multi = false,
   date = false,
+  time = false,
   placeholder,
 }: {
   label: string;
@@ -19,6 +20,7 @@ export function Field({
   text?: boolean;
   multi?: boolean;
   date?: boolean;
+  time?: boolean;
   placeholder?: string;
 }) {
   return (
@@ -29,9 +31,9 @@ export function Field({
       ) : (
         <input
           maxLength={text ? 200 : 18}
-          type={date ? 'date' : 'text'}
+          type={time ? 'time' : date ? 'date' : 'text'}
           autoComplete="off"
-          inputMode={text || date ? undefined : 'decimal'}
+          inputMode={text || time || date ? undefined : 'decimal'}
           value={value}
           placeholder={placeholder}
           onChange={(e) => set(e.target.value)}
@@ -51,6 +53,7 @@ export function useFields(initial: Record<string, string> = {}) {
       multi={mode === 'multi'}
       text={mode === 'text'}
       date={mode === 'date'}
+      time={mode === 'time'}
       placeholder={hint}
     />
   );

@@ -1,4 +1,5 @@
 'use client';
+import { useState } from 'react';
 import { Pilot } from './Pilot';
 /* eslint-disable @next/next/no-html-link-for-pages */
 import {
@@ -126,7 +127,9 @@ export function LifeHub({ locale }: Pick<Props, 'locale'>) {
                 <a key={id} href={'/everyday/' + id} data-topic={r.category}>
                   <Icon aria-hidden />
                   <small>
-                    {r.provider ? t('Guide · ', 'ណែនាំ · ') + r.provider : t('Khmer One tool', 'ឧបករណ៍ខ្មែរវ័ន')}
+                    {r.provider
+                      ? t('Guide · ', 'ណែនាំ · ') + r.provider
+                      : t('Khmer One tool', 'ឧបករណ៍ខ្មែរវ័ន')}
                   </small>
                   <strong>{r.title[locale]} →</strong>
                   {r.summary[locale]}
@@ -146,12 +149,14 @@ export function LifePage({ id }: { id: string }) {
     t = translator(locale),
     r = rows.find((a) => a.id === id)!;
   const Icon = icons[r.category] || BookOpen;
+  const [issue, report] = useState('');
   const store = r.url.includes('play.google.com');
   return (
     <div className="site-shell everyday-shell">
       <PortalHeader settings={settings} tool />
       <main className="life wrap" id="main" lang={locale} data-topic={r.category}>
         <nav className="no-paper">
+          <a href={'/classroom?role=student&tool=life-' + id}>{t('Class activity', 'សកម្មភាពថ្នាក់')}</a>
           <a href="/everyday#life">← {t('Everyday tools', 'ឧបករណ៍ប្រចាំថ្ងៃ')}</a>
           <a href="/">{t('Home', 'ដើម')}</a>
         </nav>
@@ -166,8 +171,32 @@ export function LifePage({ id }: { id: string }) {
         </header>
         {r.provider ? (
           <article className="life-panel">
-            <small>{t('Independent guide · checked 20 Dec 2026', 'ការណែនាំឯករាជ្យ · ពិនិត្យ ២០ ធ្នូ ២០២៦')}</small>
+            <small>
+              {t('Independent guide · checked 20 Dec 2026', 'ការណែនាំឯករាជ្យ · ពិនិត្យ ២០ ធ្នូ ២០២៦')}
+            </small>
             <h2>{r.provider}</h2>
+            {store && (
+              <p>
+                Android{r.ios ? ' · iOS' : ''} ·{' '}
+                {t('Check download size before installing', 'ពិនិត្យទំហំមុនដំឡើង')}
+              </p>
+            )}
+            <div className="life-actions no-paper">
+              <button
+                onClick={async () => {
+                  const details = r.title[locale] + ' · ' + locale;
+                  report(details);
+                  try {
+                    await navigator.clipboard.writeText(details);
+                    report(t('Copied', 'បានចម្លង') + ' · ' + details);
+                  } catch {}
+                }}
+              >
+                {t('Copy issue details', 'ចម្លងព័ត៌មានបញ្ហា')}
+              </button>
+              <button onClick={() => window.print()}>{t('Print guide', 'បោះពុម្ពការណែនាំ')}</button>
+            </div>
+            <p role="status">{issue}</p>
             <p>{new URL(r.url).hostname}</p>
             <ol>
               <li>
@@ -193,7 +222,8 @@ export function LifePage({ id }: { id: string }) {
             )}
             <div className="life-actions">
               <a href={r.url} target="_blank" rel="noopener noreferrer">
-                {store ? 'Google Play' : t('Visit provider', 'ទៅកាន់អ្នកផ្តល់សេវា')} <ArrowUpRight size={18} />
+                {store ? 'Google Play' : t('Visit provider', 'ទៅកាន់អ្នកផ្តល់សេវា')}{' '}
+                <ArrowUpRight size={18} />
               </a>
               {r.ios && (
                 <a href={r.ios} target="_blank" rel="noopener noreferrer">

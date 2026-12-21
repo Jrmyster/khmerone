@@ -1,4 +1,6 @@
 "use client";
+import {sharedPhone} from '@/lib/class-session';
+import {flushSync} from 'react-dom';
 import { PortalHeader } from '@/components/PortalHeader';
 import { usePortalSettings } from '@/hooks/usePortalSettings';
 
@@ -31,11 +33,20 @@ export function TeacherToolkit() {
   useEffect(() => {
     mounted.current = true;
     try {
-      const draft = parseToolkitDraft(localStorage.getItem(TOOLKIT_DRAFT_KEY));
+      const draft = parseToolkitDraft(sharedPhone()?null:localStorage.getItem(TOOLKIT_DRAFT_KEY));
       // eslint-disable-next-line react-hooks/set-state-in-effect -- Restore the existing toolkit draft after browser hydration.
       setSettings(draft.settings); setKind(draft.kind); setEdits(draft.edits);
-      const requestedUnit = new URLSearchParams(window.location.search).get('unit');
-      if (toolkitUnits.some(unit => unit.id === requestedUnit)) setSettings({ ...draft.settings, unitId: requestedUnit!, title: '', objective: '' });
+      const params=new URLSearchParams(window.location.search);
+      const requestedKind=resourceKinds.find(k=>k===params.get('kind'));
+      if(requestedKind)setKind(requestedKind);
+      const requestedUnit = params.get('unit');
+      if (toolkitUnits.some(unit => unit.id === requestedUnit)) {
+        const duration=Number(params.get('minutes')),grade=Number(params.get('grade')),students=Number(params.get('size'));
+        setSettings({ ...draft.settings, unitId: requestedUnit!, title: '', objective: '',
+        duration:[30,40,45,60,90].includes(duration)?duration:draft.settings.duration,
+        grade:grade>=1&&grade<=12&&Number.isInteger(grade)?grade:draft.settings.grade,
+        students:students>=1&&students<=80&&Number.isInteger(students)?students:draft.settings.students });
+      }
     } catch { setSaveState("error"); }
     setReady(true);
     if ("serviceWorker" in navigator) {
@@ -49,7 +60,7 @@ export function TeacherToolkit() {
 
 
   useEffect(() => {
-    if (!ready) return;
+    if (!ready||sharedPhone()) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- Show the status of the debounced external storage write below.
     setSaveState("saving");
     const timer = window.setTimeout(() => {
@@ -80,7 +91,9 @@ export function TeacherToolkit() {
     catch (error) { if (mounted.current) setOfflineState(error instanceof Error && error.message === "unsupported" ? "unsupported" : "error"); }
   };
 
-  return <><PortalHeader settings={portal} tool/><div className={`toolkit-shell ${locale === "km" ? "khmer" : "english"}`}>
+  const printCopy=(key:boolean)=>{flushSync(()=>setShowAnswers(key));window.print();setShowAnswers(false)};
+  const en=locale==='en';
+  return <div className="site-shell"><PortalHeader settings={portal} tool/><div className={`toolkit-shell ${locale === "km" ? "khmer" : "english"}`}>
     <main id="main" className="toolkit-main wrap">
       <section className="toolkit-intro" aria-labelledby="toolkit-title"><span className="toolkit-kicker">{t.name}</span><h1 id="toolkit-title">{t.tagline}</h1><p>{t.intro}</p></section>
       <div className="toolkit-workspace">
@@ -93,7 +106,8 @@ export function TeacherToolkit() {
           <label><span>{t.title}</span><input value={settings.title} maxLength={120} placeholder={unit.title[locale]} onChange={(event) => update("title", event.target.value)} /></label>
           <label><span>{t.objective}</span><textarea rows={3} value={settings.objective} maxLength={1200} placeholder={unit.objective[locale]} onChange={(event) => update("objective", event.target.value)} /></label>
           <label><span>{t.notes}</span><textarea rows={3} value={settings.notes} maxLength={2000} placeholder={t.notesHint} onChange={(event) => update("notes", event.target.value)} /></label>
-          <p className="toolkit-save" role="status">{saveState === "saved" && <Check size={16} aria-hidden="true" />}{saveState === "error" ? t.storageError : saveState === "saved" ? t.saved : t.saving}</p>
+          <button type="button" onClick={()=>{if(window.confirm(en?'Reset every lesson and edit in this draft?':'កំណត់មេរៀន និងការកែប្រែក្នុងសេចក្តីព្រាងនេះឡើងវិញ?')){setSettings(defaultToolkitSettings);setEdits({});setKind('lesson');setShowAnswers(false);setEditing(false);history.replaceState(history.state,'',location.pathname)}}}>{en?'Clear draft':'សម្អាតសេចក្តីព្រាង'}</button>
+          <p className="toolkit-save"  role="status">{saveState === "saved" && <Check size={16} aria-hidden="true" />}{ready&&sharedPhone()?(en?'Temporary draft in this tab':'សេចក្ដីព្រាងបណ្ដោះអាសន្ន') :saveState === "error" ? t.storageError : saveState === "saved" ? t.saved : t.saving}</p>
           <p className="toolkit-small">{t.local}</p>
           <div className="toolkit-offline"><WifiOff size={21} aria-hidden="true" /><p>{t.offlineIntro}</p><button type="button" onClick={() => void offline()} disabled={offlineState === "loading" || offlineState === "unsupported"}>{offlineState === "loading" ? <LoaderCircle className="toolkit-spinner" size={18} aria-hidden="true" /> : <Download size={18} aria-hidden="true" />}{offlineState === "loading" ? t.offlineBusy : t.offline}</button><p role="status">{offlineState === "ready" ? t.offlineReady : offlineState === "error" ? t.offlineError : offlineState === "unsupported" ? t.offlineUnsupported : ""}</p></div>
         </aside>
@@ -109,10 +123,10 @@ export function TeacherToolkit() {
             {showAnswers && document.answerKey && <section className="toolkit-answer-key"><h3>{t.answerTitle}</h3><p>{t.answerNote}</p><div>{answerKey}</div></section>}
             <footer>{t.pageNote}</footer>
           </article>
-          <div className="toolkit-export-controls">{document.answerKey && <label className="toolkit-answer-toggle"><input type="checkbox" checked={showAnswers} onChange={(event) => setShowAnswers(event.target.checked)} /><span>{t.answers}</span></label>}<div className="toolkit-export-actions"><button type="button" className="toolkit-primary" onClick={() => window.print()}><Printer size={19} aria-hidden="true" />{t.print}</button><button type="button" onClick={download}><Download size={19} aria-hidden="true" />{t.download}</button></div><p>{t.printTip}</p></div>
+          <div className="toolkit-export-controls">{document.answerKey && <label className="toolkit-answer-toggle"><input type="checkbox" checked={showAnswers} onChange={(event) => setShowAnswers(event.target.checked)} /><span>{t.answers}</span></label>}<div className="toolkit-export-actions"><button type="button" className="toolkit-primary" onClick={() => printCopy(false)}><Printer size={19} aria-hidden="true" />{en?'Student copy':'ច្បាប់សិស្ស'}</button>{document.answerKey&&<button type="button" onClick={()=>printCopy(true)}>{en?'Teacher copy + key':'ច្បាប់គ្រូ និងចម្លើយ'}</button>}<button type="button" onClick={download}><Download size={19} aria-hidden="true" />{t.download}</button></div><p>{t.printTip}</p></div>
         </section>
       </div>
       <footer className="toolkit-footer"><p>{t.starterNote}</p><a href="/">{t.home}</a></footer>
     </main>
-  </div></>;
+  </div></div>;
 }

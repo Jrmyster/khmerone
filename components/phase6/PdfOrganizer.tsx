@@ -3,6 +3,10 @@ import {useState} from 'react';
 import {pageSelection} from '@/lib/everyday';
 import {download,Notice,Panel,limitPdf,fileLabel,sizeLabel,type T} from './shared';
 type Item={id:string;file:File;pages:number;range:string;rotation:number};
+function preview(item:Item,t:T){
+ try{const picked=pageSelection(item.range,item.pages);return t('Pages in copy','ទំព័រក្នុងច្បាប់ចម្លង')+' · '+picked.slice(0,30).map(n=>n+1).join(', ')+(picked.length>30?' …':'')}
+ catch{return t('Check page range','ពិនិត្យលេខទំព័រ')}
+}
 export function PdfOrganizer({t}:{t:T}){
  const [items,setItems]=useState<Item[]>([]),[busy,setBusy]=useState(false),[error,setError]=useState(''),[output,setOutput]=useState<{blob:Blob;pages:number}|null>(null);
  const update=(id:string,patch:Partial<Item>)=>{setItems(old=>old.map(x=>x.id===id?{...x,...patch}:x));setOutput(null);setError('');};
@@ -27,6 +31,7 @@ export function PdfOrganizer({t}:{t:T}){
  {!items.length&&<p>{t('No files selected.','មិនទាន់ជ្រើសឯកសារ។')}</p>}
  <ol className="everyday-pdf-list">{items.map((item,i)=><li key={item.id}><strong className="everyday-filename">{fileLabel(item.file.name,item.file.size)}</strong><p>{item.pages} {t('pages','ទំព័រ')}</p>
  <label>{t('Pages (blank = all; e.g. 1,3-5)','ទំព័រ (ទទេ = ទាំងអស់; ឧ. 1,3-5)')}<input value={item.range} disabled={busy} onChange={e=>update(item.id,{range:e.target.value})} placeholder="1,3-5"/></label>
+ <p role="status">{preview(item,t)}</p>{item.pages>1&&<button disabled={busy} onClick={()=>update(item.id,{range:item.range==='1-'+(item.pages-1)?'':'1-'+(item.pages-1)})}>{item.range==='1-'+(item.pages-1)?t('Restore all pages','ស្តារគ្រប់ទំព័រ'):t('Worksheet · exclude final page','សន្លឹកកិច្ចការ · ដកទំព័រចុងក្រោយ')}</button>}
  <label>{t('Rotate selected pages','បង្វិលទំព័រដែលបានជ្រើស')}<select value={item.rotation} disabled={busy} onChange={e=>update(item.id,{rotation:Number(e.target.value)})}>{[0,90,180,270].map(x=><option key={x} value={x}>{x}°</option>)}</select></label>
  <div className="everyday-actions"><button disabled={busy||i===0} onClick={()=>move(i,-1)}>{t('Move up','ឡើងលើ')}</button><button disabled={busy||i===items.length-1} onClick={()=>move(i,1)}>{t('Move down','ចុះក្រោម')}</button><button disabled={busy} onClick={()=>{setItems(old=>old.filter(x=>x.id!==item.id));setOutput(null)}}>{t('Remove','ដកចេញ')}</button></div></li>)}</ol></Panel>
  <Panel><h2>{t('2. Create a new PDF','២. បង្កើត PDF ថ្មី')}</h2><p>{t('Files are combined in the displayed order. Set a page range to extract pages; leave it blank to keep every page. Originals remain unchanged.','ផ្សំឯកសារតាមលំដាប់បង្ហាញ។ កំណត់ចន្លោះទំព័រដើម្បីដកទំព័រ ហើយទុកទទេទុកគ្រប់ទំព័រ។ ឯកសារដើមនៅដដែល។')}</p>

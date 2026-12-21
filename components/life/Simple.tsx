@@ -66,13 +66,14 @@ const ids = (s: string) => s.split(' ').map((k) => (k.startsWith('@') ? k.slice(
 const find = (key: string) => apps.find((x) => x.id === key);
 const boxKey = 'ko-toolbox-v1',
   modeKey = 'ko-simple-v1';
-export function sharedPhone() {
-  try {
-    return sessionStorage.getItem('ko-shared') === '1';
-  } catch {
-    return true;
-  }
-}
+import { sharedPhone, saveKey } from '@/lib/class-session';
+import { parseSavedTools } from '@/lib/directory';
+export { sharedPhone };
+const savedList = () =>
+  parseSavedTools(
+    localStorage.getItem(saveKey),
+    apps.map((a) => a.id),
+  );
 export function useMode() {
   const [simple, set] = useState(false);
   useEffect(() => {
@@ -127,6 +128,7 @@ export function Simple({
     [section, open] = useState(-1),
     [box, show] = useState<string[]>([]),
     [roles, select] = useState<number[]>([]),
+    [saved, merge] = useState<string[]>([]),
     [shared, lock] = useState(false),
     [notice, warn] = useState(''),
     [query, search] = useState(''),
@@ -135,12 +137,14 @@ export function Simple({
   useEffect(() => {
     const load = () => {
       lock(sharedPhone());
+      merge([]);
       if (sharedPhone()) {
         show([]);
         select([]);
         return;
       }
       try {
+        merge(savedList());
         const data = JSON.parse(localStorage.getItem(boxKey) || '{}');
         show((data.tools || []).filter((k: string) => find(k)).slice(0, 12));
         select((data.roles || []).filter((i: number) => profiles[i]));
@@ -171,7 +175,12 @@ export function Simple({
     show(tools);
     select(selected);
     try {
-      if (!sharedPhone()) localStorage.setItem(boxKey, JSON.stringify({ tools, roles: selected }));
+      if (!sharedPhone()) {
+        const next = [...new Set([...savedList(), ...box, ...tools])];
+        merge(next);
+        localStorage.setItem(saveKey, JSON.stringify({ version: 1, tools: next }));
+        localStorage.setItem(boxKey, JSON.stringify({ tools, roles: selected }));
+      }
     } catch {
       warn(failed);
     }
@@ -199,7 +208,7 @@ export function Simple({
               [a.title.en, a.title.km, a.id].join(' ').toLowerCase().includes(query.toLowerCase()),
             )
             .map((a) => a.id)
-        : [...new Set([...box, ...suggest, ...apps.map((a) => a.id)])]
+        : [...new Set([...box, ...saved, ...suggest, ...apps.map((a) => a.id)])]
       : box;
   return (
     <main id="main" className="simple18" lang={locale}>
@@ -223,6 +232,9 @@ export function Simple({
         <button onClick={() => move(-2)}>
           ★ {t('My toolbox', 'ប្រអប់ឧបករណ៍ខ្ញុំ')} {box.length}/12
         </button>
+        <a href="/classroom">{t('Teach', 'បង្រៀន')}</a>
+        <a href="/classroom?role=student">{t('Practise', 'ហាត់')}</a>
+        <a href="/?saved=1#directory">{t('Saved links', 'តំណបានរក្សា')}</a>
         <a href="/settings">⚙ {t('Settings', 'ការកំណត់')}</a>
       </nav>
       {section === -2 && (
@@ -253,7 +265,9 @@ export function Simple({
               {t('Add suggested tools up to 12', 'បន្ថែមឧបករណ៍ណែនាំដល់ ១២')}
             </button>
           )}
-          <button onClick={() => save([], [])}>{t('Clear shortcuts & profiles', 'លុបផ្លូវកាត់ និងតួនាទី')}</button>
+          <button onClick={() => save([], [])}>
+            {t('Clear shortcuts & profiles', 'លុបផ្លូវកាត់ និងតួនាទី')}
+          </button>
         </>
       )}
       <div role="status">{notice}</div>

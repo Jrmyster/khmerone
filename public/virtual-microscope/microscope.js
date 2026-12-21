@@ -39,9 +39,16 @@ function translate(){
 }
 function failed(){loaded=false;$('microscope-viewer').dataset.ready='false';$('image-status').textContent='';$('load-error').hidden=false;}
 function openSlide(){
-  loaded=false;$('microscope-viewer').dataset.ready='false';$('load-error').hidden=true;$('image-status').textContent=t('Loading specimen…','កំពុងបើកសំណាក…');$('zoom-readout').textContent='';
-  if(!viewer){failed();return;}viewer.close();viewer.removeAllHandlers('open');viewer.viewport?.setRotation(0);
-  const requested=current.id;viewer.addOnceHandler('open',()=>{if(current.id!==requested)return;loaded=true;$('microscope-viewer').dataset.ready='true';$('microscope-viewer').dataset.specimen=current.id;$('image-status').textContent=t('Image ready.','រូបភាពរួចរាល់។');viewer.viewport.goHome(true);markers();showZoom();});
+  loaded=false;$('microscope-viewer').dataset.ready='false';$('load-error').hidden=true;$('image-status').textContent=t('Loading image · ','កំពុងបើករូបភាព · ')+text(current.name);$('zoom-readout').textContent='';
+  if(!viewer){failed();return;}delete $('microscope-viewer').dataset.specimen;viewer.close();viewer.removeAllHandlers('open');viewer.viewport?.setRotation(0);
+  const requested=current.id;viewer.addOnceHandler('open',()=>{if(current.id!==requested)return;
+    const slide=viewer.world.getItemAt(0);
+    const ready=()=>{
+      if(current.id!==requested||viewer.world.getItemAt(0)!==slide||!slide.getFullyLoaded())return;
+      slide.removeHandler('fully-loaded-change',ready);
+      loaded=true;$('microscope-viewer').dataset.ready='true';$('microscope-viewer').dataset.specimen=current.id;$('image-status').textContent=t('Image ready.','រូបភាពរួចរាល់។');viewer.viewport.goHome(true);markers();showZoom();};
+    slide.addHandler('fully-loaded-change',ready);ready();
+  });
   viewer.open({type:'image',url:new URL(current.image,import.meta.url).href,buildPyramid:true});
 }
 function zoom(factor){if(loaded){viewer.viewport.zoomBy(factor);viewer.viewport.applyConstraints();}}

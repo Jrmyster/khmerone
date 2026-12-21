@@ -1,0 +1,263 @@
+.room {
+  max-width: 1170px;
+  padding-block: 10px 110px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+.room:lang(km) {
+  line-height: 1.95;
+  font-size: max(18px, 1.08rem);
+}
+.room :is(h1, h2, h3, small, p) {
+  margin: 0.5em 0;
+  line-height: 1.45;
+}
+.room:lang(km) :is(h1, h2, h3, small, p) {
+  line-height: 1.85;
+  letter-spacing: 0;
+}
+.room h1 {
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  font-weight: 750;
+}
+.room h2 {
+  font-size: clamp(1.18rem, 2vw, 1.46rem);
+  font-weight: 680;
+}
+.room h3 {
+  font-size: 1.15em;
+  font-weight: 700;
+}
+.room small {
+  font-weight: 680;
+  font-size: 0.96em;
+}
+.room nav,
+.room-banner,
+.room-clock,
+.room-fields,
+.room-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-block: 12px;
+}
+.room button,
+.room a,
+.room summary {
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  cursor: pointer;
+  max-width: 100%;
+  text-align: start;
+}
+.room button,
+.room summary,
+.room .go,
+.room input,
+.room select,
+.room textarea {
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 10px 15px;
+  min-width: 0;
+}
+.room :is(input, select, textarea) {
+  width: 100%;
+  display: block;
+  min-height: 48px;
+  margin-top: 4px;
+}
+.room button[aria-pressed='true'],
+.room button:hover,
+.room .go {
+  background: #8cf3dc;
+  color: #092633;
+  border-color: #099987;
+}
+.room :is(a, button, summary, select, input, textarea):focus-visible {
+  outline: 3px solid #ed9921;
+  outline-offset: 3px;
+}
+.room button svg,
+.room a svg,
+.room p svg {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  display: inline;
+  vertical-align: middle;
+}
+.room-banner {
+  background: linear-gradient(110deg, #122044 40%, #104963);
+  color: white;
+  border-radius: 22px;
+  justify-content: space-between;
+  padding: 20px 25px;
+  border: 1px solid #548198;
+}
+.room-banner small {
+  color: #8cf3dc;
+}
+.room-banner button {
+  background: #fff;
+  color: #102947;
+}
+.room-banner h1 {
+  margin: 4px 0;
+}
+.room-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(260px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.room-pane {
+  padding: clamp(16px, 2vw, 26px);
+  background: var(--surface-strong, var(--bg-card));
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  margin-bottom: 15px;
+  min-width: 0;
+}
+.room-fields label {
+  flex: 1 1 102px;
+  min-width: 0;
+  font-size: 0.95em;
+}
+.room ol {
+  list-style: decimal;
+  padding-inline-start: 24px;
+}
+.room li {
+  margin: 12px 0;
+}
+.room .fine {
+  font-size: 0.94em;
+  color: var(--muted);
+}
+.room aside a {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+.room aside .go {
+  padding: 12px;
+}
+.room-picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr));
+  gap: 10px;
+  max-height: 50vh;
+  overflow: auto;
+  padding: 6px;
+}
+.room-picks button {
+  justify-content: space-between;
+}
+.room-code svg {
+  background: white;
+  max-width: 100%;
+  height: auto;
+  padding: 6px;
+}
+.room-show {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  overflow: auto;
+  max-width: none;
+  background: #061828;
+  color: white;
+  padding: 4vh 6vw;
+  overflow-wrap: anywhere;
+}
+.room-show:lang(km),
+.room-show {
+  font-size: clamp(20px, 2.3vw, 34px);
+}
+.room-show h1 {
+  font-size: clamp(30px, 4.3vw, 68px);
+}
+.room-show nav {
+  justify-content: space-between;
+}
+.room-show button {
+  background: #163960;
+  color: white;
+}
+.room-clock strong {
+  font-size: 1.6em;
+  font-variant-numeric: tabular-nums;
+}
+.room-paper {
+  display: none;
+}
+@media (max-width: 780px) {
+  .room-grid {
+    grid-template-columns: 1fr;
+  }
+  .room-banner {
+    padding: 15px;
+  }
+  .room nav {
+    gap: 6px;
+  }
+  .room button {
+    padding: 9px 11px;
+  }
+  .room-show {
+    padding-top: 64px;
+  }
+}
+@media print {
+  body:has(.room-paper) * {
+    visibility: hidden;
+  }
+  .room-paper,
+  .room-paper * {
+    visibility: visible !important;
+    color: #111 !important;
+    background: white !important;
+  }
+  body:has(.room-paper) .site-shell {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+  body:has(.room-paper)
+    :is(
+      .site-shell > .gw-rail,
+      .site-shell > .gw-dock,
+      .site-shell > .portal-bar,
+      .room > *:not(.room-paper)
+    ) {
+    display: none !important;
+  }
+  .room-paper {
+    display: block;
+    font-size: 12pt;
+  }
+  .room-paper hr {
+    margin-top: 24pt;
+    border-top: 1px solid #888;
+  }
+  .room-paper div {
+    break-inside: avoid;
+  }
+  body:not(.print-key) .room-paper .key-only {
+    display: none !important;
+  }
+  .room-paper .key-only {
+    break-before: page;
+  }
+}

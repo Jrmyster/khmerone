@@ -95,7 +95,10 @@ export function Practice({ locale, id }: Props) {
   return (
     <>
       <small>
-        {t('Practice only · no real transactions or submissions', 'ហាត់ប៉ុណ្ណោះ · គ្មានប្រតិបត្តិការ ឬការបញ្ជូនពិតទេ')}
+        {t(
+          'Practice only · no real transactions or submissions',
+          'ហាត់ប៉ុណ្ណោះ · គ្មានប្រតិបត្តិការ ឬការបញ្ជូនពិតទេ',
+        )}
       </small>
       {sources[id] && (
         <p>
@@ -224,7 +227,12 @@ export function Practice({ locale, id }: Props) {
                 key={x}
                 onClick={() => {
                   const ok = (step === 2) === (i === 1);
-                  answer(ok);
+                  const clue = [
+                    t('Amount differs by a zero.', 'ចំនួនប្រាក់ខុសសូន្យមួយ។'),
+                    t('Recipient is Sok, not Dara.', 'អ្នកទទួលគឺ សុខ មិនមែន ដារ៉ា។'),
+                    t('Both name and amount match.', 'ឈ្មោះ និងចំនួនត្រូវគ្នា។'),
+                  ];
+                  note((ok ? yes : no) + ' ' + clue[step]);
                   if (ok) go((step + 1) % 3);
                 }}
               >
@@ -250,6 +258,13 @@ export function Practice({ locale, id }: Props) {
             {['➤', '🌅', '🎙️ ▸ 0:04'].map((x, i) => (
               <button
                 key={x}
+                aria-label={
+                  [
+                    t('Send practice message', 'ផ្ញើសារសាកល្បង'),
+                    t('Sample photo', 'រូបគំរូ'),
+                    t('Sample voice note', 'សំឡេងគំរូ'),
+                  ][i]
+                }
                 disabled={!i && !v.text}
                 onClick={() => {
                   send([...chat, i ? x : v.text]);
@@ -314,7 +329,10 @@ export function Card({ locale, id }: Props) {
   const meds = id === 'meds',
     contact = id === 'contact';
   const lines = meds
-    ? [t('Reminder label (avoid personal details)', 'ឈ្មោះរំឭក (កុំបញ្ចូលព័ត៌មានផ្ទាល់ខ្លួន)'), t('Date', 'ថ្ងៃ')]
+    ? [
+        t('Reminder label (avoid personal details)', 'ឈ្មោះរំឭក (កុំបញ្ចូលព័ត៌មានផ្ទាល់ខ្លួន)'),
+        t('Date', 'ថ្ងៃ'),
+      ]
     : contact
       ? [
           t('Name', 'ឈ្មោះ'),

@@ -1,0 +1,962 @@
+{
+  "life-market": [
+    [
+      "Pay 10,000 ៛ for two 2,500 ៛ books. What comes back?",
+      "ទិញសៀវភៅពីរក្បាល តម្លៃមួយក្បាល ២៥០០ រៀល បង់ ១០០០០ រៀល។ អាប់ប៉ុន្មាន?"
+    ],
+    [
+      "Check your result · 10,000 − (2 × 2,500) = 5,000 ៛",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ១០,០០០ − (២ × ២,៥០០) = ៥,០០០ ៛"
+    ]
+  ],
+  "life-cv": [
+    [
+      "Turn “helped at school” into one specific action.",
+      "សរសេរ «ជួយនៅសាលា» ឱ្យច្បាស់ដោយបញ្ជាក់ការងារមួយ។"
+    ],
+    [
+      "I organised 30 books by subject.",
+      "ខ្ញុំបានរៀបចំសៀវភៅ ៣០ ក្បាលតាមមុខវិជ្ជា។"
+    ]
+  ],
+  "life-budget": [
+    [
+      "A class has 40,000 ៛. Spend 9,000 and 6,000. What remains?",
+      "ថ្នាក់មាន ៤០០០០ រៀល ចំណាយ ៩០០០ និង ៦០០០។ សល់ប៉ុន្មាន?"
+    ],
+    [
+      "Check your result · 40,000 − 9,000 − 6,000 = 25,000 ៛",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ៤០,០០០ − ៩,០០០ − ៦,០០០ = ២៥,០០០ ៛"
+    ]
+  ],
+  "life-scam": [
+    [
+      "“Send a code now to win.” Identify two warning signs.",
+      "«ផ្ញើលេខកូដឥឡូវដើម្បីឈ្នះ»។ រកសញ្ញាគួរប្រុងប្រយ័ត្នពីរ។"
+    ],
+    [
+      "Pressure to hurry and a request for a code.",
+      "បង្ខំឱ្យប្រញាប់ និងសុំលេខកូដ។"
+    ]
+  ],
+  "life-repair": [
+    [
+      "Compare two copies of a Khmer sentence. Mark a change in spacing.",
+      "ប្រៀបធៀបប្រយោគខ្មែរពីរច្បាប់។ គូសកន្លែងដែលដកឃ្លាខុសគ្នា។"
+    ],
+    [
+      "Keep the original and compare the meaning before replacing it.",
+      "រក្សាអត្ថបទដើម ហើយប្រៀបធៀបអត្ថន័យមុនប្ដូរ។"
+    ]
+  ],
+  "life-math": [
+    [
+      "Four notebooks cost 2,500 ៛ each. Find the total in two ways.",
+      "សៀវភៅ ៤ ក្បាល តម្លៃមួយក្បាល ២៥០០ រៀល។ រកថ្លៃសរុបតាមពីរវិធី។"
+    ],
+    [
+      "Check your result · 4 × 2,500 = 5,000 + 5,000 = 10,000 ៛",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ៤ × ២,៥០០ = ៥,០០០ + ៥,០០០ = ១០,០០០ ៛"
+    ]
+  ],
+  "life-farm": [
+    [
+      "Record the same imaginary field on two dates. What changed?",
+      "កត់ត្រាស្រែគំរូមួយនៅពីរកាលបរិច្ឆេទ។ អ្វីបានផ្លាស់ប្ដូរ?"
+    ],
+    [
+      "Day 1 dry soil. Day 3 wet soil. The cause is unknown.",
+      "ថ្ងៃទី១ ដីស្ងួត។ ថ្ងៃទី៣ ដីសើម។ មិនទាន់ដឹងមូលហេតុ។"
+    ]
+  ],
+  "life-land": [
+    [
+      "Draw a 100 m square field. How many hectares?",
+      "គូរស្រែរាងការេដែលមានជ្រុង ១០០ ម៉ែត្រ។ តើមានប៉ុន្មានហិកតា?"
+    ],
+    [
+      "Check your result · 100 m × 100 m = 10,000 m² = 1 ha",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ១០០ m × ១០០ m = ១០,០០០ m² = ១ ha"
+    ]
+  ],
+  "life-costs": [
+    [
+      "Seeds cost 30,000 ៛ and transport 12,000. Find the total and largest cost.",
+      "គ្រាប់ពូជ ៣០០០០ រៀល និងដឹកជញ្ជូន ១២០០០។ រកថ្លៃសរុប និងមុខថ្លៃបំផុត។"
+    ],
+    [
+      "42,000 ៛ · seeds",
+      "៤២០០០ រៀល · គ្រាប់ពូជ"
+    ]
+  ],
+  "life-harvest": [
+    [
+      "Pack 470 kg of rice into 50 kg sacks. How much is left?",
+      "ច្រកស្រូវ ៤៧០ គីឡូក្រាម ក្នុងបាវចំណុះ ៥០ គីឡូក្រាម។ សល់ប៉ុន្មាន?"
+    ],
+    [
+      "Check your result · 470 = 9 × 50 + 20 kg",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ៤៧០ = ៩ × ៥០ + ២០ kg"
+    ]
+  ],
+  "life-reading": [
+    [
+      "Take turns reading a short story. Retell its first event.",
+      "ប្ដូរវេនអានរឿងខ្លី រួចរៀបរាប់ព្រឹត្តិការណ៍ដំបូង។"
+    ],
+    [
+      "Begin with who did what and where.",
+      "ចាប់ផ្ដើមដោយប្រាប់ថា អ្នកណាធ្វើអ្វី នៅទីណា។"
+    ]
+  ],
+  "life-clinic": [
+    [
+      "Practise asking when to arrive for a fictional appointment.",
+      "ហាត់សួរថាត្រូវមកដល់ម៉ោងប៉ុន្មានសម្រាប់ការណាត់គំរូ។"
+    ],
+    [
+      "What time should I arrive and what should I bring?",
+      "តើខ្ញុំត្រូវមកដល់ម៉ោងប៉ុន្មាន និងយកអ្វីមកខ្លះ?"
+    ]
+  ],
+  "life-class": [
+    [
+      "Use numbers 1–32. Make eight equal teams.",
+      "ប្រើលេខ ១ ដល់ ៣២។ ចែកជា ៨ ក្រុមស្មើគ្នា។"
+    ],
+    [
+      "Check your result · 32 ÷ 8 = 4",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ៣២ ÷ ៨ = ៤"
+    ]
+  ],
+  "life-family": [
+    [
+      "Choose a household object and describe it without naming it.",
+      "ជ្រើសរើសរបស់មួយក្នុងផ្ទះ ហើយពណ៌នាដោយមិនប្រាប់ឈ្មោះ។"
+    ],
+    [
+      "It holds water and has a handle. A cup.",
+      "វាអាចដាក់ទឹក និងមានដៃកាន់។ ពែង។"
+    ]
+  ],
+  "life-rice": [
+    [
+      "Draw a rice leaf and write two visible details.",
+      "គូរស្លឹកស្រូវ និងកត់លក្ខណៈដែលមើលឃើញពីរ។"
+    ],
+    [
+      "Record colour and shape. Ask a specialist about causes.",
+      "កត់ពណ៌ និងរូបរាង។ សួរអ្នកជំនាញអំពីមូលហេតុ។"
+    ]
+  ],
+  "life-weather": [
+    [
+      "Compare a morning forecast with what you observe after lunch.",
+      "ប្រៀបធៀបការព្យាករពេលព្រឹកនឹងអ្វីដែលឃើញក្រោយបាយថ្ងៃ។"
+    ],
+    [
+      "A forecast is a prediction. Record the time and location of each observation.",
+      "ការព្យាករជាការប៉ាន់ស្មាន។ កត់ពេល និងទីកន្លែងពេលសង្កេត។"
+    ]
+  ],
+  "life-alerts": [
+    [
+      "Practise reading a fictional alert. Which details matter?",
+      "ហាត់អានសារព្រមានគំរូ។ តើព័ត៌មានណាសំខាន់?"
+    ],
+    [
+      "Who issued it, when, which place and what action. Practising does not register anyone.",
+      "អ្នកចេញសារ ពេល ទីកន្លែង និងសកម្មភាព។ ការហាត់មិនមែនជាការចុះឈ្មោះទេ។"
+    ]
+  ],
+  "life-dictionary": [
+    [
+      "Use one word in two different contexts.",
+      "ប្រើពាក្យមួយក្នុងបរិបទពីរផ្សេងគ្នា។"
+    ],
+    [
+      "Compare the bank of a river with a bank for money.",
+      "ប្រៀបធៀបពាក្យ bank ដែលមានន័យថាច្រាំងទន្លេ និងធនាគារ។"
+    ]
+  ],
+  "life-books": [
+    [
+      "Choose a book cover. Predict the story and check the first page.",
+      "ជ្រើសរើសក្របសៀវភៅ។ ទាយសាច់រឿង រួចពិនិត្យទំព័រដំបូង។"
+    ],
+    [
+      "Use one detail from the picture to support the prediction.",
+      "ប្រើចំណុចមួយក្នុងរូបដើម្បីគាំទ្រការទាយ។"
+    ]
+  ],
+  "life-plp": [
+    [
+      "Plan how to find a Grade 4 maths exercise with a caregiver.",
+      "រៀបផែនការរកលំហាត់គណិតវិទ្យាថ្នាក់ទី៤ជាមួយអាណាព្យាបាល។"
+    ],
+    [
+      "Choose grade, then subject. If offline, make a multiplication problem on paper.",
+      "ជ្រើសថ្នាក់ រួចមុខវិជ្ជា។ បើគ្មានអ៊ីនធឺណិត សរសេរចំណោទគុណលើក្រដាស។"
+    ]
+  ],
+  "life-sisters": [
+    [
+      "Draw a grid. Give a partner steps to move two spaces east then one north.",
+      "គូរក្រឡា។ ប្រាប់ដៃគូឱ្យទៅកើតពីរក្រឡា រួចទៅជើងមួយ។"
+    ],
+    [
+      "Check your result · → → ↑",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · → → ↑"
+    ]
+  ],
+  "life-skills": [
+    [
+      "Compare two training options using a fictional student’s timetable.",
+      "ប្រៀបធៀបវគ្គបណ្ដុះបណ្ដាលពីរតាមកាលវិភាគសិស្សគំរូ។"
+    ],
+    [
+      "Check hours, travel, entry requirements and fees with each provider.",
+      "សួរអំពីម៉ោង ការធ្វើដំណើរ លក្ខខណ្ឌចូល និងតម្លៃ។"
+    ]
+  ],
+  "life-jobs": [
+    [
+      "Write a fictional vacancy for a library helper.",
+      "សរសេរប្រកាសជ្រើសរើសជំនួយការបណ្ណាល័យគំរូ។"
+    ],
+    [
+      "Include tasks, skills, closing date and a way to verify the employer.",
+      "បញ្ជាក់ភារកិច្ច ជំនាញ ថ្ងៃផុតកំណត់ និងវិធីពិនិត្យនិយោជក។"
+    ]
+  ],
+  "life-parenting": [
+    [
+      "Design a five-minute family reading activity.",
+      "រៀបចំសកម្មភាពអានជាក្រុមគ្រួសាររយៈពេលប្រាំនាទី។"
+    ],
+    [
+      "One person describes a picture, the other asks a question. Swap.",
+      "ម្នាក់ពណ៌នារូបភាព ម្នាក់ទៀតសួរ។ ប្ដូរវេន។"
+    ]
+  ],
+  "life-nssf": [
+    [
+      "Show how to check a publisher without using a real account.",
+      "បង្ហាញវិធីពិនិត្យអ្នកបោះពុម្ពកម្មវិធីដោយមិនប្រើគណនីពិត។"
+    ],
+    [
+      "Compare the publisher with the official website. Stop before signing in.",
+      "ប្រៀបធៀបអ្នកបោះពុម្ពនឹងគេហទំព័រផ្លូវការ។ ឈប់មុនចូលគណនី។"
+    ]
+  ],
+  "life-bus": [
+    [
+      "Sketch three bus stops. Explain how to travel from the last to the first.",
+      "គូរចំណតបី។ ពន្យល់ដំណើរពីចុងក្រោយទៅដំបូង។"
+    ],
+    [
+      "Check the direction first. C → B → A.",
+      "ពិនិត្យទិសដៅសិន។ C → B → A។"
+    ]
+  ],
+  "life-maps": [
+    [
+      "Plan a route between two public landmarks without using your home location.",
+      "គ្រោងផ្លូវរវាងទីសាធារណៈពីរដោយមិនប្រើទីតាំងផ្ទះ។"
+    ],
+    [
+      "Download the map in the provider app over Wi-Fi and test it offline.",
+      "ទាញយកផែនទីក្នុងកម្មវិធីអ្នកផ្ដល់តាម Wi-Fi ហើយសាកក្រៅបណ្ដាញ។"
+    ]
+  ],
+  "life-camcert": [
+    [
+      "How would you verify an unexpected message from a school?",
+      "តើអ្នកពិនិត្យសារមិនរំពឹងពីសាលាដោយរបៀបណា?"
+    ],
+    [
+      "Contact the school through a channel you already know.",
+      "ទាក់ទងសាលាតាមមធ្យោបាយដែលអ្នកស្គាល់ស្រាប់។"
+    ]
+  ],
+  "life-money": [
+    [
+      "Write two questions about the total cost of a fictional purchase.",
+      "សរសេរសំណួរពីរអំពីថ្លៃសរុបនៃការទិញគំរូ។"
+    ],
+    [
+      "How many payments? Are any extra fees excluded?",
+      "ត្រូវបង់ប៉ុន្មានដង? តើមានថ្លៃផ្សេងទៀតទេ?"
+    ]
+  ],
+  "life-cpd": [
+    [
+      "Choose one teaching idea to test next week. How will you know it helped?",
+      "ជ្រើសវិធីបង្រៀនមួយសម្រាប់សប្ដាហ៍ក្រោយ។ តើដឹងថាមានប្រយោជន៍យ៉ាងដូចម្ដេច?"
+    ],
+    [
+      "Compare anonymous exit answers before and after a change.",
+      "ប្រៀបធៀបចម្លើយអនាមិកមុន និងក្រោយការផ្លាស់ប្ដូរ។"
+    ]
+  ],
+  "life-loan": [
+    [
+      "How much each month for 1,200 over 12 months at zero interest?",
+      "ខ្ចី ១២០០ រយៈពេល ១២ ខែ គ្មានការប្រាក់។ បង់មួយខែប៉ុន្មាន?"
+    ],
+    [
+      "Check your result · 1,200 ÷ 12 = 100",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ១,២០០ ÷ ១២ = ១០០"
+    ]
+  ],
+  "life-salary": [
+    [
+      "8 hours at 5,000 plus 2 at 7,500. Deduct 3,000. Find net pay.",
+      "ធ្វើការ ៨ ម៉ោងក្នុងមួយម៉ោង ៥០០០ បន្ថែម ២ ម៉ោងក្នុងមួយម៉ោង ៧៥០០។ ដក ៣០០០។ សល់ប៉ុន្មាន?"
+    ],
+    [
+      "Check your result · 40,000 + 15,000 − 3,000 = 52,000",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ៤០,០០០ + ១៥,០០០ − ៣,០០០ = ៥២,០០០"
+    ]
+  ],
+  "life-split": [
+    [
+      "Share 10,000 ៛ among three people. Find the remainder.",
+      "ចែក ១០០០០ រៀលឱ្យបីនាក់ស្មើគ្នា។ សល់ប៉ុន្មាន?"
+    ],
+    [
+      "Check your result · 10,000 = 3 × 3,333 + 1",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ១០,០០០ = ៣ × ៣,៣៣៣ + ១"
+    ]
+  ],
+  "life-goal": [
+    [
+      "Target 80,000, saved 20,000. How many months at 15,000 per month?",
+      "គោលដៅ ៨០០០០ សន្សំបាន ២០០០០។ បន្ថែម ១៥០០០ ក្នុងមួយខែ។ ត្រូវការប៉ុន្មានខែ?"
+    ],
+    [
+      "Check your result · (80,000 − 20,000) ÷ 15,000 = 4",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · (៨០,០០០ − ២០,០០០) ÷ ១៥,០០០ = ៤"
+    ]
+  ],
+  "life-send": [
+    [
+      "Compare $100 with a $1 fee at 4,100 and a $2 fee at 4,150.",
+      "ប្រៀបធៀប ១០០ ដុល្លារ កាត់ថ្លៃ ១ អត្រា ៤១០០ និងកាត់ថ្លៃ ២ អត្រា ៤១៥០។"
+    ],
+    [
+      "Check your result · 99 × 4,100 = 405,900 ៛ < 98 × 4,150 = 406,700 ៛",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ៩៩ × ៤,១០០ = ៤០៥,៩០០ ៛ < ៩៨ × ៤,១៥០ = ៤០៦,៧០០ ៛"
+    ]
+  ],
+  "life-installments": [
+    [
+      "Compare 500 now to 100 down plus 12 payments of 40.",
+      "ប្រៀបធៀបបង់ ៥០០ ភ្លាម និងកក់ ១០០ រួចបង់ ៤០ ចំនួន ១២ ដង។"
+    ],
+    [
+      "Check your result · 100 + 12 × 40 = 580 → +80",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ១០០ + ១២ × ៤០ = ៥៨០ → +៨០"
+    ]
+  ],
+  "life-count": [
+    [
+      "Make 10,000 riel two ways.",
+      "រៀបប្រាក់ ១០០០០ រៀលតាមពីរវិធី។"
+    ],
+    [
+      "Check your result · 2 × 5,000 = 5 × 2,000",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ២ × ៥,០០០ = ៥ × ២,០០០"
+    ]
+  ],
+  "life-crops": [
+    [
+      "Order three cards for an imaginary farm season.",
+      "រៀបកាតបីតាមលំដាប់រដូវដាំដុះគំរូ។"
+    ],
+    [
+      "Plant → tend → harvest",
+      "ដាំ → ថែទាំ → ប្រមូលផល"
+    ]
+  ],
+  "life-irrigation": [
+    [
+      "How many litres cover one hectare to a depth of 5 mm before losses?",
+      "ផ្ទៃដីមួយហិកតា ជម្រៅទឹក ៥ មម ត្រូវការប៉ុន្មានលីត្រមុនការបាត់បង់?"
+    ],
+    [
+      "Check your result · 10,000 m² × 0.005 m = 50 m³ = 50,000 L",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ១០,០០០ m² × ០.០០៥ m = ៥០ m³ = ៥០,០០០ L"
+    ]
+  ],
+  "life-animals": [
+    [
+      "Start with 12 animals. Three are born and two sold. How many remain?",
+      "ចាប់ផ្ដើមមានសត្វ ១២ ក្បាល កើត ៣ លក់ ២។ សល់ប៉ុន្មាន?"
+    ],
+    [
+      "Check your result · 12 + 3 − 2 = 13",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ១២ + ៣ − ២ = ១៣"
+    ]
+  ],
+  "life-buyers": [
+    [
+      "For 100 kg compare 1,000 per kg nearby with 1,100 plus 15,000 travel costs.",
+      "លក់ ១០០ គីឡូ តម្លៃ ១០០០ នៅជិត និង ១១០០ ចំណាយដឹក ១៥០០០។ មួយណាបានច្រើន?"
+    ],
+    [
+      "Check your result · 100 × 1,000 = 100,000 > 110,000 − 15,000 = 95,000",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ១០០ × ១,០០០ = ១០០,០០០ > ១១០,០០០ − ១៥,០០០ = ៩៥,០០០"
+    ]
+  ],
+  "life-seed": [
+    [
+      "A sample rate is 50 kg per ha. How many 50 kg bags cover 1.5 ha?",
+      "អត្រាគំរូ ៥០ គីឡូក្នុងមួយហិកតា។ ដី ១,៥ ហិកតា ត្រូវការប៉ុន្មានបាវ ៥០ គីឡូ?"
+    ],
+    [
+      "Check your result · 1.5 × 50 = 75 kg → 2 × 50 kg",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ១.៥ × ៥០ = ៧៥ kg → ២ × ៥០ kg"
+    ]
+  ],
+  "life-pond": [
+    [
+      "Estimate volume for a rectangular pond 10 m long, 5 m wide and 2 m deep.",
+      "ប៉ាន់ស្មានមាឌស្រះប្រអប់ប្រវែង ១០ ម ទទឹង ៥ ម ជម្រៅ ២ ម។"
+    ],
+    [
+      "Check your result · 10 × 5 × 2 = 100 m³",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ១០ × ៥ × ២ = ១០០ m³"
+    ]
+  ],
+  "life-equipment": [
+    [
+      "Rent at 10 per day or buy for 80 with 2 daily upkeep. When are costs equal?",
+      "ជួលមួយថ្ងៃ ១០ ឬទិញ ៨០ ថែទាំមួយថ្ងៃ ២។ ប៉ុន្មានថ្ងៃថ្លៃស្មើគ្នា?"
+    ],
+    [
+      "Check your result · 10 × 10 = 80 + 2 × 10",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ១០ × ១០ = ៨០ + ២ × ១០"
+    ]
+  ],
+  "life-power": [
+    [
+      "Readings 100 and 130 kWh. Rate 500 and fixed fee 900. Find the bill.",
+      "លេខម៉ែត្រ ១០០ និង ១៣០។ តម្លៃឯកតា ៥០០ ថ្លៃថេរ ៩០០។ សរុបប៉ុន្មាន?"
+    ],
+    [
+      "Check your result · (130 − 100) × 500 + 900 = 15,900",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · (១៣០ − ១០០) × ៥០០ + ៩០០ = ១៥,៩០០"
+    ]
+  ],
+  "life-appliance": [
+    [
+      "A 500 W appliance runs four hours a day. Estimate monthly use.",
+      "ឧបករណ៍ ៥០០ វ៉ាត់ ដំណើរការ ៤ ម៉ោងក្នុងមួយថ្ងៃ។ រកការប្រើប្រចាំខែ។"
+    ],
+    [
+      "Check your result · 500 ÷ 1,000 × 4 × 30 = 60 kWh",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ៥០០ ÷ ១,០០០ × ៤ × ៣០ = ៦០ kWh"
+    ]
+  ],
+  "life-water": [
+    [
+      "A meter moves from 88 to 92. Find consumption.",
+      "ម៉ែត្រទឹកឡើងពី ៨៨ ទៅ ៩២។ រកបរិមាណទឹកប្រើ។"
+    ],
+    [
+      "Check your result · 92 − 88 = 4 m³",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ៩២ − ៨៨ = ៤ m³"
+    ]
+  ],
+  "life-materials": [
+    [
+      "Cover 10 m² with 0.4 m² tiles, allowing 10% extra. How many whole tiles?",
+      "ផ្ទៃ ១០ ម៉ែត្រការ៉េ ឥដ្ឋមួយ ០,៤ ម៉ែត្រការ៉េ បន្ថែម ១០%។ ទិញប៉ុន្មានដុំ?"
+    ],
+    [
+      "Check your result · 10 × 1.1 ÷ 0.4 = 27.5 → 28",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ១០ × ១.១ ÷ ០.៤ = ២៧.៥ → ២៨"
+    ]
+  ],
+  "life-solar": [
+    [
+      "Estimate 30 days from three 500 W panels, four peak hours daily and 10% loss.",
+      "ផ្ទាំង ៥០០ វ៉ាត់ចំនួនបី ពន្លឺខ្លាំង ៤ ម៉ោងរាល់ថ្ងៃ ខាត ១០%។ រកថាមពល ៣០ ថ្ងៃ។"
+    ],
+    [
+      "Check your result · 3 × 0.5 × 4 × 0.9 × 30 = 162 kWh",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ៣ × ០.៥ × ៤ × ០.៩ × ៣០ = ១៦២ kWh"
+    ]
+  ],
+  "life-rent": [
+    [
+      "Rent A is 80 with deposit 100. B is 100 with deposit 50. Which costs less to move into?",
+      "ផ្ទះ A ជួល ៨០ កក់ ១០០។ B ជួល ១០០ កក់ ៥០។ មួយណាចំណាយតិចពេលចូលនៅ?"
+    ],
+    [
+      "Check your result · B = 150 < A = 180",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · B = ១៥០ < A = ១៨០"
+    ]
+  ],
+  "life-homecare": [
+    [
+      "List a repair and a later check. Estimate the combined cost.",
+      "កត់ការជួសជុល និងការពិនិត្យបន្ទាប់។ ប៉ាន់ស្មានថ្លៃសរុប។"
+    ],
+    [
+      "Check your result · 8,000 + 2,000 = 10,000 ៛",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ៨,០០០ + ២,០០០ = ១០,០០០ ៛"
+    ]
+  ],
+  "life-fuel": [
+    [
+      "Ride 40 km a day at 20 km/L. Find the cost for 30 days at 4,000 per litre.",
+      "ជិះ ៤០ គម រាល់ថ្ងៃ ២០ គម ក្នុងមួយលីត្រ។ មួយលីត្រ ៤០០០។ រកថ្លៃ ៣០ ថ្ងៃ។"
+    ],
+    [
+      "Check your result · 40 ÷ 20 × 4,000 × 30 = 240,000",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ៤០ ÷ ២០ × ៤,០០០ × ៣០ = ២៤០,០០០"
+    ]
+  ],
+  "life-service": [
+    [
+      "A mock vehicle reads 3,100 km. How far until a check at 3,500?",
+      "រថយន្តគំរូបង្ហាញ ៣១០០ គម។ សល់ប៉ុន្មានដល់ពិនិត្យនៅ ៣៥០០?"
+    ],
+    [
+      "Check your result · 3,500 − 3,100 = 400 km",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ៣,៥០០ − ៣,១០០ = ៤០០ km"
+    ]
+  ],
+  "life-tuktuk": [
+    [
+      "Fares total 20,000. Costs are 15,000, 6,000 and 1,000. Profit or loss?",
+      "ថ្លៃដឹក ២០០០០ ចំណាយ ១៥០០០ និង ៦០០០ និង ១០០០។ ចំណេញឬខាត?"
+    ],
+    [
+      "Check your result · 20,000 − 22,000 = −2,000 ៛",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ២០,០០០ − ២២,០០០ = −២,០០០ ៛"
+    ]
+  ],
+  "life-trip": [
+    [
+      "Four tickets at 7,000 or one vehicle at 26,000. Compare per person.",
+      "សំបុត្របួន មួយថ្លៃ ៧០០០ ឬជួលឡាន ២៦០០០។ ប្រៀបធៀបក្នុងម្នាក់។"
+    ],
+    [
+      "Check your result · 26,000 ÷ 4 = 6,500 < 7,000",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ២៦,០០០ ÷ ៤ = ៦,៥០០ < ៧,០០០"
+    ]
+  ],
+  "life-signs": [
+    [
+      "Describe a practice sign without using its colour.",
+      "ពណ៌នាផ្លាកគំរូដោយមិននិយាយពីពណ៌។"
+    ],
+    [
+      "Name the shape and symbol. Verify meaning with the official source.",
+      "ប្រាប់រាង និងរូបសញ្ញា។ ផ្ទៀងផ្ទាត់អត្ថន័យជាមួយប្រភពផ្លូវការ។"
+    ]
+  ],
+  "life-vehicle": [
+    [
+      "What is missing from a listing that gives only a price?",
+      "តើការផ្សាយលក់ដែលមានតែតម្លៃខ្វះអ្វីខ្លះ?"
+    ],
+    [
+      "Ownership documents, repair history and an independent inspection.",
+      "ឯកសារកម្មសិទ្ធិ ប្រវត្តិជួសជុល និងការត្រួតពិនិត្យឯករាជ្យ។"
+    ]
+  ],
+  "life-shop": [
+    [
+      "A class shop sells 75,000 and spends 48,000. Find the net.",
+      "ហាងថ្នាក់លក់បាន ៧៥០០០ ចំណាយ ៤៨០០០។ សល់ប៉ុន្មាន?"
+    ],
+    [
+      "Check your result · 75,000 − 48,000 = 27,000",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ៧៥,០០០ − ៤៨,០០០ = ២៧,០០០"
+    ]
+  ],
+  "life-stock": [
+    [
+      "Alert below five. Which triggers it, four or five?",
+      "រំឭកពេលតិចជាងប្រាំ។ បួនឬប្រាំដែលត្រូវរំឭក?"
+    ],
+    [
+      "Check your result · 4 < 5",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ៤ < ៥"
+    ]
+  ],
+  "life-receipt": [
+    [
+      "Make a receipt for three pencils at 2,500 each.",
+      "ធ្វើបង្កាន់ដៃខ្មៅដៃបីដើម តម្លៃមួយ ២៥០០។"
+    ],
+    [
+      "Check your result · 3 × 2,500 = 7,500 ៛",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ៣ × ២,៥០០ = ៧,៥០០ ៛"
+    ]
+  ],
+  "life-price": [
+    [
+      "Cost 100, selling price 125. Compare markup and margin.",
+      "ថ្លៃដើម ១០០ លក់ ១២៥។ ប្រៀបធៀបភាគរយលើថ្លៃដើម និងលើតម្លៃលក់។"
+    ],
+    [
+      "Check your result · 25 ÷ 100 = 25% · 25 ÷ 125 = 20%",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ២៥ ÷ ១០០ = ២៥% · ២៥ ÷ ១២៥ = ២០%"
+    ]
+  ],
+  "life-menu": [
+    [
+      "Make a bilingual menu with two prices.",
+      "ធ្វើបញ្ជីម្ហូបពីរភាសាមានតម្លៃពីរ។"
+    ],
+    [
+      "Check your result · Rice · បាយ 2,000 ៛ / Egg · ស៊ុត 1,000 ៛",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · Rice · បាយ ២,០០០ ៛ / Egg · ស៊ុត ១,០០០ ៛"
+    ]
+  ],
+  "life-poster": [
+    [
+      "Create a three-line sign for an imaginary market stall.",
+      "ធ្វើស្លាកបីបន្ទាត់សម្រាប់តូបគំរូ។"
+    ],
+    [
+      "Stall name → product → price per unit",
+      "ឈ្មោះតូប → ទំនិញ → តម្លៃក្នុងមួយឯកតា"
+    ]
+  ],
+  "life-orders": [
+    [
+      "An order costs 35,000 and the deposit is 15,000. Find the balance.",
+      "តម្លៃបញ្ជាទិញ ៣៥០០០ កក់ ១៥០០០។ ត្រូវបង់ប៉ុន្មានទៀត?"
+    ],
+    [
+      "Check your result · 35,000 − 15,000 = 20,000 ៛",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ៣៥,០០០ − ១៥,០០០ = ២០,០០០ ៛"
+    ]
+  ],
+  "life-meals": [
+    [
+      "A meal budget is 20,000. Two dishes cost 8,000 and 9,000. What remains?",
+      "ថវិកា ២០០០០ ម្ហូបពីរមុខ ៨០០០ និង ៩០០០។ សល់ប៉ុន្មាន?"
+    ],
+    [
+      "Check your result · 20,000 − 8,000 − 9,000 = 3,000",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ២០,០០០ − ៨,០០០ − ៩,០០០ = ៣,០០០"
+    ]
+  ],
+  "life-food": [
+    [
+      "Draw two familiar foods and describe how they differ.",
+      "គូរអាហារស្គាល់ពីរមុខ និងពណ៌នាភាពខុសគ្នា។"
+    ],
+    [
+      "Compare shape, texture or origin, for example a banana and rice.",
+      "ប្រៀបធៀបរាង សភាព ឬប្រភព ដូចជាចេក និងអង្ករ។"
+    ]
+  ],
+  "life-groceries": [
+    [
+      "Plan two eggs at 1,000 and rice at 3,500.",
+      "គ្រោងទិញស៊ុតពីរគ្រាប់ តម្លៃមួយ ១០០០ និងអង្ករ ៣៥០០។"
+    ],
+    [
+      "Check your result · 2 × 1,000 + 3,500 = 5,500 ៛",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ២ × ១,០០០ + ៣,៥០០ = ៥,៥០០ ៛"
+    ]
+  ],
+  "life-meds": [
+    [
+      "Demonstrate a calendar alert using a fictional school event.",
+      "បង្ហាញការរំឭកក្នុងប្រតិទិនដោយប្រើព្រឹត្តិការណ៍សាលាគំរូ។"
+    ],
+    [
+      "Import the file, then verify date, time and alert in the calendar.",
+      "នាំចូលឯកសារ រួចផ្ទៀងផ្ទាត់ថ្ងៃ ម៉ោង និងការរំឭកក្នុងប្រតិទិន។"
+    ]
+  ],
+  "life-calendar": [
+    [
+      "Two events begin at 09:00 on the same day. Resolve the conflict.",
+      "ព្រឹត្តិការណ៍ពីរចាប់ផ្ដើមម៉ោង ៩ ថ្ងៃតែមួយ។ ដោះស្រាយការជាន់ម៉ោង។"
+    ],
+    [
+      "Check duration and move one event to a free slot.",
+      "ពិនិត្យរយៈពេល ហើយប្ដូរមួយទៅម៉ោងទំនេរ។"
+    ]
+  ],
+  "life-contact": [
+    [
+      "Design a blank emergency contact card on paper.",
+      "រចនាកាតទំនាក់ទំនងបន្ទាន់ទទេលើក្រដាស។"
+    ],
+    [
+      "Name · relationship · phone. Use placeholders only.",
+      "ឈ្មោះ · ទំនាក់ទំនង · ទូរស័ព្ទ។ ប្រើតែទិន្នន័យគំរូ។"
+    ]
+  ],
+  "life-foodsafe": [
+    [
+      "Match a kitchen picture to a step in the linked WHO poster.",
+      "ផ្គូផ្គងរូបផ្ទះបាយនឹងជំហានក្នុងផ្ទាំងរូបភាព WHO។"
+    ],
+    [
+      "Point to the step and explain it in your own words.",
+      "ចង្អុលជំហានហើយពន្យល់តាមពាក្យរបស់អ្នក។"
+    ]
+  ],
+  "life-phone": [
+    [
+      "Guide a partner to change brightness on a pretend phone.",
+      "ណែនាំដៃគូកែពន្លឺលើទូរស័ព្ទគំរូ។"
+    ],
+    [
+      "Settings → Display → Brightness",
+      "ការកំណត់ → អេក្រង់ → ពន្លឺ"
+    ]
+  ],
+  "life-chat": [
+    [
+      "What should happen before sharing a class photo?",
+      "មុនចែករំលែករូបថ្នាក់ ត្រូវធ្វើអ្វី?"
+    ],
+    [
+      "Ask permission and check the intended audience.",
+      "សុំការអនុញ្ញាត និងពិនិត្យអ្នកទទួល។"
+    ]
+  ],
+  "life-map": [
+    [
+      "A school is east of home. The market is north of school. Draw the route.",
+      "សាលានៅកើតផ្ទះ ផ្សារនៅជើងសាលា។ គូរផ្លូវ។"
+    ],
+    [
+      "Check your result · 🏠 → 🏫 ↑ 🛒",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · 🏠 → 🏫 ↑ 🛒"
+    ]
+  ],
+  "life-payment": [
+    [
+      "Pay Dara 8,000. The screen shows Dara 80,000. What is wrong?",
+      "បង់ឱ្យដារ៉ា ៨០០០ តែអេក្រង់បង្ហាញ ៨០០០០។ ខុសអ្វី?"
+    ],
+    [
+      "Reject. The amount is ten times too large.",
+      "បដិសេធ។ ចំនួនប្រាក់ច្រើនពេកដប់ដង។"
+    ]
+  ],
+  "life-dictate": [
+    [
+      "Say or type a sentence and check every word against the original.",
+      "និយាយ ឬវាយប្រយោគ រួចផ្ទៀងផ្ទាត់ពាក្យទាំងអស់នឹងអត្ថបទដើម។"
+    ],
+    [
+      "Check your result · ថ្ងៃនេះយើងអានសៀវភៅ។",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ថ្ងៃនេះយើងអានសៀវភៅ។"
+    ]
+  ],
+  "life-listen": [
+    [
+      "Mark where to pause in a short sentence. Read it to a partner.",
+      "សម្គាល់កន្លែងឈប់ក្នុងប្រយោគខ្លី ហើយអានឱ្យដៃគូស្ដាប់។"
+    ],
+    [
+      "After school, / we play football.",
+      "ក្រោយចេញពីរៀន / យើងលេងបាល់ទាត់។"
+    ]
+  ],
+  "life-online": [
+    [
+      "A screenshot has no date. What else would you look for?",
+      "រូបថតអេក្រង់គ្មានកាលបរិច្ឆេទ។ ត្រូវរកអ្វីបន្ថែម?"
+    ],
+    [
+      "Find the original publisher, date and surrounding context.",
+      "រកប្រភពដើម កាលបរិច្ឆេទ និងបរិបទ។"
+    ]
+  ],
+  "life-storage": [
+    [
+      "Free 150 MB using copies of 10 and 140 MB or the only 200 MB video.",
+      "បង្កើតទំហំទំនេរ ១៥០ MB ពីឯកសារស្ទួន ១០ និង ១៤០ ឬវីដេអូតែមួយ ២០០។"
+    ],
+    [
+      "Check your result · 10 + 140 = 150 MB",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ១០ + ១៤០ = ១៥០ MB"
+    ]
+  ],
+  "life-forms": [
+    [
+      "Enter the fictional name Dara and code 1234 using Khmer digits.",
+      "បំពេញឈ្មោះគំរូ Dara និងកូដ ១២៣៤ ជាលេខខ្មែរ។"
+    ],
+    [
+      "Check your result · Dara · ១២៣៤",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · Dara · ១២៣៤"
+    ]
+  ],
+  "atlas-body": [
+    [
+      "Trace oxygen through three stops ending at the brain.",
+      "តាមដានអុកស៊ីសែនតាមបីកន្លែងរហូតដល់ខួរក្បាល។"
+    ],
+    [
+      "Lungs → heart → brain",
+      "សួត → បេះដូង → ខួរក្បាល"
+    ]
+  ],
+  "atlas-space": [
+    [
+      "Which design feature helps a spacecraft send information home?",
+      "តើផ្នែកណាជួយយានអវកាសផ្ញើព័ត៌មានមកផែនដី?"
+    ],
+    [
+      "An antenna transmits radio signals.",
+      "អង់តែនបញ្ជូនសញ្ញាវិទ្យុ។"
+    ]
+  ],
+  "atlas-museum": [
+    [
+      "Make a museum label with one observation and one inference.",
+      "ធ្វើស្លាកសារមន្ទីរដោយមានការសង្កេតមួយ និងការសន្និដ្ឋានមួយ។"
+    ],
+    [
+      "Describe a visible ridge first. Its function is a hypothesis.",
+      "ពណ៌នាកំពកដែលឃើញសិន។ មុខងាររបស់វាជាសម្មតិកម្ម។"
+    ]
+  ],
+  "atlas-words": [
+    [
+      "Describe a classroom object in a full sentence.",
+      "ពណ៌នាវត្ថុក្នុងថ្នាក់ជាប្រយោគពេញលេញ។"
+    ],
+    [
+      "I use a pencil to draw a map.",
+      "ខ្ញុំប្រើខ្មៅដៃដើម្បីគូរផែនទី។"
+    ]
+  ],
+  "atlas-computer": [
+    [
+      "Where does a file stay when power is off? Where is it used while editing?",
+      "ពេលបិទភ្លើង ឯកសារនៅឯណា? ពេលកែ តើប្រើនៅឯណា?"
+    ],
+    [
+      "Storage retains the file. RAM holds the working copy.",
+      "ឧបករណ៍ផ្ទុករក្សាឯកសារ។ RAM ផ្ទុកច្បាប់កំពុងប្រើ។"
+    ]
+  ],
+  "atlas-geometry": [
+    [
+      "Double each edge of a cube. Compare area and volume factors.",
+      "បង្កើនជ្រុងគូបពីរដង។ ប្រៀបធៀបកំណើនផ្ទៃ និងមាឌ។"
+    ],
+    [
+      "Check your result · 2² = 4 × · 2³ = 8 ×",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ២² = ៤ × · ២³ = ៨ ×"
+    ]
+  ],
+  "atlas-flight": [
+    [
+      "Change one wing setting. How can you make a fair comparison?",
+      "កែតម្លៃស្លាបមួយ។ តើធ្វើដូចម្ដេចដើម្បីប្រៀបធៀបដោយយុត្តិធម៌?"
+    ],
+    [
+      "Hold all other controls constant and record both results.",
+      "រក្សាតម្លៃផ្សេងដដែល ហើយកត់លទ្ធផលទាំងពីរ។"
+    ]
+  ],
+  "atlas-village": [
+    [
+      "Allocate 100 plots between homes, crops and trees. Justify your choice.",
+      "បែងចែកដី ១០០ ក្បាលសម្រាប់ផ្ទះ ដំណាំ និងដើមឈើ។ ប្រាប់មូលហេតុ។"
+    ],
+    [
+      "Check your result · 30 + 50 + 20 = 100",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ៣០ + ៥០ + ២០ = ១០០"
+    ]
+  ],
+  "atlas-solar": [
+    [
+      "Compare 2 kW for four hours with 1 kW for six hours, ignoring losses.",
+      "ប្រៀបធៀប ២ kW រយៈពេល ៤ ម៉ោង និង ១ kW រយៈពេល ៦ ម៉ោង ដោយមិនគិតការខាត។"
+    ],
+    [
+      "Check your result · 2 × 4 = 8 kWh > 1 × 6 = 6 kWh",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ២ × ៤ = ៨ kWh > ១ × ៦ = ៦ kWh"
+    ]
+  ],
+  "atlas-tomorrow": [
+    [
+      "Split 60 energy units among a school, pump and machines. Defend two plans.",
+      "ចែកថាមពល ៦០ ឯកតាឱ្យសាលា ម៉ាស៊ីនបូម និងម៉ាស៊ីនផ្សេង។ ពន្យល់ផែនការពីរ។"
+    ],
+    [
+      "Check your result · 30 + 20 + 10 = 20 + 25 + 15 = 60",
+      "ផ្ទៀងផ្ទាត់លទ្ធផល · ៣០ + ២០ + ១០ = ២០ + ២៥ + ១៥ = ៦០"
+    ]
+  ],
+  "document-scanner": [
+    [
+      "Compare a sample scan with សួស្តី កម្ពុជា. Circle any missing mark, then correct it.",
+      "ប្រៀបធៀបស្កេនគំរូនឹង សួស្តី កម្ពុជា។ គូសរង្វង់លើសញ្ញាខ្វះ រួចកែ។"
+    ],
+    [
+      "Read each cluster from the original before copying សួស្តី កម្ពុជា.",
+      "អានតាមព្យាង្គពីអត្ថបទដើមមុនចម្លង សួស្តី កម្ពុជា។"
+    ]
+  ],
+  "pdf-tools": [
+    [
+      "A four-page worksheet has answers on page four. What page range can students receive?",
+      "សន្លឹកកិច្ចការបួនទំព័រមានចម្លើយនៅទំព័រទីបួន។ តើត្រូវផ្ញើទំព័រណាឱ្យសិស្ស?"
+    ],
+    [
+      "Export 1–3 as a copy. Check its last page and keep the original.",
+      "នាំចេញទំព័រ ១ ដល់ ៣ ជាច្បាប់ចម្លង។ ពិនិត្យទំព័រចុងក្រោយ និងរក្សាឯកសារដើម។"
+    ]
+  ],
+  "image-compressor": [
+    [
+      "Compare a homework photo at 800 and 1,600 pixels. Can you still see every Khmer mark?",
+      "ប្រៀបធៀបរូបកិច្ចការផ្ទះនៅ ៨០០ និង ១៦០០ ភីកសែល។ តើឃើញសញ្ញាខ្មែរគ្រប់ទេ?"
+    ],
+    [
+      "Choose the smaller legible copy. Keep the original for print.",
+      "ជ្រើសច្បាប់តូចដែលអានបានច្បាស់។ រក្សារូបដើមសម្រាប់បោះពុម្ព។"
+    ]
+  ],
+  "khmer-keyboard": [
+    [
+      "Build ខ្មែរ using the subscript key. Which letter goes below ខ?",
+      "បង្កើតពាក្យ ខ្មែរ ដោយប្រើប៊ូតុងជើង។ តើអក្សរអ្វីនៅក្រោម ខ?"
+    ],
+    [
+      "Use ខ, subscript ម, vowel ែ and រ. Read the whole word.",
+      "ប្រើ ខ ជើង ម ស្រៈ ែ និង រ។ អានពាក្យទាំងមូល។"
+    ]
+  ],
+  "qr-reader": [
+    [
+      "A code says “Khmer One” but points to school.example. Should you open it?",
+      "កូដសរសេរថា «Khmer One» ប៉ុន្តែទៅកាន់ school.example។ តើគួរបើកទេ?"
+    ],
+    [
+      "Pause. Compare the domain with a known class link and ask a teacher.",
+      "ឈប់សិន។ ប្រៀបធៀបឈ្មោះដែននឹងតំណថ្នាក់ដែលស្គាល់ ហើយសួរគ្រូ។"
+    ]
+  ],
+  "khmer-calendar": [
+    [
+      "Find the last day of a school month and the first day of the next. Read both labels.",
+      "រកថ្ងៃចុងខែនៃខែសិក្សា និងថ្ងៃដំបូងនៃខែបន្ទាប់។ អានស្លាកទាំងពីរ។"
+    ],
+    [
+      "Copy the month with each day. Check holidays against the school notice.",
+      "ចម្លងខែជាមួយថ្ងៃនីមួយៗ។ ពិនិត្យថ្ងៃឈប់សម្រាកនឹងសេចក្ដីជូនដំណឹងសាលា។"
+    ]
+  ]
+}

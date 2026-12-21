@@ -41,7 +41,12 @@ export const plans: Record<string, Formula> = {
     'Paid over time/បង់សរុប|Extra vs cash/លើសសាច់ប្រាក់',
     (a, b, c, d, e) => (d && Number.isInteger(d) ? [b + c * d + e, b + c * d + e - a] : []),
   ],
-  irrigation: ['Area m²|Depth mm', 'ផ្ទៃដី m²|កម្ពស់ទឹក mm', 'Litres/លីត្រ|m³', (a, b) => [a * b, (a * b) / 1000]],
+  irrigation: [
+    'Area m²|Depth mm',
+    'ផ្ទៃដី m²|កម្ពស់ទឹក mm',
+    'Litres/លីត្រ|m³',
+    (a, b) => [a * b, (a * b) / 1000],
+  ],
   seed: [
     'Area ha|kg per hectare|kg per bag',
     'ដី ha|គីឡូក្នុងមួយហិកតា|គីឡូក្នុងមួយបាវ',
@@ -131,3 +136,107 @@ export function compute(id: string, x: number[]) {
   const results = plan[3](...x);
   return results.every((v) => Number.isFinite(v) && Math.abs(v) < 1e13) ? results : [];
 }
+
+// Fictional teaching inputs only. Values follow each calculator's field order.
+export const classExamples: Record<string, [number[], string, string]> = {
+  loan: [
+    [120000, 12, 12],
+    'Compare total paid with principal over 12 equal months. No fees included.',
+    'ប្រៀបធៀបការបង់សរុបនឹងប្រាក់ដើមក្នុង ១២ ខែស្មើគ្នា។ មិនរាប់សេវា។',
+  ],
+  salary: [
+    [40, 5000, 2, 7500, 10000],
+    'Regular pay + extra pay − deductions',
+    'ប្រាក់ធម្មតា + បន្ថែម − កាត់ទុក',
+  ],
+  split: [
+    [10000, 3],
+    'Give each the same whole amount. Count the remainder.',
+    'ចែកចំនួនគត់ស្មើគ្នា រួចរាប់ប្រាក់សល់។',
+  ],
+  goal: [
+    [50000, 12000, 5000],
+    'Divide the gap by monthly saving. Round up.',
+    'ចែកប្រាក់ខ្វះនឹងប្រាក់សន្សំប្រចាំខែ។ បង្គត់ឡើង។',
+  ],
+  send: [
+    [20, 1, 4000, 2, 4050],
+    'Subtract each fee before multiplying by the sample rate.',
+    'ដកថ្លៃសេវាមុនគុណនឹងអត្រាគំរូ។',
+  ],
+  installments: [
+    [90000, 10000, 15000, 6, 2000],
+    'Deposit + all payments + fees. Compare with cash.',
+    'ប្រាក់កក់ + បង់រំលស់សរុប + សេវា។ ប្រៀបធៀបនឹងសាច់ប្រាក់។',
+  ],
+  irrigation: [
+    [20, 5],
+    '1 mm over 1 m² is one litre. Multiply depth by area.',
+    '១ មម លើ ១ ម² គឺមួយលីត្រ។ គុណកម្ពស់នឹងផ្ទៃ។',
+  ],
+  seed: [
+    [2, 55, 25],
+    'Find kilograms first, then round up to whole bags.',
+    'រកគីឡូក្រាមសិន រួចបង្គត់ឡើងជាបាវ។',
+  ],
+  pond: [
+    [10, 5, 2, 2000, 5000],
+    'Estimate volume using length × width × mean depth.',
+    'ប៉ាន់មាឌតាមបណ្ដោយ × ទទឹង × ជម្រៅមធ្យម។',
+  ],
+  equipment: [
+    [5, 10000, 80000, 1000],
+    'Compare five days and ten days. Include upkeep.',
+    'ប្រៀបធៀបប្រាំថ្ងៃ និងដប់ថ្ងៃ។ បូកថែទាំ។',
+  ],
+  appliance: [
+    [40, 6, 700],
+    'Watts × hours × 30 ÷ 1,000 gives kWh. Try an 80 W fan.',
+    'វ៉ាត់ × ម៉ោង × ៣០ ÷ ១០០០ បាន kWh។ សាកកង្ហារ ៨០ W។',
+  ],
+  materials: [
+    [20, 3, 10, 9000],
+    'Add waste to area before dividing by coverage. Round up.',
+    'បន្ថែមកាកសំណល់មុនចែកនឹងផ្ទៃក្នុងមួយឯកតា ហើយបង្គត់ឡើង។',
+  ],
+  solar: [
+    [250, 4, 5, 20, 60, 700],
+    'Subtract losses. Only count power used on site toward savings.',
+    'ដកថាមពលបាត់បង់។ គិតប្រាក់សន្សំតែចំពោះថាមពលប្រើនៅទីតាំង។',
+  ],
+  rent: [
+    [60, 10, 12, 60, 70, 10, 0, 140],
+    'Compare monthly cost first, then include each deposit.',
+    'ប្រៀបធៀបថ្លៃប្រចាំខែ រួចបូកប្រាក់កក់។',
+  ],
+  fuel: [
+    [24, 40, 4200, 20],
+    'Distance ÷ km per litre gives litres per day.',
+    'ចម្ងាយចែកគីឡូម៉ែត្រក្នុងមួយលីត្រ បានលីត្រប្រចាំថ្ងៃ។',
+  ],
+  tuktuk: [
+    [60000, 15000, 20000, 5000],
+    'Fares − fuel − rent − upkeep. Halve fares and compare.',
+    'ដកប្រេង ជួល និងថែទាំពីចំណូល។ សាកចំណូលពាក់កណ្ដាល។',
+  ],
+  trip: [
+    [4, 15000, 60000, 10000],
+    'Compare tickets and hire for four, then six people.',
+    'ប្រៀបធៀបសំបុត្រ និងការជួលសម្រាប់បួននាក់ រួចប្រាំមួយនាក់។',
+  ],
+  price: [
+    [2000, 2500, 10],
+    'Markup uses cost. Margin uses selling price.',
+    'អត្រាបន្ថែមធៀបនឹងថ្លៃដើម។ អត្រាចំណេញធៀបនឹងតម្លៃលក់។',
+  ],
+  power: [
+    [120, 145, 700, 1000],
+    'Subtract old reading, multiply by rate, add fixed fee.',
+    'ដកលេខចាស់ គុណអត្រា បូកថ្លៃថេរ។',
+  ],
+  water: [
+    [22, 28, 1000, 500],
+    'Current minus previous gives usage. Try switching them.',
+    'លេខថ្មីដកចាស់បានចំនួនប្រើ។ សាកប្តូរលំដាប់។',
+  ],
+};

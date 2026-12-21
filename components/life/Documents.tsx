@@ -66,7 +66,10 @@ export function Documents({ locale, id }: Props) {
                 ...v,
                 ask: [
                   v.ask,
-                  t('What is the next step? When should I return?', 'តើត្រូវធ្វើអ្វីបន្ទាប់? តើគួរត្រឡប់មកវិញនៅពេលណា?'),
+                  t(
+                    'What is the next step? When should I return?',
+                    'តើត្រូវធ្វើអ្វីបន្ទាប់? តើគួរត្រឡប់មកវិញនៅពេលណា?',
+                  ),
                 ]
                   .filter(Boolean)
                   .join('\n'),
@@ -150,6 +153,7 @@ export function Repair({ locale }: Props) {
 type Student = { name: string; present: boolean; score: string };
 export function ClassList({ locale }: Props) {
   const t = translator(locale),
+    [hide, privacy] = useState(true),
     [names, edit] = useState(''),
     [rows, set] = useState<Student[]>([]),
     [size, group] = useState('4');
@@ -184,6 +188,25 @@ export function ClassList({ locale }: Props) {
         >
           {t('Create roster', 'បង្កើតបញ្ជី')}
         </button>
+        <button
+          onClick={() => {
+            if (!rows.length || confirm(t('Replace roster and marks?', 'ប្ដូរបញ្ជី និងពិន្ទុ?'))) {
+              edit('');
+              group('4');
+              privacy(true);
+              set(Array.from({ length: 32 }, (_, i) => ({ name: '#' + (i + 1), present: true, score: '' })));
+            }
+          }}
+        >
+          {t('32 aliases · 8 teams', 'លេខ ៣២ · ៨ ក្រុម')}
+        </button>
+        <label>
+          <input type="checkbox" checked={hide} onChange={(e) => privacy(e.target.checked)} />
+          {t(
+            'Attendance only · hide marks in print and export',
+            'វត្តមានប៉ុណ្ណោះ · លាក់ពិន្ទុពេលបោះពុម្ព និងនាំចេញ',
+          )}
+        </label>
         <Field label={t('Pupils per team', 'សិស្សក្នុងមួយក្រុម')} value={size} set={group} />
         <button
           disabled={!rows.length || !(n >= 1 && n <= 100)}
@@ -210,12 +233,13 @@ export function ClassList({ locale }: Props) {
               <input type="checkbox" checked={r.present} onChange={() => patch({ present: !r.present })} />{' '}
               {r.name} ·{' '}
               {r.present && n > 0
-                ? t('Team ', 'ក្រុម ') + (1 + Math.floor(rows.slice(0, i).filter((s) => s.present).length / n))
+                ? t('Team ', 'ក្រុម ') +
+                  (1 + Math.floor(rows.slice(0, i).filter((s) => s.present).length / n))
                 : r.present
                   ? '—'
                   : t('Absent', 'អវត្តមាន')}
             </label>
-            <Field label={t('Mark', 'ពិន្ទុ')} value={r.score} set={(score) => patch({ score })} />
+            {!hide && <Field label={t('Mark', 'ពិន្ទុ')} value={r.score} set={(score) => patch({ score })} />}
           </div>
         );
       })}
@@ -223,7 +247,11 @@ export function ClassList({ locale }: Props) {
         locale={locale}
         body={rows
           .map((r) =>
-            [r.name, r.present ? t('Present', 'វត្តមាន') : t('Absent', 'អវត្តមាន'), r.score].join(' · '),
+            [
+              r.name,
+              r.present ? t('Present', 'វត្តមាន') : t('Absent', 'អវត្តមាន'),
+              ...(hide ? [] : [r.score]),
+            ].join(' · '),
           )
           .join('\n')}
         clear={() => {

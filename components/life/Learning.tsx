@@ -4,6 +4,7 @@ import { Field, Result, translator, type Props } from './shared';
 export function Maths({ locale }: Props) {
   const t = translator(locale),
     [round, next] = useState(0),
+    [worked, explain] = useState(false),
     [guess, write] = useState(''),
     [show, reveal] = useState(false);
   const n = 2 + (Math.floor(round / 5) % 8);
@@ -49,16 +50,37 @@ export function Maths({ locale }: Props) {
       n * 4,
     ],
   ];
+  const digits = (x: string) => (locale === 'km' ? x.replace(/[0-9]/g, (d) => '០១២៣៤៥៦៧៨៩'[+d]) : x);
+  const hints = [
+    t(
+      'Draw a notebook for each pupil. Write 2,500 under each and add.',
+      'គូរសៀវភៅនីមួយៗ។ សរសេរ ២៥០០ ក្រោមមួយៗ រួចបូក។',
+    ),
+    t(
+      'Make groups of four people. Each group needs two cups.',
+      'ចែកមនុស្សជាក្រុមបួននាក់។ មួយក្រុមត្រូវការពីរកែវ។',
+    ),
+    t(
+      'Mark 40 km for each hour on a line. Count the jumps.',
+      'គូស ៤០ គីឡូម៉ែត្រសម្រាប់មួយម៉ោង។ រាប់ចំនួនជំហាន។',
+    ),
+    t('Add 50 kg once for each sack.', 'បូក ៥០ គីឡូក្រាមសម្រាប់បាវនីមួយៗ។'),
+    t(
+      'Draw rows of four squares. Each row is one metre long along the floor.',
+      'គូរជួរការេបួន។ មួយជួរតំណាងឱ្យមួយម៉ែត្រតាមបណ្ដោយ។',
+    ),
+  ];
   const [prompt, formula, answer] = problems[round % 5];
   return (
     <>
       <div className="no-paper">
-        <h2>{prompt}</h2>
+        <h2>{digits(prompt)}</h2>
         <Field
           label={t('Your answer', 'ចម្លើយអ្នក')}
           value={guess}
           set={(s) => {
             write(s);
+            explain(false);
             reveal(false);
           }}
         />
@@ -68,6 +90,7 @@ export function Maths({ locale }: Props) {
           </button>
           <button
             onClick={() => {
+              explain(false);
               next((round + 1) % 40);
               write('');
               reveal(false);
@@ -80,12 +103,23 @@ export function Maths({ locale }: Props) {
           <Result>
             {amount(guess) === answer
               ? t('Correct!', 'ត្រឹមត្រូវ!')
-              : t('Try again. Use this calculation.', 'សាកម្ដងទៀត។ ប្រើវិធីគណនានេះ។')}
-            <strong>
-              {formula} = {answer}
-            </strong>
+              : t('Try again. ', 'សាកម្ដងទៀត។ ') + hints[round % 5]}
+            {amount(guess) !== answer && !worked && (
+              <button onClick={() => explain(true)}>{t('Show steps', 'បង្ហាញជំហាន')}</button>
+            )}
+            {(amount(guess) === answer || worked) && <strong>{digits(formula + ' = ' + answer)}</strong>}
           </Result>
         )}
+        <button
+          className="quiet"
+          onClick={() => {
+            document.body.classList.add('math-student');
+            window.print();
+            document.body.classList.remove('math-student');
+          }}
+        >
+          {t('Print student copy', 'បោះពុម្ពច្បាប់សិស្ស')}
+        </button>
         <button className="quiet" onClick={() => window.print()}>
           {t('Print five problems + answer key', 'បោះពុម្ពចំណោទប្រាំ និងចម្លើយ')}
         </button>
@@ -94,17 +128,15 @@ export function Maths({ locale }: Props) {
         <ol>
           {problems.map(([q]) => (
             <li key={q}>
-              {q}
+              {digits(q)}
               <br />
               __________________
             </li>
           ))}
         </ol>
-        <div className="life-paper">
+        <div className="life-paper math-key">
           {problems.map(([, f, a], i) => (
-            <p key={i}>
-              {i + 1}. {f} = {a}
-            </p>
+            <p key={i}>{digits(i + 1 + '. ' + f + ' = ' + a)}</p>
           ))}
         </div>
       </div>
@@ -122,10 +154,16 @@ export function Scam({ locale }: Props) {
       t('Trust the image', 'ជឿរូបភាព'),
       t('Check your own account first', 'ពិនិត្យគណនីខ្លួនឯងសិន'),
       1,
-      t('An image can be edited. Confirm the payment independently.', 'រូបអាចកែបាន។ ផ្ទៀងផ្ទាត់ការទូទាត់ដោយខ្លួនឯង។'),
+      t(
+        'An image can be edited. Confirm the payment independently.',
+        'រូបអាចកែបាន។ ផ្ទៀងផ្ទាត់ការទូទាត់ដោយខ្លួនឯង។',
+      ),
     ],
     [
-      t('A recruiter wants an urgent deposit before an interview.', 'អ្នកជ្រើសរើសបុគ្គលិកសុំប្រាក់កក់បន្ទាន់មុនសម្ភាសន៍។'),
+      t(
+        'A recruiter wants an urgent deposit before an interview.',
+        'អ្នកជ្រើសរើសបុគ្គលិកសុំប្រាក់កក់បន្ទាន់មុនសម្ភាសន៍។',
+      ),
       t('Pause and verify with the employer separately', 'ផ្អាក ហើយសួរនិយោជកដោយផ្ទាល់'),
       t('Pay to reserve the place', 'បង់ប្រាក់ដើម្បីកក់កន្លែង'),
       0,
@@ -152,7 +190,10 @@ export function Scam({ locale }: Props) {
       t('Check both recipient and amount before approving.', 'ពិនិត្យអ្នកទទួល និងចំនួនប្រាក់មុនបញ្ជាក់។'),
     ],
     [
-      t('A link warns your account will close in five minutes.', 'តំណមួយព្រមានថាគណនីអ្នកនឹងបិទក្នុងប្រាំនាទី។'),
+      t(
+        'A link warns your account will close in five minutes.',
+        'តំណមួយព្រមានថាគណនីអ្នកនឹងបិទក្នុងប្រាំនាទី។',
+      ),
       t('Open the official app yourself', 'បើកកម្មវិធីផ្លូវការដោយខ្លួនឯង'),
       t('Sign in through the message', 'ចូលតាមតំណក្នុងសារ'),
       0,
@@ -237,7 +278,10 @@ export function Together({ locale, id }: Props) {
             'Maly laid paper across two books. Her pencil bent the paper. She folded the paper like a fan and tried again. This time it held two pencils.',
             'ម៉ាលីដាក់ក្រដាសឆ្លងពីសៀវភៅមួយទៅមួយ។ ខ្មៅដៃធ្វើឱ្យក្រដាសកោង។ នាងបត់ក្រដាសដូចផ្លិត រួចសាកម្ដងទៀត។ លើកនេះវាទ្រខ្មៅដៃបានពីរ។',
           ),
-          t('What changed between the two tests? Tell the story backwards.', 'តើមានអ្វីផ្លាស់ប្ដូរ? និទានពីចុងទៅដើម។'),
+          t(
+            'What changed between the two tests? Tell the story backwards.',
+            'តើមានអ្វីផ្លាស់ប្ដូរ? និទានពីចុងទៅដើម។',
+          ),
         ],
       ]
     : [

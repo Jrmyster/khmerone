@@ -21,6 +21,7 @@ export function QrReader({t}:{t:T}){
  {busy&&<Notice>{t('Reading image…','កំពុងអានរូបភាព…')}</Notice>}
  {error&&<Notice error>{error==='file'?t('Choose an image under 20 MB.','ជ្រើសរូបភាពក្រោម ២០ MB។'):t('No readable QR code found. Try a sharper picture with the complete code and border.','រកមិនឃើញ QR អានបាន។ សាករូបថតច្បាស់ ដែលមានកូដ និងស៊ុមពេញ។')}</Notice>}
  </Panel><Panel><h2>{t('2. Inspect the contents','២. ពិនិត្យមាតិកា')}</h2>
+ {link&&<p>{t('Destination','គោលដៅ')} · <strong>{new URL(link).hostname}</strong></p>}
  <label>{t('Decoded text','អត្ថបទដែលបានបកកូដ')}<textarea rows={6} readOnly value={result}/></label>
  <div className="everyday-actions"><Copy value={result} t={t}/>{link&&<button aria-expanded={confirm} onClick={()=>setConfirm(v=>!v)}>{t('Review web link','ពិនិត្យតំណគេហទំព័រ')}</button>}</div>
  {link&&confirm&&<div className="everyday-notice"><p>{t('This is an unverified destination. Check the hostname before opening:','នេះជាគោលដៅមិនទាន់ផ្ទៀងផ្ទាត់។ ពិនិត្យឈ្មោះដែនមុនបើក៖')} <strong>{new URL(link).hostname}</strong></p><a href={link} target="_blank" rel="noopener noreferrer">{t('Open unverified link in new tab','បើកតំណមិនទាន់ផ្ទៀងផ្ទាត់ក្នុងផ្ទាំងថ្មី')}</a></div>}

@@ -370,3 +370,13 @@ main.life {
 .life .poster h2{font-size:2.7rem}
 .life .pocket{max-width:95mm}
 @media print{.life .paper-style,.life .paper-style *{print-color-adjust:exact;color:inherit!important}.life .paper-style{color:#122342!important}.life .style1{color:#84270a!important}.life .style2{color:#532273!important}}
+
+@media print{.math-student .math-key{display:none!important}}
+
+main.life{padding-top:4px}
+main.life>header{padding:14px 18px;margin:8px 0 14px}
+main.life>header>svg{float:right;width:25px;height:25px}
+main.life>header>h1{font-size:clamp(1.32rem,2.45vw,1.9rem);line-height:1.55}
+main.life>header>p{margin:.2em 0 .4em}
+main.life>nav.no-paper{margin:0;gap:6px}
+main.life>nav.no-paper a{min-height:44px;display:inline-flex;align-items:center}
