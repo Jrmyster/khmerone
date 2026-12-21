@@ -1,0 +1,1452 @@
+{
+  "learning-dictionary": {
+    "purpose": {
+      "en": "Understand unfamiliar science words.",
+      "km": "យល់ពាក្យវិទ្យាសាស្ត្រដែលមិនស្គាល់។"
+    },
+    "action": {
+      "en": "Find a word, read its meaning and listen if sound is available.",
+      "km": "រកពាក្យ អានន័យ ហើយស្តាប់បើមានសំឡេង។"
+    }
+  },
+  "learning-speaking": {
+    "purpose": {
+      "en": "Practise saying useful English sentences.",
+      "km": "ហាត់និយាយប្រយោគអង់គ្លេសដែលប្រើបាន។"
+    },
+    "action": {
+      "en": "Choose a phrase, listen, then say it slowly yourself.",
+      "km": "ជ្រើសឃ្លា ស្តាប់ រួចនិយាយយឺតៗដោយខ្លួនឯង។"
+    }
+  },
+  "learning-quiz-maker": {
+    "purpose": {
+      "en": "Make questions for a listening lesson.",
+      "km": "បង្កើតសំណួរសម្រាប់មេរៀនស្តាប់។"
+    },
+    "action": {
+      "en": "Start with a short passage and write questions about what was heard.",
+      "km": "ចាប់ផ្តើមពីអត្ថបទខ្លី ហើយសរសេរសំណួរអំពីអ្វីដែលបានស្តាប់។"
+    }
+  },
+  "learning-stories": {
+    "purpose": {
+      "en": "Read a story in Khmer and English.",
+      "km": "អានរឿងជាភាសាខ្មែរ និងអង់គ្លេស។"
+    },
+    "action": {
+      "en": "Choose a short story and compare the two languages one paragraph at a time.",
+      "km": "ជ្រើសរឿងខ្លី ហើយប្រៀបធៀបភាសាទាំងពីរម្តងមួយកថាខណ្ឌ។"
+    }
+  },
+  "learning-announcements": {
+    "purpose": {
+      "en": "Write a clear message for a school event.",
+      "km": "សរសេរសេចក្តីជូនដំណឹងច្បាស់លាស់សម្រាប់សាលា។"
+    },
+    "action": {
+      "en": "Enter the event, date, place and intended readers; check every detail before sharing.",
+      "km": "បញ្ចូលកម្មវិធី កាលបរិច្ឆេទ ទីកន្លែង និងអ្នកអាន រួចពិនិត្យព័ត៌មានមុនចែករំលែក។"
+    }
+  },
+  "learning-translation": {
+    "purpose": {
+      "en": "Prepare a lesson in two languages.",
+      "km": "រៀបចំមេរៀនជាពីរភាសា។"
+    },
+    "action": {
+      "en": "Use a short non-private practice sentence and compare the meaning of the translation.",
+      "km": "ប្រើប្រយោគសាកល្បងខ្លីដែលគ្មានព័ត៌មានឯកជន ហើយប្រៀបធៀបន័យនៃការបកប្រែ។"
+    }
+  },
+  "learning-live-quiz": {
+    "purpose": {
+      "en": "Ask a class questions and discuss answers.",
+      "km": "សួរសំណួរដល់សិស្ស ហើយពិភាក្សាចម្លើយ។"
+    },
+    "action": {
+      "en": "Prepare a question with a clear answer; check that the session works before inviting pupils.",
+      "km": "រៀបចំសំណួរដែលមានចម្លើយច្បាស់ ហើយពិនិត្យវគ្គសាកល្បងមុនអញ្ជើញសិស្ស។"
+    }
+  },
+  "learning-exchange": {
+    "purpose": {
+      "en": "Find or share reusable teaching materials.",
+      "km": "រក ឬចែករំលែកសម្ភារៈបង្រៀនដែលអាចប្រើឡើងវិញ។"
+    },
+    "action": {
+      "en": "Browse materials by topic and check permission before sharing your own resource.",
+      "km": "រកសម្ភារៈតាមប្រធានបទ និងពិនិត្យសិទ្ធិមុនចែករំលែក។"
+    }
+  },
+  "teacher-audio": {
+    "purpose": {
+      "en": "Turn written lesson text into spoken audio when the online service works.",
+      "km": "បម្លែងអត្ថបទមេរៀនទៅជាសំឡេងពេលសេវាអនឡាញដំណើរការ។"
+    },
+    "action": {
+      "en": "Enter one practice sentence, choose a voice and speed, then listen and check pronunciation.",
+      "km": "បញ្ចូលប្រយោគសាកល្បង ជ្រើសសំឡេងនិងល្បឿន រួចស្តាប់ពិនិត្យការបញ្ចេញសំឡេង។"
+    }
+  },
+  "computer-engineering": {
+    "purpose": {
+      "en": "Learn how computers make decisions using simple circuits and code.",
+      "km": "រៀនពីរបៀបកុំព្យូទ័រធ្វើការសម្រេចចិត្តតាមសៀគ្វី និងកូដ។"
+    },
+    "action": {
+      "en": "Try a logic gate; change one input and observe its output.",
+      "km": "សាកល្បងច្រកតក្ក ប្តូរធាតុចូលមួយ ហើយសង្កេតធាតុចេញ។"
+    }
+  },
+  "engine-lab": {
+    "purpose": {
+      "en": "See how a four-stroke engine works.",
+      "km": "មើលរបៀបម៉ាស៊ីនបួនវគ្គដំណើរការ។"
+    },
+    "action": {
+      "en": "Watch one full cycle and identify what moves at each stroke.",
+      "km": "មើលវដ្តពេញមួយ ហើយកំណត់អ្វីដែលផ្លាស់ទីក្នុងវគ្គនីមួយៗ។"
+    }
+  },
+  "school-connect-cambodia": {
+    "purpose": {
+      "en": "Explore school learning resources and the school-network project.",
+      "km": "ស្វែងរកធនធានសិក្សា និងគម្រោងបណ្តាញសាលារៀន។"
+    },
+    "action": {
+      "en": "On the separate site, look for a subject or school resource; check what is available now.",
+      "km": "នៅគេហទំព័រដាច់ដោយឡែក រកមុខវិជ្ជា ឬធនធានសាលា ហើយពិនិត្យអ្វីដែលអាចប្រើបាន។"
+    }
+  },
+  "anatomykh": {
+    "purpose": {
+      "en": "Learn the names and locations of body parts.",
+      "km": "រៀនឈ្មោះ និងទីតាំងផ្នែកនានានៃរាងកាយ។"
+    },
+    "action": {
+      "en": "On the linked site, locate a body part and describe where it is.",
+      "km": "នៅគេហទំព័រដែលភ្ជាប់ រកផ្នែកមួយនៃរាងកាយ ហើយពណ៌នាទីតាំង។"
+    }
+  },
+  "human-atlas": {
+    "purpose": {
+      "en": "Explore how body structures fit together in three dimensions.",
+      "km": "ស្វែងយល់របៀបផ្នែករាងកាយភ្ជាប់គ្នាជាបីវិមាត្រ។"
+    },
+    "action": {
+      "en": "If the model loads, inspect a body system from two angles.",
+      "km": "បើគំរូបង្ហាញ សង្កេតប្រព័ន្ធរាងកាយមួយពីមុំពីរ។"
+    }
+  },
+  "khmer-ear-anatomy": {
+    "purpose": {
+      "en": "Understand how the ear receives sound.",
+      "km": "យល់ពីរបៀបត្រចៀកទទួលសំឡេង។"
+    },
+    "action": {
+      "en": "Look for the outer, middle and inner ear in the linked learning resource.",
+      "km": "រកត្រចៀកខាងក្រៅ កណ្តាល និងខាងក្នុងក្នុងធនធានសិក្សា។"
+    }
+  },
+  "finlitkh": {
+    "purpose": {
+      "en": "Practise everyday money skills.",
+      "km": "ហាត់ជំនាញគ្រប់គ្រងប្រាក់ប្រចាំថ្ងៃ។"
+    },
+    "action": {
+      "en": "Look for an activity about saving, spending or budgeting and use imaginary amounts.",
+      "km": "រកសកម្មភាពស្តីពីសន្សំ ចំណាយ ឬថវិកា ដោយប្រើចំនួនប្រាក់ស្រមៃ។"
+    }
+  },
+  "khmer-vocation": {
+    "purpose": {
+      "en": "Practise English words used at work.",
+      "km": "ហាត់ពាក្យអង់គ្លេសដែលប្រើនៅកន្លែងធ្វើការ។"
+    },
+    "action": {
+      "en": "Choose a work-related conversation and practise both roles with a partner.",
+      "km": "ជ្រើសសន្ទនាទាក់ទងការងារ ហើយហាត់តួនាទីទាំងពីរជាមួយដៃគូ។"
+    }
+  },
+  "khmer-english-exam": {
+    "purpose": {
+      "en": "Prepare for English exam questions.",
+      "km": "ត្រៀមឆ្លើយសំណួរប្រឡងអង់គ្លេស។"
+    },
+    "action": {
+      "en": "Try one sample question before reading any answer or explanation.",
+      "km": "សាកល្បងសំណួរគំរូមួយ មុនអានចម្លើយ ឬការពន្យល់។"
+    }
+  },
+  "chhouk-baby": {
+    "purpose": {
+      "en": "Read educational information about pregnancy and child care.",
+      "km": "អានព័ត៌មានអប់រំអំពីការមានផ្ទៃពោះ និងថែទាំកុមារ។"
+    },
+    "action": {
+      "en": "Choose a topic on the linked site; write a question to discuss with a qualified health worker.",
+      "km": "ជ្រើសប្រធានបទ ហើយសរសេរសំណួរដើម្បីពិភាក្សាជាមួយបុគ្គលិកសុខាភិបាលជំនាញ។"
+    }
+  },
+  "world-game": {
+    "purpose": {
+      "en": "Explore choices about sharing resources and energy.",
+      "km": "ស្វែងយល់ជម្រើសនៃការចែករំលែកធនធាន និងថាមពល។"
+    },
+    "action": {
+      "en": "If the simulation opens, choose a resource problem and compare two possible plans.",
+      "km": "បើកម្មវិធីបើកបាន ជ្រើសបញ្ហាធនធានមួយ ហើយប្រៀបធៀបផែនការពីរ។"
+    }
+  },
+  "fast-and-faster": {
+    "purpose": {
+      "en": "Practise typing more accurately and quickly.",
+      "km": "ហាត់វាយអក្សរឱ្យត្រឹមត្រូវ និងលឿន។"
+    },
+    "action": {
+      "en": "Try a short typing exercise, concentrating on accuracy before speed.",
+      "km": "សាកល្បងលំហាត់វាយអក្សរខ្លី ដោយផ្តោតលើភាពត្រឹមត្រូវមុនល្បឿន។"
+    }
+  },
+  "khmer-history-guide": {
+    "purpose": {
+      "en": "Explore Cambodian historical events and places.",
+      "km": "ស្វែងយល់ព្រឹត្តិការណ៍ និងទីកន្លែងប្រវត្តិសាស្ត្រកម្ពុជា។"
+    },
+    "action": {
+      "en": "Choose an event and identify when and where it happened; compare with a trusted source.",
+      "km": "ជ្រើសព្រឹត្តិការណ៍ កំណត់ពេលវេលា និងទីកន្លែង ហើយប្រៀបធៀបនឹងប្រភពគួរឱ្យទុកចិត្ត។"
+    }
+  },
+  "war-is-dumb": {
+    "purpose": {
+      "en": "Think about peaceful ways to solve disagreements.",
+      "km": "គិតពីវិធីដោះស្រាយការខ្វែងគំនិតដោយសន្តិវិធី។"
+    },
+    "action": {
+      "en": "Read one idea about cooperation and discuss how it could apply in a classroom.",
+      "km": "អានគំនិតមួយអំពីកិច្ចសហការ ហើយពិភាក្សារបៀបអនុវត្តនៅថ្នាក់រៀន។"
+    }
+  },
+  "khmercancer": {
+    "purpose": {
+      "en": "Find educational information about cancer.",
+      "km": "រកព័ត៌មានអប់រំអំពីជំងឺមហារីក។"
+    },
+    "action": {
+      "en": "Read one topic, note its source, and ask a health professional about personal concerns.",
+      "km": "អានប្រធានបទមួយ កត់ត្រាប្រភព និងសួរអ្នកជំនាញសុខាភិបាលអំពីកង្វល់ផ្ទាល់ខ្លួន។"
+    }
+  },
+  "khmer-lab-tech": {
+    "purpose": {
+      "en": "Identify computer hardware and electronic parts.",
+      "km": "ស្គាល់គ្រឿងរឹងកុំព្យូទ័រ និងគ្រឿងអេឡិចត្រូនិក។"
+    },
+    "action": {
+      "en": "Choose a component and explain its job without opening a powered device.",
+      "km": "ជ្រើសគ្រឿងបន្លាស់មួយ ហើយពន្យល់មុខងារដោយមិនបើកឧបករណ៍ដែលមានភ្លើង។"
+    }
+  },
+  "srey-enterprise": {
+    "purpose": {
+      "en": "Explore STEM, business and digital skills for girls and young women.",
+      "km": "ស្វែងយល់ជំនាញស្ទែម អាជីវកម្ម និងឌីជីថលសម្រាប់ក្មេងស្រីនិងយុវនារី។"
+    },
+    "action": {
+      "en": "Choose a skill or project idea and list the first thing needed to try it.",
+      "km": "ជ្រើសជំនាញ ឬគំនិតគម្រោង ហើយរាយអ្វីដែលត្រូវការដំបូង។"
+    }
+  },
+  "teacher-toolkit": {
+    "purpose": {
+      "en": "Prepare lessons, worksheets and questions for class.",
+      "km": "រៀបចំមេរៀន សន្លឹកកិច្ចការ និងសំណួរសម្រាប់ថ្នាក់។"
+    },
+    "action": {
+      "en": "Choose a document type, add a learning goal and review the draft before printing.",
+      "km": "ជ្រើសប្រភេទឯកសារ បញ្ចូលគោលដៅសិក្សា ហើយពិនិត្យសេចក្តីព្រាងមុនបោះពុម្ព។"
+    }
+  },
+  "ministries": {
+    "purpose": {
+      "en": "Find which ministry handles a type of public service.",
+      "km": "រកក្រសួងដែលទទួលបន្ទុកសេវាសាធារណៈមួយ។"
+    },
+    "action": {
+      "en": "Choose the topic closest to your need, then check the linked official information.",
+      "km": "ជ្រើសប្រធានបទដែលត្រូវនឹងតម្រូវការ រួចពិនិត្យព័ត៌មានផ្លូវការដែលភ្ជាប់។"
+    }
+  },
+  "posts-and-telecommunications": {
+    "purpose": {
+      "en": "Find information about postal and communication services.",
+      "km": "រកព័ត៌មានអំពីសេវាប្រៃសណីយ៍ និងទូរគមនាគមន៍។"
+    },
+    "action": {
+      "en": "Identify your service question and compare the guide with the provider's current instructions.",
+      "km": "កំណត់សំណួរអំពីសេវា ហើយប្រៀបធៀបមគ្គុទ្ទេសក៍នឹងការណែនាំបច្ចុប្បន្នរបស់អ្នកផ្តល់សេវា។"
+    }
+  },
+  "interior": {
+    "purpose": {
+      "en": "Find starting information for local administration services.",
+      "km": "រកព័ត៌មានដំបូងអំពីសេវារដ្ឋបាលមូលដ្ឋាន។"
+    },
+    "action": {
+      "en": "Choose a service and make a list of questions to confirm with the relevant office.",
+      "km": "ជ្រើសសេវាមួយ ហើយរាយសំណួរដើម្បីបញ្ជាក់ជាមួយការិយាល័យពាក់ព័ន្ធ។"
+    }
+  },
+  "inspection": {
+    "purpose": {
+      "en": "Learn where to ask questions or report service problems.",
+      "km": "ស្វែងយល់កន្លែងសួរសំណួរ ឬរាយការណ៍បញ្ហាសេវា។"
+    },
+    "action": {
+      "en": "Read the relevant reporting guidance; verify the official channel before sharing sensitive information.",
+      "km": "អានការណែនាំ ហើយបញ្ជាក់បណ្តាញផ្លូវការមុនផ្តល់ព័ត៌មានរសើប។"
+    }
+  },
+  "international-services": {
+    "purpose": {
+      "en": "Find information for services involving other countries.",
+      "km": "រកព័ត៌មានសេវាដែលពាក់ព័ន្ធនឹងប្រទេសផ្សេង។"
+    },
+    "action": {
+      "en": "Choose the relevant travel or international topic and confirm requirements with its official provider.",
+      "km": "ជ្រើសប្រធានបទធ្វើដំណើរ ឬអន្តរជាតិ ហើយបញ្ជាក់លក្ខខណ្ឌជាមួយអ្នកផ្តល់សេវាផ្លូវការ។"
+    }
+  },
+  "community-safety": {
+    "purpose": {
+      "en": "Know where to look for community safety information.",
+      "km": "ដឹងកន្លែងរកព័ត៌មានសុវត្ថិភាពសហគមន៍។"
+    },
+    "action": {
+      "en": "Find the relevant safety topic and check current official guidance.",
+      "km": "រកប្រធានបទសុវត្ថិភាពពាក់ព័ន្ធ ហើយពិនិត្យការណែនាំផ្លូវការបច្ចុប្បន្ន។"
+    }
+  },
+  "government-services": {
+    "purpose": {
+      "en": "Find information about a government service before visiting an office.",
+      "km": "រកព័ត៌មានសេវារដ្ឋមុនទៅការិយាល័យ។"
+    },
+    "action": {
+      "en": "Search for a service; confirm the office, required documents and current fees directly.",
+      "km": "ស្វែងរកសេវា បញ្ជាក់ការិយាល័យ ឯកសារត្រូវការ និងកម្រៃបច្ចុប្បន្នដោយផ្ទាល់។"
+    }
+  },
+  "social-support": {
+    "purpose": {
+      "en": "Find places to ask about community support.",
+      "km": "រកកន្លែងសួរអំពីជំនួយសហគមន៍។"
+    },
+    "action": {
+      "en": "Choose a type of support and verify the organisation and its current eligibility information.",
+      "km": "ជ្រើសប្រភេទជំនួយ ហើយបញ្ជាក់អង្គការ និងព័ត៌មានលក្ខខណ្ឌបច្ចុប្បន្ន។"
+    }
+  },
+  "typing-garden": {
+    "purpose": {
+      "en": "Learn where English letters are on a keyboard.",
+      "km": "រៀនទីតាំងអក្សរអង់គ្លេសលើក្តារចុច។"
+    },
+    "action": {
+      "en": "Choose a short exercise and type slowly without looking away from the displayed letters.",
+      "km": "ជ្រើសលំហាត់ខ្លី ហើយវាយយឺតៗតាមអក្សរដែលបង្ហាញ។"
+    }
+  },
+  "learning-labs": {
+    "purpose": {
+      "en": "Learn science and maths by changing things and observing results.",
+      "km": "រៀនវិទ្យាសាស្ត្រ និងគណិតវិទ្យាដោយប្តូរអថេរ និងសង្កេតលទ្ធផល។"
+    },
+    "action": {
+      "en": "Choose a lab; predict what will happen, then change one control.",
+      "km": "ជ្រើសមន្ទីរពិសោធន៍ ទស្សន៍ទាយលទ្ធផល រួចប្តូរឧបករណ៍បញ្ជាមួយ។"
+    }
+  },
+  "eye-optics": {
+    "purpose": {
+      "en": "See how light travels through a model eye.",
+      "km": "មើលរបៀបពន្លឺឆ្លងកាត់គំរូភ្នែក។"
+    },
+    "action": {
+      "en": "Change a setting in the optics model and compare the path of light.",
+      "km": "ប្តូរការកំណត់មួយក្នុងគំរូអុបទិច ហើយប្រៀបធៀបផ្លូវពន្លឺ។"
+    }
+  },
+  "virtual-microscope": {
+    "purpose": {
+      "en": "Study teaching images of tiny structures.",
+      "km": "សិក្សារូបភាពបង្រៀននៃរចនាសម្ព័ន្ធតូចៗ។"
+    },
+    "action": {
+      "en": "Choose a specimen image, zoom in and record what you notice; zoom is not optical measurement.",
+      "km": "ជ្រើសរូបសំណាក ពង្រីក និងកត់ត្រាអ្វីដែលសង្កេតឃើញ។ ការពង្រីកមិនមែនជារង្វាស់អុបទិចទេ។"
+    }
+  },
+  "brain-scan-explorer": {
+    "purpose": {
+      "en": "Study a reference image of the brain, not diagnose illness.",
+      "km": "សិក្សារូបភាពយោងខួរក្បាល មិនមែនធ្វើរោគវិនិច្ឆ័យទេ។"
+    },
+    "action": {
+      "en": "Explore the educational reference scan and describe a visible structure.",
+      "km": "ស្វែងយល់រូបស្កេនសម្រាប់ការសិក្សា ហើយពណ៌នារចនាសម្ព័ន្ធដែលមើលឃើញ។"
+    }
+  },
+  "body-works": {
+    "purpose": {
+      "en": "Learn what different organs do.",
+      "km": "រៀនពីមុខងារសរីរាង្គនីមួយៗ។"
+    },
+    "action": {
+      "en": "Select a body system and follow its illustrated explanation.",
+      "km": "ជ្រើសប្រព័ន្ធរាងកាយមួយ ហើយអានការពន្យល់ជាមួយរូបភាព។"
+    }
+  },
+  "phet-math": {
+    "purpose": {
+      "en": "Explore mathematical relationships with interactive simulations.",
+      "km": "ស្វែងយល់ទំនាក់ទំនងគណិតវិទ្យាតាមការពិសោធន៍អន្តរកម្ម។"
+    },
+    "action": {
+      "en": "Choose a listed simulation, check its language and change one value.",
+      "km": "ជ្រើសកម្មវិធីពិសោធន៍ក្នុងបញ្ជី ពិនិត្យភាសា ហើយប្តូរតម្លៃមួយ។"
+    }
+  },
+  "codap-evidence-lab": {
+    "purpose": {
+      "en": "Use data to compare patterns and make evidence-based statements.",
+      "km": "ប្រើទិន្នន័យប្រៀបធៀបលំនាំ និងពន្យល់ដោយភស្តុតាង។"
+    },
+    "action": {
+      "en": "Open the practice dataset, compare two columns or graph variables; the sample is synthetic.",
+      "km": "បើកទិន្នន័យសាកល្បង ប្រៀបធៀបជួរឈរពីរ ឬអថេរក្រាប។ គំរូនេះជាទិន្នន័យសិប្បនិម្មិត។"
+    }
+  },
+  "vocabulary-review": {
+    "purpose": {
+      "en": "Remember new words with repeated practice.",
+      "km": "ចងចាំពាក្យថ្មីតាមការហាត់ឡើងវិញ។"
+    },
+    "action": {
+      "en": "Read a word, guess its meaning before revealing the answer and repeat difficult words.",
+      "km": "អានពាក្យ ទាយន័យមុនបង្ហាញចម្លើយ ហើយហាត់ពាក្យពិបាកម្តងទៀត។"
+    }
+  },
+  "science-measurement": {
+    "purpose": {
+      "en": "Practise measuring and converting scientific units.",
+      "km": "ហាត់វាស់ និងបម្លែងឯកតាវិទ្យាសាស្ត្រ។"
+    },
+    "action": {
+      "en": "Choose a measurement exercise and check that the number and unit both make sense.",
+      "km": "ជ្រើសលំហាត់រង្វាស់ ហើយពិនិត្យថាចំនួន និងឯកតាសមហេតុផល។"
+    }
+  },
+  "classroom-tools": {
+    "purpose": {
+      "en": "Manage activity time and arrange class groups.",
+      "km": "គ្រប់គ្រងពេលសកម្មភាព និងបែងក្រុមសិស្ស។"
+    },
+    "action": {
+      "en": "Set a practice duration or a group size; check the result before class begins.",
+      "km": "កំណត់រយៈពេល ឬទំហំក្រុមសាកល្បង ហើយពិនិត្យមុនចាប់ផ្តើមថ្នាក់។"
+    }
+  },
+  "spreadsheet-practice": {
+    "purpose": {
+      "en": "Organise numbers into rows and columns.",
+      "km": "រៀបចំចំនួនជាជួរដេក និងជួរឈរ។"
+    },
+    "action": {
+      "en": "Enter a few sample numbers and check a calculation or table result.",
+      "km": "បញ្ចូលចំនួនគំរូពីរបី ហើយពិនិត្យការគណនា ឬលទ្ធផលតារាង។"
+    }
+  },
+  "hygiene-learning": {
+    "purpose": {
+      "en": "Learn everyday habits that support cleanliness.",
+      "km": "រៀនទម្លាប់ប្រចាំថ្ងៃដែលជួយរក្សាអនាម័យ។"
+    },
+    "action": {
+      "en": "Choose a habit and explain when and why it is useful.",
+      "km": "ជ្រើសទម្លាប់មួយ ហើយពន្យល់ពេលណា និងហេតុអ្វីវាមានប្រយោជន៍។"
+    }
+  },
+  "cambodia-geography": {
+    "purpose": {
+      "en": "Explore Cambodian places and geographical features.",
+      "km": "ស្វែងយល់ទីកន្លែង និងលក្ខណៈភូមិសាស្ត្រកម្ពុជា។"
+    },
+    "action": {
+      "en": "Locate a province or river on the map and describe its position relative to another place.",
+      "km": "រកខេត្ត ឬទន្លេមួយលើផែនទី ហើយពណ៌នាទីតាំងធៀបនឹងកន្លែងផ្សេង។"
+    }
+  },
+  "document-scanner": {
+    "purpose": {
+      "en": "Create a digital copy of a paper document.",
+      "km": "បង្កើតច្បាប់ចម្លងឌីជីថលនៃឯកសារក្រដាស។"
+    },
+    "action": {
+      "en": "Use a practice sheet, capture it in good light and check that all text is readable.",
+      "km": "ប្រើក្រដាសសាកល្បង ថតក្នុងពន្លឺល្អ ហើយពិនិត្យថាអក្សរអានបានទាំងអស់។"
+    }
+  },
+  "pdf-tools": {
+    "purpose": {
+      "en": "Arrange pages in a PDF document.",
+      "km": "រៀបចំទំព័រក្នុងឯកសារ PDF។"
+    },
+    "action": {
+      "en": "Choose a practice PDF and review the page order before saving a new copy.",
+      "km": "ជ្រើស PDF សាកល្បង ហើយពិនិត្យលំដាប់ទំព័រមុនរក្សាទុកច្បាប់ថ្មី។"
+    }
+  },
+  "image-compressor": {
+    "purpose": {
+      "en": "Make a picture file smaller for easier sharing.",
+      "km": "ធ្វើឯកសាររូបភាពឱ្យតូចដើម្បីងាយចែករំលែក។"
+    },
+    "action": {
+      "en": "Choose a non-private photo, try compression, and compare clarity and file size.",
+      "km": "ជ្រើសរូបភាពមិនឯកជន សាកបង្រួម ហើយប្រៀបធៀបភាពច្បាស់ និងទំហំឯកសារ។"
+    }
+  },
+  "khmer-keyboard": {
+    "purpose": {
+      "en": "Type Khmer text even without a Khmer physical keyboard.",
+      "km": "វាយអត្ថបទខ្មែរទោះគ្មានក្តារចុចខ្មែរផ្ទាល់។"
+    },
+    "action": {
+      "en": "Use the on-screen keys to type a short Khmer word, then check its spelling.",
+      "km": "ប្រើគ្រាប់ចុចលើអេក្រង់វាយពាក្យខ្មែរខ្លី ហើយពិនិត្យអក្ខរាវិរុទ្ធ។"
+    }
+  },
+  "qr-reader": {
+    "purpose": {
+      "en": "Read information stored in a QR code.",
+      "km": "អានព័ត៌មានដែលរក្សាទុកក្នុងកូដ QR។"
+    },
+    "action": {
+      "en": "Scan a familiar practice code and inspect the result before opening a link.",
+      "km": "ស្កេនកូដសាកល្បងដែលស្គាល់ ហើយពិនិត្យលទ្ធផលមុនបើកតំណ។"
+    }
+  },
+  "khmer-calendar": {
+    "purpose": {
+      "en": "Explore dates in the Khmer lunar calendar.",
+      "km": "ស្វែងយល់កាលបរិច្ឆេទតាមប្រតិទិនចន្ទគតិខ្មែរ។"
+    },
+    "action": {
+      "en": "Choose a date and compare the displayed calendar information with a trusted calendar.",
+      "km": "ជ្រើសកាលបរិច្ឆេទ ហើយប្រៀបធៀបព័ត៌មាននឹងប្រតិទិនគួរឱ្យទុកចិត្ត។"
+    }
+  },
+  "life-market": {
+    "purpose": {
+      "en": "Calculate the change due when buying things.",
+      "km": "គណនាប្រាក់អាប់ពេលទិញទំនិញ។"
+    },
+    "action": {
+      "en": "Enter a price, quantity and payment amount using imaginary money.",
+      "km": "បញ្ចូលតម្លៃ បរិមាណ និងប្រាក់បង់ដោយប្រើប្រាក់ស្រមៃ។"
+    }
+  },
+  "life-cv": {
+    "purpose": {
+      "en": "Draft a clear introduction for a job application.",
+      "km": "រៀបចំសេចក្តីណែនាំខ្លួនសម្រាប់ដាក់ពាក្យការងារ។"
+    },
+    "action": {
+      "en": "Use fictional details to practise recording skills, education and experience.",
+      "km": "ប្រើព័ត៌មានស្រមៃដើម្បីហាត់កត់ជំនាញ ការសិក្សា និងបទពិសោធន៍។"
+    }
+  },
+  "life-budget": {
+    "purpose": {
+      "en": "See where household money goes.",
+      "km": "មើលប្រាក់គ្រួសារចំណាយទៅលើអ្វី។"
+    },
+    "action": {
+      "en": "Enter sample income and several expenses; compare the remaining amount.",
+      "km": "បញ្ចូលចំណូលគំរូ និងចំណាយមួយចំនួន រួចប្រៀបធៀបប្រាក់នៅសល់។"
+    }
+  },
+  "life-scam": {
+    "purpose": {
+      "en": "Practise recognising suspicious messages.",
+      "km": "ហាត់សម្គាល់សារគួរឱ្យសង្ស័យ។"
+    },
+    "action": {
+      "en": "Read a sample message and look for pressure, requests for codes or unknown links.",
+      "km": "អានសារគំរូ ហើយរកការបង្ខំឱ្យប្រញាប់ ការសុំកូដ ឬតំណមិនស្គាល់។"
+    }
+  },
+  "life-repair": {
+    "purpose": {
+      "en": "Fix common problems displaying Khmer text.",
+      "km": "កែបញ្ហាដែលជួបញឹកញាប់ក្នុងការបង្ហាញអត្ថបទខ្មែរ។"
+    },
+    "action": {
+      "en": "Paste a non-private sample and compare the corrected text with the original.",
+      "km": "បញ្ចូលអត្ថបទគំរូមិនឯកជន ហើយប្រៀបធៀបអត្ថបទកែជាមួយអត្ថបទដើម។"
+    }
+  },
+  "life-math": {
+    "purpose": {
+      "en": "Practise simple arithmetic for daily life.",
+      "km": "ហាត់គណិតវិទ្យាសាមញ្ញសម្រាប់ជីវិតប្រចាំថ្ងៃ។"
+    },
+    "action": {
+      "en": "Choose an operation and work out a small example before checking.",
+      "km": "ជ្រើសប្រមាណវិធី ហើយគណនាគំរូតូចមុនផ្ទៀងផ្ទាត់។"
+    }
+  },
+  "life-farm": {
+    "purpose": {
+      "en": "Keep track of rice field activities.",
+      "km": "កត់ត្រាសកម្មភាពនៅស្រែស្រូវ។"
+    },
+    "action": {
+      "en": "Enter an imaginary field and one dated activity to practise record keeping.",
+      "km": "បញ្ចូលស្រែស្រមៃ និងសកម្មភាពមួយមានកាលបរិច្ឆេទដើម្បីហាត់កត់ត្រា។"
+    }
+  },
+  "life-land": {
+    "purpose": {
+      "en": "Estimate the area of a plot of land.",
+      "km": "ប៉ាន់ប្រមាណផ្ទៃដីមួយកន្លែង។"
+    },
+    "action": {
+      "en": "Use sample length and width measurements and check the units.",
+      "km": "ប្រើរង្វាស់បណ្តោយ និងទទឹងគំរូ ហើយពិនិត្យឯកតា។"
+    }
+  },
+  "life-costs": {
+    "purpose": {
+      "en": "Track spending on a farm activity.",
+      "km": "កត់ត្រាចំណាយលើសកម្មភាពកសិកម្ម។"
+    },
+    "action": {
+      "en": "Enter sample spending on seeds, labour and transport; compare the total.",
+      "km": "បញ្ចូលចំណាយគំរូលើពូជ កម្លាំងពលកម្ម និងដឹកជញ្ជូន ហើយប្រៀបធៀបសរុប។"
+    }
+  },
+  "life-harvest": {
+    "purpose": {
+      "en": "Estimate harvest quantities and plan what to do with them.",
+      "km": "ប៉ាន់ប្រមាណបរិមាណផលប្រមូល និងរៀបចំផែនការប្រើប្រាស់។"
+    },
+    "action": {
+      "en": "Enter a fictional harvest estimate and change one assumption.",
+      "km": "បញ្ចូលការប៉ាន់ប្រមាណផលស្រមៃ ហើយប្តូរការសន្មតមួយ។"
+    }
+  },
+  "life-reading": {
+    "purpose": {
+      "en": "Read a short passage together with a child.",
+      "km": "អានអត្ថបទខ្លីជាមួយកុមារ។"
+    },
+    "action": {
+      "en": "Choose a passage, read it together, then ask the child what happened.",
+      "km": "ជ្រើសអត្ថបទ អានជាមួយគ្នា រួចសួរកុមារថាមានអ្វីកើតឡើង។"
+    }
+  },
+  "life-clinic": {
+    "purpose": {
+      "en": "Prepare questions and information before a clinic visit.",
+      "km": "រៀបចំសំណួរ និងព័ត៌មានមុនទៅមណ្ឌលសុខភាព។"
+    },
+    "action": {
+      "en": "With fictional details, practise making a list of questions to ask a health worker.",
+      "km": "ប្រើព័ត៌មានស្រមៃ ហាត់ធ្វើបញ្ជីសំណួរសម្រាប់សួរបុគ្គលិកសុខាភិបាល។"
+    }
+  },
+  "life-class": {
+    "purpose": {
+      "en": "Plan and organise classroom activities.",
+      "km": "រៀបចំផែនការ និងសកម្មភាពថ្នាក់រៀន។"
+    },
+    "action": {
+      "en": "Enter a sample class activity and the time it needs.",
+      "km": "បញ្ចូលសកម្មភាពថ្នាក់គំរូ និងពេលវេលាដែលត្រូវការ។"
+    }
+  },
+  "life-family": {
+    "purpose": {
+      "en": "Find short activities for adults and children to do together.",
+      "km": "រកសកម្មភាពខ្លីសម្រាប់មនុស្សពេញវ័យ និងកុមារធ្វើជាមួយគ្នា។"
+    },
+    "action": {
+      "en": "Choose one family activity and collect the materials it needs.",
+      "km": "ជ្រើសសកម្មភាពគ្រួសារមួយ ហើយប្រមូលសម្ភារៈដែលត្រូវការ។"
+    }
+  },
+  "life-rice": {
+    "purpose": {
+      "en": "Explore learning activities about rice and healthy habits.",
+      "km": "ស្វែងយល់សកម្មភាពសិក្សាអំពីអង្ករ និងទម្លាប់ល្អ។"
+    },
+    "action": {
+      "en": "Read one learning card and discuss it with a family member.",
+      "km": "អានបណ្ណសិក្សាមួយ ហើយពិភាក្សាជាមួយសមាជិកគ្រួសារ។"
+    }
+  },
+  "life-weather": {
+    "purpose": {
+      "en": "Find weather information from the linked provider.",
+      "km": "រកព័ត៌មានអាកាសធាតុពីអ្នកផ្តល់សេវាដែលភ្ជាប់។"
+    },
+    "action": {
+      "en": "Open the weather source and check location and update time before relying on it.",
+      "km": "បើកប្រភពអាកាសធាតុ ហើយពិនិត្យទីតាំង និងពេលធ្វើបច្ចុប្បន្នភាពមុនប្រើ។"
+    }
+  },
+  "life-alerts": {
+    "purpose": {
+      "en": "Find information about public warning messages.",
+      "km": "រកព័ត៌មានអំពីសារព្រមានសាធារណៈ។"
+    },
+    "action": {
+      "en": "Read the provider's instructions and verify availability and current warnings.",
+      "km": "អានការណែនាំរបស់អ្នកផ្តល់សេវា ហើយបញ្ជាក់ភាពអាចប្រើបាន និងការព្រមានបច្ចុប្បន្ន។"
+    }
+  },
+  "life-dictionary": {
+    "purpose": {
+      "en": "Look up the meaning of Khmer words.",
+      "km": "រកន័យពាក្យខ្មែរ។"
+    },
+    "action": {
+      "en": "Open the linked dictionary resource and look up one unfamiliar word.",
+      "km": "បើកធនធានវចនានុក្រមដែលភ្ជាប់ ហើយរកពាក្យមួយដែលមិនស្គាល់។"
+    }
+  },
+  "life-books": {
+    "purpose": {
+      "en": "Find children's books to read together.",
+      "km": "រកសៀវភៅកុមារដើម្បីអានជាមួយគ្នា។"
+    },
+    "action": {
+      "en": "Open the reading provider and choose a book suitable for the child's reading level.",
+      "km": "បើកអ្នកផ្តល់សៀវភៅ ហើយជ្រើសសៀវភៅសមនឹងកម្រិតអានរបស់កុមារ។"
+    }
+  },
+  "life-plp": {
+    "purpose": {
+      "en": "Find resources for primary school learning.",
+      "km": "រកធនធានសិក្សាសម្រាប់បឋមសិក្សា។"
+    },
+    "action": {
+      "en": "Open the linked platform and look for the relevant school grade and subject.",
+      "km": "បើកវេទិកាដែលភ្ជាប់ ហើយរកថ្នាក់ និងមុខវិជ្ជាពាក់ព័ន្ធ។"
+    }
+  },
+  "life-sisters": {
+    "purpose": {
+      "en": "Find opportunities to learn coding and technology.",
+      "km": "រកឱកាសរៀនសរសេរកូដ និងបច្ចេកវិទ្យា។"
+    },
+    "action": {
+      "en": "Read about one programme and confirm its current participation requirements.",
+      "km": "អានអំពីកម្មវិធីមួយ ហើយបញ្ជាក់លក្ខខណ្ឌចូលរួមបច្ចុប្បន្ន។"
+    }
+  },
+  "life-skills": {
+    "purpose": {
+      "en": "Find information about training and vocational skills.",
+      "km": "រកព័ត៌មានអំពីការបណ្តុះបណ្តាល និងជំនាញវិជ្ជាជីវៈ។"
+    },
+    "action": {
+      "en": "Choose a skill area and check the provider's current course details.",
+      "km": "ជ្រើសជំនាញមួយ ហើយពិនិត្យព័ត៌មានវគ្គសិក្សាបច្ចុប្បន្នរបស់អ្នកផ្តល់។"
+    }
+  },
+  "life-jobs": {
+    "purpose": {
+      "en": "Look for job opportunities from the linked agency.",
+      "km": "រកឱកាសការងារពីទីភ្នាក់ងារដែលភ្ជាប់។"
+    },
+    "action": {
+      "en": "Search with a sample job title and check the date and employer before applying.",
+      "km": "ស្វែងរកតាមឈ្មោះការងារគំរូ ហើយពិនិត្យកាលបរិច្ឆេទ និងនិយោជកមុនដាក់ពាក្យ។"
+    }
+  },
+  "life-parenting": {
+    "purpose": {
+      "en": "Find ideas for supporting children's learning and wellbeing.",
+      "km": "រកគំនិតជួយការសិក្សា និងសុខុមាលភាពកុមារ។"
+    },
+    "action": {
+      "en": "Choose an age-appropriate topic and discuss one idea with a caregiver.",
+      "km": "ជ្រើសប្រធានបទសមនឹងអាយុ ហើយពិភាក្សាគំនិតមួយជាមួយអ្នកថែទាំ។"
+    }
+  },
+  "life-nssf": {
+    "purpose": {
+      "en": "Find information about social security membership services.",
+      "km": "រកព័ត៌មានអំពីសេវាសមាជិក ប.ស.ស.។"
+    },
+    "action": {
+      "en": "Open official guidance and confirm current requirements before providing personal details.",
+      "km": "បើកការណែនាំផ្លូវការ ហើយបញ្ជាក់លក្ខខណ្ឌបច្ចុប្បន្នមុនផ្តល់ព័ត៌មានផ្ទាល់ខ្លួន។"
+    }
+  },
+  "life-bus": {
+    "purpose": {
+      "en": "Find information for planning a city bus journey.",
+      "km": "រកព័ត៌មានសម្រាប់រៀបចំដំណើររថយន្តក្រុង។"
+    },
+    "action": {
+      "en": "Look up a starting point and destination; confirm current route and timetable.",
+      "km": "រកចំណុចចេញដំណើរ និងគោលដៅ ហើយបញ្ជាក់ខ្សែផ្លូវ និងកាលវិភាគបច្ចុប្បន្ន។"
+    }
+  },
+  "life-maps": {
+    "purpose": {
+      "en": "Find a map application for travelling and downloaded maps.",
+      "km": "រកកម្មវិធីផែនទីសម្រាប់ធ្វើដំណើរ និងផែនទីទាញយក។"
+    },
+    "action": {
+      "en": "Open the provider's instructions and check whether your area is available to download.",
+      "km": "បើកការណែនាំអ្នកផ្តល់ ហើយពិនិត្យថាតំបន់របស់អ្នកអាចទាញយកបានឬទេ។"
+    }
+  },
+  "life-camcert": {
+    "purpose": {
+      "en": "Find guidance about suspicious links and online messages.",
+      "km": "រកការណែនាំអំពីតំណ និងសារអនឡាញគួរឱ្យសង្ស័យ។"
+    },
+    "action": {
+      "en": "Find an official example of phishing and compare it with a fictional message.",
+      "km": "រកឧទាហរណ៍ផ្លូវការនៃការបោកបញ្ឆោត ហើយប្រៀបធៀបជាមួយសារស្រមៃ។"
+    }
+  },
+  "life-money": {
+    "purpose": {
+      "en": "Learn basic money concepts from the linked resource.",
+      "km": "រៀនគោលគំនិតមូលដ្ឋានអំពីប្រាក់ពីធនធានដែលភ្ជាប់។"
+    },
+    "action": {
+      "en": "Pick a savings or spending topic and explain the idea using imaginary prices.",
+      "km": "ជ្រើសប្រធានបទសន្សំ ឬចំណាយ ហើយពន្យល់ដោយប្រើតម្លៃស្រមៃ។"
+    }
+  },
+  "life-cpd": {
+    "purpose": {
+      "en": "Find learning resources for teachers' professional development.",
+      "km": "រកធនធានសិក្សាសម្រាប់អភិវឌ្ឍវិជ្ជាជីវៈគ្រូ។"
+    },
+    "action": {
+      "en": "Choose a topic for your next lesson and check the linked provider's current materials.",
+      "km": "ជ្រើសប្រធានបទសម្រាប់មេរៀនបន្ទាប់ ហើយពិនិត្យសម្ភារៈបច្ចុប្បន្ន។"
+    }
+  },
+  "life-loan": {
+    "purpose": {
+      "en": "Explore how estimated loan repayments change.",
+      "km": "ស្វែងយល់របៀបការប៉ាន់ប្រមាណប្រាក់សងកម្ចីប្រែប្រួល។"
+    },
+    "action": {
+      "en": "Enter fictional loan details and compare repayment estimates; not an offer or advice.",
+      "km": "បញ្ចូលព័ត៌មានកម្ចីស្រមៃ ហើយប្រៀបធៀបប្រាក់សងប៉ាន់ស្មាន។ មិនមែនជាសំណើ ឬដំបូន្មានហិរញ្ញវត្ថុទេ។"
+    }
+  },
+  "life-salary": {
+    "purpose": {
+      "en": "Estimate earnings for hours worked.",
+      "km": "ប៉ាន់ប្រមាណប្រាក់ចំណូលតាមម៉ោងធ្វើការ។"
+    },
+    "action": {
+      "en": "Use sample hours and pay rates; confirm real payroll rules with the employer.",
+      "km": "ប្រើម៉ោង និងអត្រាប្រាក់គំរូ ហើយបញ្ជាក់លក្ខខណ្ឌប្រាក់ឈ្នួលពិតជាមួយនិយោជក។"
+    }
+  },
+  "life-split": {
+    "purpose": {
+      "en": "Divide a shared bill into portions.",
+      "km": "ចែកវិក្កយបត្ររួមជាចំណែក។"
+    },
+    "action": {
+      "en": "Enter an imaginary bill and number of people to compare shares.",
+      "km": "បញ្ចូលវិក្កយបត្រស្រមៃ និងចំនួនមនុស្ស ដើម្បីប្រៀបធៀបចំណែក។"
+    }
+  },
+  "life-goal": {
+    "purpose": {
+      "en": "Plan how much to save for a future purchase.",
+      "km": "រៀបចំផែនការសន្សំសម្រាប់ទិញរបស់នាពេលក្រោយ។"
+    },
+    "action": {
+      "en": "Enter an imaginary savings goal and compare different saving amounts.",
+      "km": "បញ្ចូលគោលដៅសន្សំស្រមៃ ហើយប្រៀបធៀបចំនួនសន្សំផ្សេងៗ។"
+    }
+  },
+  "life-send": {
+    "purpose": {
+      "en": "Compare estimated costs of sending money.",
+      "km": "ប្រៀបធៀបការប៉ាន់ប្រមាណថ្លៃផ្ញើប្រាក់។"
+    },
+    "action": {
+      "en": "Compare sample fees and exchange rates; no real transfer is made.",
+      "km": "ប្រៀបធៀបកម្រៃ និងអត្រាប្តូរប្រាក់គំរូ។ គ្មានការផ្ទេរប្រាក់ពិតទេ។"
+    }
+  },
+  "life-installments": {
+    "purpose": {
+      "en": "Compare paying all at once with paying over time.",
+      "km": "ប្រៀបធៀបបង់ម្តងទាំងអស់ និងបង់រំលស់។"
+    },
+    "action": {
+      "en": "Enter fictional prices and payments and compare overall costs.",
+      "km": "បញ្ចូលតម្លៃ និងប្រាក់បង់ស្រមៃ ហើយប្រៀបធៀបចំណាយសរុប។"
+    }
+  },
+  "life-count": {
+    "purpose": {
+      "en": "Practise counting Cambodian riel notes.",
+      "km": "ហាត់រាប់ក្រដាសប្រាក់រៀល។"
+    },
+    "action": {
+      "en": "Choose sample note quantities, add them and compare the total.",
+      "km": "ជ្រើសចំនួនក្រដាសប្រាក់គំរូ បូក និងប្រៀបធៀបសរុប។"
+    }
+  },
+  "life-crops": {
+    "purpose": {
+      "en": "Plan and remember farm activities across a season.",
+      "km": "រៀបចំ និងចងចាំសកម្មភាពកសិកម្មតាមរដូវ។"
+    },
+    "action": {
+      "en": "Create sample dates for planting and field work; confirm real dates locally.",
+      "km": "បង្កើតកាលបរិច្ឆេទគំរូសម្រាប់ដាំ និងធ្វើស្រែ ហើយបញ្ជាក់ថ្ងៃពិតក្នុងមូលដ្ឋាន។"
+    }
+  },
+  "life-irrigation": {
+    "purpose": {
+      "en": "Estimate water volume for a field.",
+      "km": "ប៉ាន់ប្រមាណមាឌទឹកសម្រាប់ស្រែ។"
+    },
+    "action": {
+      "en": "Use sample field measurements and check the resulting volume and units.",
+      "km": "ប្រើរង្វាស់ស្រែគំរូ ហើយពិនិត្យមាឌ និងឯកតាលទ្ធផល។"
+    }
+  },
+  "life-animals": {
+    "purpose": {
+      "en": "Keep a simple record of livestock.",
+      "km": "រក្សាកំណត់ត្រាសាមញ្ញអំពីសត្វចិញ្ចឹម។"
+    },
+    "action": {
+      "en": "Add a fictional animal record and a dated observation.",
+      "km": "បន្ថែមកំណត់ត្រាសត្វស្រមៃ និងការសង្កេតមានកាលបរិច្ឆេទ។"
+    }
+  },
+  "life-buyers": {
+    "purpose": {
+      "en": "Compare offers from different crop buyers.",
+      "km": "ប្រៀបធៀបសំណើរបស់អ្នកទិញផលដំណាំផ្សេងៗ។"
+    },
+    "action": {
+      "en": "Enter sample price and transport costs for two buyers and compare.",
+      "km": "បញ្ចូលតម្លៃ និងថ្លៃដឹកជញ្ជូនគំរូសម្រាប់អ្នកទិញពីរនាក់ ហើយប្រៀបធៀប។"
+    }
+  },
+  "life-seed": {
+    "purpose": {
+      "en": "Estimate how much seed a field might require.",
+      "km": "ប៉ាន់ប្រមាណបរិមាណពូជដែលស្រែអាចត្រូវការ។"
+    },
+    "action": {
+      "en": "Use imaginary field sizes and seed rates; confirm local recommendations before planting.",
+      "km": "ប្រើទំហំស្រែ និងអត្រាពូជស្រមៃ ហើយបញ្ជាក់ការណែនាំមូលដ្ឋានមុនដាំ។"
+    }
+  },
+  "life-pond": {
+    "purpose": {
+      "en": "Record and explore fish pond measurements.",
+      "km": "កត់ត្រា និងស្វែងយល់រង្វាស់ស្រះត្រី។"
+    },
+    "action": {
+      "en": "Use a sample pond size and examine the estimated result.",
+      "km": "ប្រើទំហំស្រះគំរូ ហើយពិនិត្យលទ្ធផលប៉ាន់ប្រមាណ។"
+    }
+  },
+  "life-equipment": {
+    "purpose": {
+      "en": "Compare the estimated cost of renting and buying farm equipment.",
+      "km": "ប្រៀបធៀបចំណាយប៉ាន់ប្រមាណនៃការជួល និងទិញឧបករណ៍កសិកម្ម។"
+    },
+    "action": {
+      "en": "Enter fictional purchase and rental costs and compare across a period.",
+      "km": "បញ្ចូលថ្លៃទិញ និងជួលស្រមៃ ហើយប្រៀបធៀបតាមរយៈពេល។"
+    }
+  },
+  "life-power": {
+    "purpose": {
+      "en": "Estimate part of an electricity bill.",
+      "km": "ប៉ាន់ប្រមាណផ្នែកមួយនៃវិក្កយបត្រអគ្គិសនី។"
+    },
+    "action": {
+      "en": "Use example meter readings and a sample rate; check the actual tariff separately.",
+      "km": "ប្រើលេខកុងទ័រ និងអត្រាគំរូ ហើយពិនិត្យអត្រាពិតដោយឡែក។"
+    }
+  },
+  "life-appliance": {
+    "purpose": {
+      "en": "Compare how much electricity appliances might use.",
+      "km": "ប្រៀបធៀបថាមពលអគ្គិសនីដែលគ្រឿងប្រើប្រាស់អាចប្រើ។"
+    },
+    "action": {
+      "en": "Enter sample power and time for two appliances and compare energy estimates.",
+      "km": "បញ្ចូលអានុភាព និងពេលវេលាគំរូសម្រាប់គ្រឿងពីរ ហើយប្រៀបធៀបថាមពលប៉ាន់ស្មាន។"
+    }
+  },
+  "life-water": {
+    "purpose": {
+      "en": "Estimate water charges from meter readings.",
+      "km": "ប៉ាន់ប្រមាណថ្លៃទឹកតាមលេខកុងទ័រ។"
+    },
+    "action": {
+      "en": "Try two sample readings and a unit rate; verify rates with the provider.",
+      "km": "សាកលេខកុងទ័រគំរូពីរ និងអត្រាតាមឯកតា ហើយបញ្ជាក់ជាមួយអ្នកផ្តល់សេវា។"
+    }
+  },
+  "life-materials": {
+    "purpose": {
+      "en": "Estimate quantities of building materials.",
+      "km": "ប៉ាន់ប្រមាណបរិមាណសម្ភារៈសំណង់។"
+    },
+    "action": {
+      "en": "Enter sample dimensions and compare quantities; real construction needs qualified review.",
+      "km": "បញ្ចូលទំហំគំរូ ហើយប្រៀបធៀបបរិមាណ។ សំណង់ពិតត្រូវពិនិត្យដោយអ្នកជំនាញ។"
+    }
+  },
+  "life-solar": {
+    "purpose": {
+      "en": "Explore estimated solar energy needs.",
+      "km": "ស្វែងយល់តម្រូវការថាមពលព្រះអាទិត្យប៉ាន់ស្មាន។"
+    },
+    "action": {
+      "en": "Enter fictional daily electricity use and compare estimates, not installation designs.",
+      "km": "បញ្ចូលការប្រើអគ្គិសនីប្រចាំថ្ងៃស្រមៃ ហើយប្រៀបធៀបការប៉ាន់ស្មាន មិនមែនប្លង់ដំឡើងទេ។"
+    }
+  },
+  "life-rent": {
+    "purpose": {
+      "en": "Compare total costs of different rentals.",
+      "km": "ប្រៀបធៀបចំណាយសរុបនៃផ្ទះជួលផ្សេងៗ។"
+    },
+    "action": {
+      "en": "Enter sample rent, deposit and regular expenses for two places.",
+      "km": "បញ្ចូលថ្លៃជួល ប្រាក់កក់ និងចំណាយប្រចាំគំរូសម្រាប់ទីកន្លែងពីរ។"
+    }
+  },
+  "life-homecare": {
+    "purpose": {
+      "en": "Keep track of household maintenance tasks.",
+      "km": "កត់ត្រាកិច្ចការថែទាំផ្ទះ។"
+    },
+    "action": {
+      "en": "Add a sample task and a date to remember it; use professionals for hazardous work.",
+      "km": "បន្ថែមកិច្ចការគំរូ និងកាលបរិច្ឆេទរំលឹក។ ប្រើអ្នកជំនាញសម្រាប់ការងារគ្រោះថ្នាក់។"
+    }
+  },
+  "life-fuel": {
+    "purpose": {
+      "en": "Estimate fuel spending for a motorcycle journey.",
+      "km": "ប៉ាន់ប្រមាណចំណាយប្រេងសម្រាប់ដំណើរម៉ូតូ។"
+    },
+    "action": {
+      "en": "Enter a sample trip distance, fuel consumption and price.",
+      "km": "បញ្ចូលចម្ងាយដំណើរ ការប្រើប្រេង និងតម្លៃគំរូ។"
+    }
+  },
+  "life-service": {
+    "purpose": {
+      "en": "Remember vehicle maintenance dates.",
+      "km": "ចងចាំកាលបរិច្ឆេទថែទាំយានយន្ត។"
+    },
+    "action": {
+      "en": "Enter a fictional service date and record a future check.",
+      "km": "បញ្ចូលកាលបរិច្ឆេទថែទាំស្រមៃ ហើយកត់ត្រាការត្រួតពិនិត្យបន្ទាប់។"
+    }
+  },
+  "life-tuktuk": {
+    "purpose": {
+      "en": "Estimate earnings after trip expenses.",
+      "km": "ប៉ាន់ប្រមាណចំណូលក្រោយចំណាយដំណើរ។"
+    },
+    "action": {
+      "en": "Enter sample daily fares and costs and compare the remaining amount.",
+      "km": "បញ្ចូលថ្លៃឈ្នួល និងចំណាយប្រចាំថ្ងៃគំរូ ហើយប្រៀបធៀបប្រាក់នៅសល់។"
+    }
+  },
+  "life-trip": {
+    "purpose": {
+      "en": "Compare costs and time for different travel choices.",
+      "km": "ប្រៀបធៀបថ្លៃ និងពេលវេលានៃជម្រើសធ្វើដំណើរ។"
+    },
+    "action": {
+      "en": "Use sample prices and duration for two routes; confirm real schedules separately.",
+      "km": "ប្រើតម្លៃ និងរយៈពេលគំរូសម្រាប់ផ្លូវពីរ ហើយបញ្ជាក់កាលវិភាគពិតដោយឡែក។"
+    }
+  },
+  "life-signs": {
+    "purpose": {
+      "en": "Practise recognising road signs.",
+      "km": "ហាត់សម្គាល់ស្លាកសញ្ញាចរាចរណ៍។"
+    },
+    "action": {
+      "en": "Look at a sign and guess its meaning before checking the explanation.",
+      "km": "មើលស្លាកសញ្ញា ហើយទាយន័យមុនពិនិត្យការពន្យល់។"
+    }
+  },
+  "life-vehicle": {
+    "purpose": {
+      "en": "Make a list of questions before buying a used vehicle.",
+      "km": "ធ្វើបញ្ជីសំណួរមុនទិញយានយន្តប្រើរួច។"
+    },
+    "action": {
+      "en": "Review the checklist with a fictional vehicle; arrange a qualified inspection for a real one.",
+      "km": "ពិនិត្យបញ្ជីជាមួយយានយន្តស្រមៃ។ ឱ្យអ្នកជំនាញពិនិត្យយានយន្តពិត។"
+    }
+  },
+  "life-shop": {
+    "purpose": {
+      "en": "Practise keeping track of small shop sales.",
+      "km": "ហាត់កត់ត្រាការលក់នៅហាងតូច។"
+    },
+    "action": {
+      "en": "Enter a sample sale and compare the total with an imaginary payment.",
+      "km": "បញ្ចូលការលក់គំរូ ហើយប្រៀបធៀបសរុបជាមួយប្រាក់បង់ស្រមៃ។"
+    }
+  },
+  "life-stock": {
+    "purpose": {
+      "en": "Keep track of how many products remain.",
+      "km": "កត់ត្រាចំនួនទំនិញដែលនៅសល់។"
+    },
+    "action": {
+      "en": "Add sample goods, record a sale and check remaining stock.",
+      "km": "បន្ថែមទំនិញគំរូ កត់ការលក់ ហើយពិនិត្យស្តុកនៅសល់។"
+    }
+  },
+  "life-receipt": {
+    "purpose": {
+      "en": "Make a simple record of a sale.",
+      "km": "បង្កើតកំណត់ត្រាសាមញ្ញនៃការលក់។"
+    },
+    "action": {
+      "en": "Enter fictional items and prices; check the sum before sharing or printing.",
+      "km": "បញ្ចូលទំនិញ និងតម្លៃស្រមៃ ហើយពិនិត្យសរុបមុនចែករំលែក ឬបោះពុម្ព។"
+    }
+  },
+  "life-price": {
+    "purpose": {
+      "en": "Explore selling prices and estimated margins.",
+      "km": "ស្វែងយល់តម្លៃលក់ និងចំណេញប៉ាន់ស្មាន។"
+    },
+    "action": {
+      "en": "Enter a fictional purchase cost and selling price and compare the difference.",
+      "km": "បញ្ចូលថ្លៃទិញ និងតម្លៃលក់ស្រមៃ ហើយប្រៀបធៀបភាពខុសគ្នា។"
+    }
+  },
+  "life-menu": {
+    "purpose": {
+      "en": "Design a simple menu for a food business.",
+      "km": "រចនាបញ្ជីម្ហូបសាមញ្ញសម្រាប់អាជីវកម្មម្ហូបអាហារ។"
+    },
+    "action": {
+      "en": "Enter sample dishes and prices; check their appearance and readability.",
+      "km": "បញ្ចូលមុខម្ហូប និងតម្លៃគំរូ ហើយពិនិត្យរូបរាង និងភាពងាយអាន។"
+    }
+  },
+  "life-poster": {
+    "purpose": {
+      "en": "Create a clear sign for a shop or event.",
+      "km": "បង្កើតស្លាកច្បាស់លាស់សម្រាប់ហាង ឬកម្មវិធី។"
+    },
+    "action": {
+      "en": "Write a short sample message and check that it can be read at a distance.",
+      "km": "សរសេរសារគំរូខ្លី ហើយពិនិត្យថាអានបានពីចម្ងាយ។"
+    }
+  },
+  "life-orders": {
+    "purpose": {
+      "en": "Keep track of customer orders and their status.",
+      "km": "កត់ត្រាការបញ្ជាទិញ និងស្ថានភាព។"
+    },
+    "action": {
+      "en": "Enter a fictional order and practise updating its status.",
+      "km": "បញ្ចូលការបញ្ជាទិញស្រមៃ ហើយហាត់ធ្វើបច្ចុប្បន្នភាពស្ថានភាព។"
+    }
+  },
+  "life-meals": {
+    "purpose": {
+      "en": "Estimate the cost of meals for a household.",
+      "km": "ប៉ាន់ប្រមាណចំណាយម្ហូបសម្រាប់គ្រួសារ។"
+    },
+    "action": {
+      "en": "Enter example ingredient costs and compare the estimated total.",
+      "km": "បញ្ចូលថ្លៃគ្រឿងផ្សំគំរូ ហើយប្រៀបធៀបសរុបប៉ាន់ស្មាន។"
+    }
+  },
+  "life-food": {
+    "purpose": {
+      "en": "Explore Cambodian foods and their names.",
+      "km": "ស្វែងយល់ម្ហូបខ្មែរ និងឈ្មោះរបស់វា។"
+    },
+    "action": {
+      "en": "Choose a familiar food and compare it with another illustrated item.",
+      "km": "ជ្រើសម្ហូបដែលស្គាល់ ហើយប្រៀបធៀបជាមួយម្ហូបមានរូបភាពមួយទៀត។"
+    }
+  },
+  "life-groceries": {
+    "purpose": {
+      "en": "Make a shopping list using pictures.",
+      "km": "ធ្វើបញ្ជីទិញទំនិញដោយប្រើរូបភាព។"
+    },
+    "action": {
+      "en": "Choose a few pictured goods and check them off in a pretend shopping trip.",
+      "km": "ជ្រើសទំនិញមានរូបភាពពីរបី ហើយគូសសម្គាល់ក្នុងការទិញសាកល្បង។"
+    }
+  },
+  "life-meds": {
+    "purpose": {
+      "en": "Record reminders for medicines already prescribed.",
+      "km": "កត់ត្រាការរំលឹកសម្រាប់ថ្នាំដែលបានចេញវេជ្ជបញ្ជារួច។"
+    },
+    "action": {
+      "en": "Use a fictional reminder; real doses and timing must follow the prescriber.",
+      "km": "ប្រើការរំលឹកស្រមៃ។ ដូស និងពេលប្រើថ្នាំពិតត្រូវតាមវេជ្ជបញ្ជា។"
+    }
+  },
+  "life-calendar": {
+    "purpose": {
+      "en": "Remember important family dates.",
+      "km": "ចងចាំកាលបរិច្ឆេទសំខាន់របស់គ្រួសារ។"
+    },
+    "action": {
+      "en": "Add an imaginary appointment and check where the date appears.",
+      "km": "បន្ថែមការណាត់ជួបស្រមៃ ហើយពិនិត្យទីតាំងកាលបរិច្ឆេទបង្ហាញ។"
+    }
+  },
+  "life-contact": {
+    "purpose": {
+      "en": "Prepare an emergency contact reference.",
+      "km": "រៀបចំបញ្ជីទំនាក់ទំនងពេលមានអាសន្ន។"
+    },
+    "action": {
+      "en": "Use imaginary numbers to practise making a card; verify real contacts before use.",
+      "km": "ប្រើលេខស្រមៃដើម្បីហាត់ធ្វើបណ្ណ ហើយបញ្ជាក់លេខពិតមុនប្រើ។"
+    }
+  },
+  "life-foodsafe": {
+    "purpose": {
+      "en": "Practise recognising safer food handling choices.",
+      "km": "ហាត់សម្គាល់ជម្រើសរៀបចំម្ហូបដែលមានសុវត្ថិភាពជាង។"
+    },
+    "action": {
+      "en": "Read one practice situation and compare the suggested choices.",
+      "km": "អានស្ថានការណ៍សាកល្បងមួយ ហើយប្រៀបធៀបជម្រើសដែលបានណែនាំ។"
+    }
+  },
+  "life-phone": {
+    "purpose": {
+      "en": "Learn common smartphone actions without changing your phone.",
+      "km": "រៀនសកម្មភាពទូទៅលើស្មាតហ្វូនដោយមិនប្តូរការកំណត់ទូរស័ព្ទពិត។"
+    },
+    "action": {
+      "en": "Choose a practice screen and try the displayed action.",
+      "km": "ជ្រើសអេក្រង់ហាត់ ហើយសាកល្បងសកម្មភាពដែលបង្ហាញ។"
+    }
+  },
+  "life-chat": {
+    "purpose": {
+      "en": "Practise sending and reading messages safely.",
+      "km": "ហាត់ផ្ញើ និងអានសារដោយសុវត្ថិភាព។"
+    },
+    "action": {
+      "en": "Try replying to a fictional conversation without sharing private information.",
+      "km": "សាកឆ្លើយសន្ទនាស្រមៃដោយមិនផ្តល់ព័ត៌មានឯកជន។"
+    }
+  },
+  "life-map": {
+    "purpose": {
+      "en": "Practise reading a map and finding directions.",
+      "km": "ហាត់អានផែនទី និងរកទិសដៅ។"
+    },
+    "action": {
+      "en": "Choose a pretend destination and follow the practice map.",
+      "km": "ជ្រើសគោលដៅស្រមៃ ហើយតាមផែនទីសាកល្បង។"
+    }
+  },
+  "life-payment": {
+    "purpose": {
+      "en": "Learn how a digital payment may look without sending money.",
+      "km": "រៀនពីរូបរាងការទូទាត់ឌីជីថលដោយមិនផ្ទេរប្រាក់។"
+    },
+    "action": {
+      "en": "Try a pretend payment and check recipient and amount before confirming.",
+      "km": "សាកការទូទាត់ស្រមៃ ហើយពិនិត្យអ្នកទទួល និងចំនួនមុនបញ្ជាក់។"
+    }
+  },
+  "life-dictate": {
+    "purpose": {
+      "en": "Practise turning speech into written Khmer if supported.",
+      "km": "ហាត់បម្លែងសំឡេងទៅជាអត្ថបទខ្មែរបើឧបករណ៍គាំទ្រ។"
+    },
+    "action": {
+      "en": "Speak a non-private practice sentence and compare the result with what you said.",
+      "km": "និយាយប្រយោគសាកល្បងមិនឯកជន ហើយប្រៀបធៀបអត្ថបទនឹងអ្វីដែលបាននិយាយ។"
+    }
+  },
+  "life-listen": {
+    "purpose": {
+      "en": "Have a short text read aloud when device speech is available.",
+      "km": "ស្តាប់អត្ថបទខ្លីជាសំឡេងពេលឧបករណ៍មានសេវាសំឡេង។"
+    },
+    "action": {
+      "en": "Enter a public sample sentence and use the available voice; read it yourself if unavailable.",
+      "km": "បញ្ចូលប្រយោគសាធារណៈគំរូ ហើយប្រើសំឡេងដែលមាន។ បើមិនមាន សូមអានដោយខ្លួនឯង។"
+    }
+  },
+  "life-online": {
+    "purpose": {
+      "en": "Learn how to recognise common online risks.",
+      "km": "រៀនសម្គាល់ហានិភ័យអនឡាញដែលជួបញឹកញាប់។"
+    },
+    "action": {
+      "en": "Try a practice situation and explain why one action is safer.",
+      "km": "សាកស្ថានការណ៍មួយ ហើយពន្យល់ហេតុអ្វីសកម្មភាពមួយមានសុវត្ថិភាពជាង។"
+    }
+  },
+  "life-storage": {
+    "purpose": {
+      "en": "Understand what uses storage on a phone.",
+      "km": "យល់ថាអ្វីប្រើទំហំផ្ទុកទូរស័ព្ទ។"
+    },
+    "action": {
+      "en": "Compare sample file sizes and choose what to remove in the practice scenario.",
+      "km": "ប្រៀបធៀបទំហំឯកសារគំរូ ហើយជ្រើសអ្វីត្រូវលុបក្នុងស្ថានការណ៍ហាត់។"
+    }
+  },
+  "life-forms": {
+    "purpose": {
+      "en": "Practise filling in a form without submitting real information.",
+      "km": "ហាត់បំពេញទម្រង់ដោយមិនបញ្ជូនព័ត៌មានពិត។"
+    },
+    "action": {
+      "en": "Enter fictional details and review every field before the practice finish.",
+      "km": "បញ្ចូលព័ត៌មានស្រមៃ ហើយពិនិត្យប្រអប់នីមួយៗមុនបញ្ចប់ការហាត់។"
+    }
+  },
+  "atlas-body": {
+    "purpose": {
+      "en": "Follow the journey of oxygen through the human body.",
+      "km": "តាមដានដំណើរអុកស៊ីសែនក្នុងរាងកាយមនុស្ស។"
+    },
+    "action": {
+      "en": "Inspect the model and follow the path from lungs to heart and brain.",
+      "km": "សង្កេតគំរូ ហើយតាមផ្លូវពីសួតទៅបេះដូង និងខួរក្បាល។"
+    }
+  },
+  "atlas-space": {
+    "purpose": {
+      "en": "Explore the solar system and compare objects in space.",
+      "km": "ស្វែងយល់ប្រព័ន្ធព្រះអាទិត្យ និងប្រៀបធៀបវត្ថុក្នុងអវកាស។"
+    },
+    "action": {
+      "en": "Select a celestial object and compare the model with another one.",
+      "km": "ជ្រើសវត្ថុអវកាសមួយ ហើយប្រៀបធៀបគំរូជាមួយវត្ថុមួយទៀត។"
+    }
+  },
+  "atlas-museum": {
+    "purpose": {
+      "en": "Explore scientific objects and ideas in a virtual museum.",
+      "km": "ស្វែងយល់វត្ថុ និងគំនិតវិទ្យាសាស្ត្រក្នុងសារមន្ទីរនិម្មិត។"
+    },
+    "action": {
+      "en": "Choose one exhibit, explore its explanation and describe what it shows.",
+      "km": "ជ្រើសវត្ថុតាំងបង្ហាញមួយ អានការពន្យល់ ហើយពណ៌នាអ្វីដែលវាបង្ហាញ។"
+    }
+  },
+  "atlas-words": {
+    "purpose": {
+      "en": "Learn English names of objects using visual models.",
+      "km": "រៀនឈ្មោះវត្ថុជាអង់គ្លេសតាមគំរូរូបភាព។"
+    },
+    "action": {
+      "en": "Choose an object, look at its word and try saying it aloud.",
+      "km": "ជ្រើសវត្ថុមួយ មើលពាក្យ ហើយសាកនិយាយឮៗ។"
+    }
+  },
+  "atlas-computer": {
+    "purpose": {
+      "en": "Learn how parts of a computer work together.",
+      "km": "រៀនរបៀបផ្នែកកុំព្យូទ័រធ្វើការរួមគ្នា។"
+    },
+    "action": {
+      "en": "Inspect a component and describe how it connects to another one.",
+      "km": "សង្កេតគ្រឿងបន្លាស់មួយ ហើយពណ៌នារបៀបភ្ជាប់ទៅគ្រឿងផ្សេង។"
+    }
+  },
+  "atlas-geometry": {
+    "purpose": {
+      "en": "Explore the shapes of three-dimensional objects.",
+      "km": "ស្វែងយល់រាងវត្ថុបីវិមាត្រ។"
+    },
+    "action": {
+      "en": "Inspect a shape from different angles and identify its faces or edges.",
+      "km": "សង្កេតរាងមួយពីមុំផ្សេងៗ ហើយកំណត់ផ្ទៃ ឬគែម។"
+    }
+  },
+  "atlas-flight": {
+    "purpose": {
+      "en": "Explore how an aircraft's design affects flight.",
+      "km": "ស្វែងយល់របៀបការរចនាយន្តហោះប៉ះពាល់ដល់ការហោះ។"
+    },
+    "action": {
+      "en": "Change one model setting, predict the effect, and compare the displayed result.",
+      "km": "ប្តូរការកំណត់គំរូមួយ ទស្សន៍ទាយផល ហើយប្រៀបធៀបលទ្ធផលបង្ហាញ។"
+    }
+  },
+  "atlas-village": {
+    "purpose": {
+      "en": "Explore ways to design a village with shared resources.",
+      "km": "ស្វែងយល់វិធីរចនាភូមិដែលចែករំលែកធនធាន។"
+    },
+    "action": {
+      "en": "Try a village planning choice and explain a benefit and a trade-off.",
+      "km": "សាកជម្រើសផែនការភូមិ ហើយពន្យល់អត្ថប្រយោជន៍ និងការដោះដូរមួយ។"
+    }
+  },
+  "atlas-solar": {
+    "purpose": {
+      "en": "Explore how conditions affect model solar energy production.",
+      "km": "ស្វែងយល់ផលប៉ះពាល់នៃលក្ខខណ្ឌលើការផលិតថាមពលព្រះអាទិត្យក្នុងគំរូ។"
+    },
+    "action": {
+      "en": "Change one condition in the model and compare estimated output.",
+      "km": "ប្តូរលក្ខខណ្ឌមួយក្នុងគំរូ ហើយប្រៀបធៀបផលប៉ាន់ស្មាន។"
+    }
+  },
+  "atlas-tomorrow": {
+    "purpose": {
+      "en": "Imagine a future Cambodian community through a simulation.",
+      "km": "ស្រមៃសហគមន៍កម្ពុជានាពេលអនាគតតាមកម្មវិធីពិសោធន៍។"
+    },
+    "action": {
+      "en": "Choose one future-development option and discuss a possible effect on residents.",
+      "km": "ជ្រើសជម្រើសអភិវឌ្ឍន៍អនាគតមួយ ហើយពិភាក្សាផលដែលអាចកើតឡើងចំពោះអ្នករស់នៅ។"
+    }
+  }
+}

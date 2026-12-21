@@ -15,7 +15,7 @@ const page=slug=>'/atlas/'+slug+'/';
 const poster=(slug,i)=>'/atlas/views/'+slug+i+'.webp';
 const title=entry=>entry.title[lang];
 document.title=(lesson?title(lesson):studio)+' · Khmer One';
-$('header').innerHTML='<a href="/">Khmer One</a>'+(lesson?'<a href="/atlas/">'+studio+'</a>':'')+'<button id="language">'+tr('ខ្មែរ','English')+'</button>';
+$('header').innerHTML='<a href="/">Khmer One</a>'+(lesson?'<a href="/atlas/">'+studio+'</a><a href="/guide?tool=atlas-'+encodeURIComponent(id)+'">'+tr('How to use','របៀបប្រើ')+'</a>':'<a href="/guide">'+tr('How to use','របៀបប្រើ')+'</a>')+'<button id="language">'+tr('ខ្មែរ','English')+'</button>';
 $('#language').onclick=()=>{
   try{localStorage.setItem('khmerone-locale',tr('km','en'));location.reload()}
   catch{location.hash=tr('km','en');location.reload()}
