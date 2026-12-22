@@ -230,7 +230,6 @@ body:has(.we-page dialog[open]){overflow:hidden}
 .we-home .we-discover a>span{text-shadow:0 2px 8px #020718}
 @media(max-width:820px){
  .we-home .we-head{background:linear-gradient(#020f21ca,transparent)}
- .we-home .we-silk:before{background-size:100% 108%;background-position:top}
  .we-intro h1{font-size:clamp(2rem,9.4vw,3.1rem)}
  .we-intro{padding-top:2%}
  .we-intro .voice18 small{background:#07152a;color:white}
@@ -258,7 +257,6 @@ body:has(.we-page dialog[open]){overflow:hidden}
 .we-page[data-art=true] .we-town-card{--visual:url(/woven/river-preview.webp)}
 .we-discover .we-town-card:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(#020a21ef 0%,#06152b88 17%,transparent 38%)}
 @media(max-width:820px){
- .we-motion-silk{height:108%}
  .we-discover .we-town-card:after{background:linear-gradient(#05132b77,#05132bd6)}
 }
 @media(prefers-reduced-motion:no-preference){
