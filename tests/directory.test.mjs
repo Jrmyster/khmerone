@@ -55,3 +55,24 @@ test('portal cache update never deletes lesson packs, drafts or unrelated app ca
  let done;handlers.activate({waitUntil:p=>done=p});await done;
  assert.deepEqual(deleted,['khmerone-public-v42']);
 });
+
+test('town destinations cover each catalog tool exactly once, with valid secondary shortcuts and guides',async()=>{
+ const {places,destinations,guide,tasks,steps,categoryPlaces}=await import('../lib/town.ts');
+ assert.equal(places.length,12);
+ assert.deepEqual(places.flatMap(p=>p.tools).sort(),[...ids].sort());
+ assert.equal(new Set(destinations.map(p=>p.id)).size,destinations.length);
+ for(const p of destinations){
+  assert.ok(p.tools.every(k=>ids.includes(k)));
+  assert.ok([...p.name,...p.description,...p.short].every(Boolean));
+  assert.ok(p.x-p.w/2>=0&&p.y-p.h/2>=0&&p.x+p.w/2<=100&&p.y+p.h/2<=100);
+ }
+ for(const [en,km,p,k] of guide)assert.ok(en&&km&&places.find(x=>x.id===p)?.tools.includes(k));
+ for(const [id,en,km,p,stages] of tasks){
+  assert.ok(en&&km&&places.some(x=>x.id===p));
+  assert.equal(stages.length,steps[id].length);
+  assert.ok(steps[id].every(k=>ids.includes(k)));
+  assert.ok(stages.every(pair=>pair.every(Boolean)));
+ }
+ assert.equal(categoryPlaces.length,directoryCategories.length);
+ assert.ok(categoryPlaces.every(p=>places.some(x=>p===x.id)));
+});

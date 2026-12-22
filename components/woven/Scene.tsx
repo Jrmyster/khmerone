@@ -2,7 +2,7 @@
 import {useEffect,useRef} from 'react';
 import type {usePortalSettings} from '@/hooks/usePortalSettings';
 
-type SceneKind='silk'|'town'|'preview';
+type SceneKind='silk'|'town'|'preview'|'river'|'study'|'fields';
 export function Scene({kind,settings:s}:{kind:SceneKind,settings:ReturnType<typeof usePortalSettings>}){
   const canvas=useRef<HTMLCanvasElement>(null);
   const enabled=s.ready&&!s.reduce&&!s.contrast&&!s.lowData;
@@ -26,6 +26,7 @@ export function Scene({kind,settings:s}:{kind:SceneKind,settings:ReturnType<type
       c.resetTransform();c.clearRect(0,0,w,h);
       if(kind==='silk') c.scale(w/740,h/1603);
       else if(kind==='town') c.scale(w/810,h/1525);
+      else if(kind!=='preview') c.scale(w/1536,h/1024);
       else {
         // The card uses the 560 x 570 centre crop with background-position: 50% 43%.
         const scale=Math.max(w/560,h/570);
@@ -42,8 +43,9 @@ export function Scene({kind,settings:s}:{kind:SceneKind,settings:ReturnType<type
       if(draw)frame=requestAnimationFrame(tick);
       else if(!waiting){
         waiting=true;
-        const painting=kind==='silk'?import('./silk'):import('./river');
-        painting.then(m=>{if(!disposed){draw=m.createScene();sync();}}).catch(()=>{waiting=false;});
+        const painting=kind==='silk'?import('./silk').then(m=>m.createScene()):
+          import('./river').then(m=>kind==='river'||kind==='study'||kind==='fields'?m.neighborhood(kind):m.createScene());
+        painting.then(render=>{if(!disposed){draw=render;sync();}}).catch(()=>{waiting=false;});
       }
     }
     const size=new ResizeObserver(()=>{

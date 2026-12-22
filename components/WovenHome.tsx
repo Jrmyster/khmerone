@@ -1,6 +1,6 @@
 'use client';
 /* eslint-disable @next/next/no-html-link-for-pages -- Preserve native history and avoid preloading the directory. */
-import {useRef, useState, type CSSProperties} from 'react';
+import {lazy,Suspense,useRef, useState, type CSSProperties} from 'react';
 import {ArrowRight, Atom, Bookmark, BookOpen, Bot, ChevronLeft, ChevronRight, Compass, Eye, FileText, FlaskConical, House, LayoutGrid, MapPin, Menu, MessagesSquare, Moon, PanelsTopLeft, ScanLine, Search, Store, Sun, Wallet, X} from 'lucide-react';
 import type {usePortalSettings} from '@/hooks/usePortalSettings';
 import type {Locale} from '@/types/app';
@@ -12,10 +12,11 @@ import {Speak} from './life/Speech';
 import {Scene} from './woven/Scene';
 import './woven.css';
 
-export type Landing='home'|'town'|'workbench'|'classic';
+const Town=lazy(()=>import('./town/Town'));
+export type Landing='riverside'|'home'|'town'|'workbench'|'classic';
 export function landingView(search:string, hash:string):Landing {
   const view=new URLSearchParams(search).get('view');
-  if(view==='town'||view==='workbench'||view==='classic')return view;
+  if(view==='riverside'||view==='town'||view==='workbench'||view==='classic')return view;
   if(hash==='#mission'||hash==='#search-tools')return 'classic';
   return 'home';
 }
@@ -169,7 +170,7 @@ export function WovenHome({page,settings:s,count,shared,simple}:{
     </header>
     {shared&&<p className="we-shared">{en?'Shared tab · personal lists and classroom drafts hidden':'ផ្ទាំងប្រើរួម · លាក់បញ្ជី និងសេចក្ដីព្រាងក្នុងថ្នាក់'}</p>}
     <main id="main">
-      {page==='home'?<Actions settings={s}/>:page==='town'?<Riverside settings={s}/>:<Workbench locale={s.locale}/>}
+      {page==='home'?<Actions settings={s}/>:page==='town'?<Suspense fallback={<a href="/?view=tools#directory">{en?'All tools':'ឧបករណ៍ទាំងអស់'}</a>}><Town s={s} shared={shared}/></Suspense>:page==='riverside'?<Riverside settings={s}/>:<Workbench locale={s.locale}/>}
       <section className="we-all">
         <div><h2>{en?'Browse categories':'រកមើលតាមប្រភេទ'}</h2>
           <p>{en?'Search by name or browse by category.':'ស្វែងរកតាមឈ្មោះ ឬមើលតាមប្រភេទ។'}</p>
