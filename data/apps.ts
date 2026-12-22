@@ -370,11 +370,11 @@ export const apps: AppEntry[] = [
   {
     id: "khmer-maps", title: bi("Khmer Maps", "ផែនទីខ្មែរ"), category: AppCategory.SocialStudies,
     categoryLabel: bi("Everyday navigation", "ការធ្វើដំណើរប្រចាំថ្ងៃ"),
-    tagline: bi("Find cities, mapped services and destinations around Cambodia.", "រកក្រុង សេវាលើផែនទី និងគោលដៅជុំវិញកម្ពុជា។"),
-    description: bi("An interactive OpenStreetMap-based map with Khmer and English controls, city search, mapped services, device-local saved destinations and external directions. Internet is required for live map tiles.", "ផែនទីអន្តរកម្មផ្អែកលើ OpenStreetMap មានឧបករណ៍បញ្ជាខ្មែរ និងអង់គ្លេស រកក្រុង សេវាលើផែនទី រក្សាគោលដៅលើឧបករណ៍ និងតំណទិសដៅខាងក្រៅ។ ផែនទីផ្ទាល់ត្រូវការអ៊ីនធឺណិត។"),
+    tagline: bi("Find Cambodian places and addresses, then follow a route with GPS.", "ស្វែងរកទីកន្លែង និងអាសយដ្ឋាននៅកម្ពុជា រួចធ្វើដំណើរតាម GPS។"),
+    description: bi("Search in Khmer or English. Plan a driving, walking or cycling route with a start pin or optional GPS. Search and routing need internet and send queries or endpoints to external services.", "ស្វែងរកជាខ្មែរ ឬអង់គ្លេស។ ជ្រើសចំណុចចេញ ឬប្រើ GPS ដើម្បីរកផ្លូវសម្រាប់រថយន្ត ថ្មើរជើង ឬកង់។ ការស្វែងរក និងរកផ្លូវត្រូវការអ៊ីនធឺណិត និងផ្ញើពាក្យស្វែងរក ឬទីតាំងទៅសេវាខាងក្រៅ។"),
     audience: bi("Families, learners, teachers and travellers", "គ្រួសារ អ្នកសិក្សា គ្រូ និងអ្នកធ្វើដំណើរ"), grades: ["lower-secondary", "high-school", "vocational-adult"],
-    features: [bi("Interactive MapLibre map", "ផែនទី MapLibre អន្តរកម្ម"), bi("Bilingual city search and service filters", "រកក្រុងពីរភាសា និងតម្រងសេវា"), bi("Saved destinations and external directions", "គោលដៅរក្សាទុក និងទិសដៅខាងក្រៅ")],
-    tags: ["map", "maps", "navigation", "directions", "Cambodia", "locations", "OpenStreetMap", "MapLibre", "ផែនទី", "ទីតាំង", "ទិសដៅ"],
+    features: [bi("Interactive MapLibre map", "ផែនទី MapLibre អន្តរកម្ម"), bi("Bilingual city search and service filters", "រកក្រុងពីរភាសា និងតម្រងសេវា"), bi("Saved destinations and GPS directions", "គោលដៅរក្សាទុក និងទិសដៅ GPS")],
+    tags: ["map", "maps", "navigation", "GPS", "address", "អាសយដ្ឋាន", "រកផ្លូវ", "directions", "Cambodia", "locations", "OpenStreetMap", "MapLibre", "ផែនទី", "ទីតាំង", "ទិសដៅ"],
     icon: "world", url: "/khmer-maps/", offlineReady: false, hasBilingualToggle: true,
   },
   ...atlasIndex.map((entry):AppEntry=>({

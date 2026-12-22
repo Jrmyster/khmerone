@@ -1451,12 +1451,12 @@
   },
   "khmer-maps": {
     "purpose": {
-      "en": "Find a city, explore mapped services and choose a destination on a map of Cambodia.",
-      "km": "រកក្រុង ស្វែងរកសេវាលើផែនទី និងជ្រើសគោលដៅលើផែនទីកម្ពុជា។"
+      "en": "Find Cambodian addresses and follow walking, cycling or driving directions.",
+      "km": "រកអាសយដ្ឋាននៅកម្ពុជា និងមើលទិសដៅសម្រាប់ថ្មើរជើង កង់ ឬរថយន្ត។"
     },
     "action": {
-      "en": "Search for Kampong Chhnang, zoom into the town and choose a service category. Tap a place to view its location; use the external directions link if needed.",
-      "km": "រកកំពង់ឆ្នាំង ពង្រីកផែនទីក្រុង និងជ្រើសប្រភេទសេវា។ ចុចទីកន្លែងដើម្បីមើលទីតាំង ហើយប្រើតំណទិសដៅខាងក្រៅបើត្រូវការ។"
+      "en": "Search for a place, check the pin, then choose a travel mode. Pick a start on the map or use your location. Review the route before starting GPS.",
+      "km": "ស្វែងរកទីកន្លែង ពិនិត្យសញ្ញា រួចជ្រើសរបៀបធ្វើដំណើរ។ ជ្រើសចំណុចចេញលើផែនទី ឬប្រើទីតាំងខ្ញុំ។ ពិនិត្យផ្លូវមុនចាប់ផ្តើម GPS។"
     }
   }
 }

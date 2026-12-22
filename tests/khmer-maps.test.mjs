@@ -20,7 +20,7 @@ test('saved places recover from malformed data and are bounded',()=>{
 test('map uses pinned MapLibre, on-demand OSM vector tiles and explicit attribution',async()=>{
  const html=await readFile('public/khmer-maps/index.html','utf8'),js=await readFile('public/khmer-maps/map.mjs','utf8');
  assert.match(html,/maplibre-gl@5\.6\.1\/dist\/maplibre-gl\.js/);assert.match(html,/openstreetmap\.org\/copyright/);assert.match(html,/\/guide\?tool=khmer-maps/);
- assert.match(js,/tiles\.openfreemap\.org\/styles\//);assert.match(js,/queryRenderedFeatures/);assert.match(js,/navigator\.geolocation\.getCurrentPosition/);assert.doesNotMatch(js,/nominatim\.openstreetmap|overpass-api|watchPosition|serviceWorker|caches\.open/);
+ assert.match(js,/tiles\.openfreemap\.org\/styles\//);assert.match(js,/queryRenderedFeatures/);assert.match(js,/navigator\.geolocation\.getCurrentPosition/);assert.doesNotMatch(js,/nominatim\.openstreetmap|overpass-api|serviceWorker|caches\.open/);
 });
 
 test('Map language controls explicitly offer both languages and map labels use available translations',async()=>{
@@ -31,4 +31,31 @@ test('Map language controls explicitly offer both languages and map labels use a
  assert.deepEqual(mapLabelExpression('en').slice(0,4),['coalesce',['get','name:en'],['get','name_en'],['get','name:latin']]);
  assert.ok(mapLabelExpression('en').some(x=>Array.isArray(x)&&x[1]==='name'));
  assert.match(js,/mapLabelExpression\(lang\)/);assert.match(js,/localStorage.setItem\('khmerone-locale',lang\)/);
+});
+import {placeURL,placeResults,routeURL,readRoute,progress,instruction} from '../public/khmer-maps/navigation.mjs';
+import {tripText} from '../public/khmer-maps/trip-text.mjs';
+test('Khmer addresses are encoded, scoped to Cambodia and selectable with district context',()=>{
+ const text='មហាវិថី ព្រះមុនីវង្ស ភ្នំពេញ';
+ assert.equal(new URL(placeURL(text)).searchParams.get('q'),text);
+ const f={geometry:{type:'Point',coordinates:[104.92,11.55]},properties:{countrycode:'KH',district:'ភ្នំពេញ',name:'មហាវិថី ព្រះមុនីវង្ស'}};
+ const result=placeResults({features:[f,f,{...f,properties:{countrycode:'TH',name:'no'}},{}]},text);
+ assert.equal(result.length,1);assert.equal(result[0].km,f.properties.name);assert.equal(result[0].detail,'ភ្នំពេញ');
+ assert.deepEqual(Object.keys(tripText.en).sort(),Object.keys(tripText.km).sort());
+});
+test('road geometry, turn guidance and GPS accuracy safeguards',()=>{
+ const a={lng:104,lat:12},b={lng:104.01,lat:12.01},p=[104,12],q=[104.01,12],r=[104.01,12.01];
+ const step=(type,path)=>({maneuver:{type,modifier:'left',location:path[0]},distance:1000,geometry:{coordinates:path}});
+ const body={code:'Ok',routes:[{distance:2200,duration:200,geometry:{type:'LineString',coordinates:[p,q,r]},legs:[{steps:[step('depart',[p,q]),step('turn',[q,r]),step('arrive',[r,r])]}]}]};
+ const trip=readRoute(body,a,b);
+ assert.equal(progress(trip,{...a,accuracy:6}).index,1);assert.equal(progress(trip,{...b,accuracy:5}).state,'end');
+ assert.equal(progress(trip,{...a,accuracy:90}).state,'weak');assert.equal(progress(trip,{...a,lat:12.07,accuracy:6}).state,'off');
+ assert.match(instruction(trip.turns[1],'km'),/ឆ្វេង/);assert.match(instruction(trip.turns[1],'en'),/left/);
+ for(const mode of ['car','foot','bike'])assert.ok(routeURL(a,b,mode).includes('/routed-'+mode+'/'));
+ assert.throws(()=>readRoute({code:'NoRoute'},a,b));assert.throws(()=>readRoute(body,a,{...b,lat:12.8}));
+});
+test('GPS watch is started intentionally and released on stop and page exit',async()=>{
+ const code=await readFile('public/khmer-maps/map.mjs','utf8');
+ assert.match(code,/\$\('follow'\).onclick=startWatch/);assert.match(code,/geolocation.clearWatch/);
+ assert.match(code,/pagehide.*stopWatch/);assert.match(code,/\$\('stop-gps'\).onclick=.*stopWatch/);
+ assert.equal(code.match(/\.watchPosition\(/g).length,1);
 });

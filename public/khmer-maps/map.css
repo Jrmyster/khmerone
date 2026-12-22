@@ -20,3 +20,34 @@
 .map-wrap .map-chip{top:70px;max-width:calc(100% - 66px)}
 .map-wrap .fallback{padding-top:72px}
 @media(max-width:520px){.map-language-switch button{min-width:68px;padding:6px 10px;font-size:13px}}
+
+/* Trip planner */
+#search-results{max-height:310px;overflow:auto;overscroll-behavior:contain}
+#search-results .result-row{margin:2px}
+#journey{border:1px solid #356066;background:linear-gradient(120deg,#12343c,#102a38);padding:14px;margin:12px 0;border-radius:14px;min-width:0;overflow-wrap:anywhere}
+.journey-head,.route-buttons,.summary,.guidance{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.journey-head{font-size:14px;margin-bottom:7px}
+.journey-head button{font-size:14px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:10px}
+.modes button{padding:7px;font-size:14px}
+.modes [aria-pressed=true]{background:#184945;color:#9afbe0;border-color:#57e2c0}
+.route-buttons button{flex:1 1 auto;font-size:15px}
+#route-status:not(:empty){color:var(--gold);margin:10px 0}
+#route-report{margin-top:12px;border-top:1px solid var(--border);padding-top:12px}
+#route-summary{font-size:20px;color:#8ef4dc}
+#steps{margin:12px 0}
+#steps summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:650}
+#turns{margin:0;padding-left:28px;max-height:330px;overflow:auto}
+#turns li{padding:9px 6px;border-bottom:1px solid var(--border);font-size:14px}
+#turns li[aria-current=step]{color:var(--teal);background:#153e3e}
+#turns small{color:var(--muted);display:block}
+#journey .hint{margin-bottom:0}
+.guidance{padding:12px 14px;background:#0d4845;color:white;flex-wrap:nowrap}
+.guidance>div{min-width:0;overflow-wrap:anywhere}
+#remaining{font-size:14px;color:#b9f1e6}
+#stop-gps{background:#712538;border:1px solid #ef9ab0;color:#fff;flex-shrink:0}
+#start-tip{position:absolute;bottom:48px;left:10px;right:10px;z-index:3;pointer-events:none;background:#0c323b;color:white;padding:10px;border-radius:12px;text-align:center}
+.map-wrap .map-chip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.map-marker.gps{background:#1672e3;box-shadow:0 0 0 6px #1672e338}
+footer{overflow-wrap:anywhere}
+@media(max-width:520px){#journey{padding:10px}.modes button{font-size:13px;padding:6px 3px}.route-buttons button{font-size:14px}.guidance{padding:10px}.journey-head{gap:0}.map-caption{font-size:11px}}
