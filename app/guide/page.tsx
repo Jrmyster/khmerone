@@ -57,7 +57,7 @@ export default function Guide() {
         {!choices.length&&<p>{t('Try a different word or category.','សាកពាក្យ ឬប្រភេទផ្សេង។')}</p>}
         <button className="g25-secondary" onClick={()=>setPilot(!pilot)}>{t('Teacher & family usability checklist','បញ្ជីពិនិត្យភាពងាយប្រើសម្រាប់គ្រូ និងគ្រួសារ')}</button>
       </>:<>
-        <button className="g25-secondary" onClick={()=>select('')}><ArrowLeft size={17}/>{t('All 145 guides','មគ្គុទ្ទេសក៍ទាំង ១៤៥')}</button>
+        <button className="g25-secondary" onClick={()=>select('')}><ArrowLeft size={17}/>{t('All '+apps.length+' guides','មគ្គុទ្ទេសក៍ទាំង '+apps.length)}</button>
         <header className="g25-hero">{!settings.lowData&&<Artwork app={a}/>}<div><h1 ref={heading} tabIndex={-1}>{a.title[l]}</h1><p className="g25-purpose">{guide.purpose[l]}</p>
           <p className="g25-muted">{connectionLabels[meta.connection][l]} · {provider?t('Provider resource','ធនធានអ្នកផ្តល់សេវាផ្សេង'):t('Khmer One tool','ឧបករណ៍ខ្មែរវ័ន')}</p>
           <a className="g25-primary" href={a.url || undefined} {...(meta.external?{target:'_blank',rel:'noopener noreferrer'}:{})}>{t('Open tool','បើកឧបករណ៍')} <ArrowRight size={20}/></a>

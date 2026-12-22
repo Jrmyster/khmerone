@@ -41,7 +41,7 @@ export const siteSearchDocuments: SearchDocument[] = [
     ['community', 'Community ideas', 'គំនិតសហគមន៍', 'Proposed crews, history and health resources'],
     ['cambodia-tomorrow', 'Cambodia Tomorrow', 'កម្ពុជាថ្ងៃស្អែក', 'Future concepts, film trailer and artwork'],
     ['settings', 'Appearance and accessibility', 'រូបរាង និងមធ្យោបាយងាយស្រួល', 'Language, text size, contrast, themes, motion and low-data mode'],
-    ['guide', 'How to use tools', 'របៀបប្រើឧបករណ៍', 'Plain-language guides, examples and step-by-step tutorials for all 145 tools'],
+    ['guide', 'How to use tools', 'របៀបប្រើឧបករណ៍', 'Plain-language guides, examples and step-by-step tutorials for all tools'],
     ['classroom', 'Teacher desk and student practice', 'តុគ្រូ និងលំហាត់សិស្ស', 'Prepare a lesson, project a question, practise, print worksheets and share activities'],
     ['offline-guide', 'Offline download guide', 'មគ្គុទ្ទេសក៍ក្រៅបណ្ដាញ', 'Prepare downloads, recover interrupted downloads and protect local drafts'],
     ['school-connect', 'School Connect Cambodia', 'School Connect Cambodia', 'Separate website; distinct from School Connect Exchange'],

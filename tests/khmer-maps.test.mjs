@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {cities,categories,searchCities,validCoord,kmBetween,parseShared,readSaved,links,samePlace} from '../public/khmer-maps/data.mjs';
+test('Khmer Maps has 25 unique Cambodian area references and eight distinct service filters',()=>{
+ assert.equal(cities.length,25);assert.equal(new Set(cities.map(c=>c.id)).size,25);assert.equal(categories.length,8);
+ for(const p of cities){assert.ok(p.en);assert.match(p.km,/[\u1780-\u17ff]/);assert.ok(validCoord(p.lng,p.lat));assert.ok(p.lng>=102&&p.lng<=108&&p.lat>=10&&p.lat<=15)}
+ for(const c of categories){assert.ok(c.tags.length);assert.match(c.km,/[\u1780-\u17ff]/)}
+ assert.equal(searchCities('Kampong Chhnang')[0].id,'kampong-chhnang');assert.equal(searchCities('កំពង់ឆ្នាំង')[0].id,'kampong-chhnang');assert.equal(searchCities('SISOPHON')[0].id,'banteay-meanchey');assert.equal(searchCities('').length,0);assert.equal(searchCities('not a real city').length,0)
+});
+test('coordinates and shared map links validate; distance is straight-line only',()=>{
+ assert.equal(parseShared('?lat=NaN&lng=104'),null);assert.equal(parseShared('?lat=95&lng=104'),null);assert.equal(parseShared('?lat=&lng=104'),null);assert.equal(parseShared('?lng=104'),null);
+ const a=parseShared('?lat=11.556&lng=104.928'),b=cities.find(c=>c.id==='kampong-chhnang');
+ assert.equal(kmBetween(a,a),0);assert.ok(kmBetween(a,b)>70&&kmBetween(a,b)<100);assert.ok(samePlace(a,cities[0]));assert.equal(kmBetween(a,null),null);
+ const result=links(b,a);const u=new URL(result.directions);assert.equal(u.hostname,'www.google.com');assert.equal(u.searchParams.get('origin'),'11.55600,104.92800');assert.equal(u.searchParams.get('destination'),'12.25000,104.66800');assert.equal(new URL(result.osm).hostname,'www.openstreetmap.org');assert.equal(links({lng:0,lat:999}),null);
+});
+test('saved places recover from malformed data and are bounded',()=>{
+ assert.deepEqual(readSaved('{oops'),[]);assert.deepEqual(readSaved('{}'),[]);assert.deepEqual(readSaved(JSON.stringify([{lng:0,lat:999,en:'bad',km:'bad'}])),[]);assert.equal(readSaved(JSON.stringify(Array(50).fill(cities[0]))).length,40);
+});
+test('map uses pinned MapLibre, on-demand OSM vector tiles and explicit attribution',async()=>{
+ const html=await readFile('public/khmer-maps/index.html','utf8'),js=await readFile('public/khmer-maps/map.mjs','utf8');
+ assert.match(html,/maplibre-gl@5\.6\.1\/dist\/maplibre-gl\.js/);assert.match(html,/openstreetmap\.org\/copyright/);assert.match(html,/\/guide\?tool=khmer-maps/);
+ assert.match(js,/tiles\.openfreemap\.org\/styles\//);assert.match(js,/queryRenderedFeatures/);assert.match(js,/navigator\.geolocation\.getCurrentPosition/);assert.doesNotMatch(js,/nominatim\.openstreetmap|overpass-api|watchPosition|serviceWorker|caches\.open/);
+});

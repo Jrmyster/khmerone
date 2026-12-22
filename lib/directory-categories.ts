@@ -15,6 +15,7 @@ export type DirectorySelection = "all" | DirectoryCategory;
 // Keep one primary home per app. This only organizes the catalog; it does not
 // change subject metadata, launch URLs, ownership or offline capabilities.
 const overrides: Record<string, DirectoryCategory> = {
+  "khmer-maps": "cambodia-community-services",
   "learning-dictionary": "english-reading",
   "learning-speaking": "english-reading",
   "learning-stories": "english-reading",

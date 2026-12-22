@@ -39,8 +39,8 @@ const {
   compute,
 } = await import(pathToFileURL(outfile).href);
 const ids = new Set(apps.map((a) => a.id));
-test('145 distinct classroom starters include tasks and worked answers in both languages', () => {
-  assert.equal(ids.size, 145);
+test('146 distinct classroom starters include tasks and worked answers in both languages', () => {
+  assert.equal(ids.size, 146);
   for (const a of apps) {
     const lesson = getPractice(a.id);
     if (lesson) {

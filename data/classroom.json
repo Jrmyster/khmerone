@@ -958,5 +958,15 @@
       "Copy the month with each day. Check holidays against the school notice.",
       "ចម្លងខែជាមួយថ្ងៃនីមួយៗ។ ពិនិត្យថ្ងៃឈប់សម្រាកនឹងសេចក្ដីជូនដំណឹងសាលា។"
     ]
+  ],
+  "khmer-maps": [
+    [
+      "Find Kampong Chhnang and Phnom Penh, set one as the start and the other as the destination. Explain what the straight-line distance tells you.",
+      "រកកំពង់ឆ្នាំង និងភ្នំពេញ កំណត់មួយជាចំណុចចេញដំណើរ និងមួយទៀតជាគោលដៅ។ ពន្យល់អត្ថន័យនៃចម្ងាយបន្ទាត់ត្រង់។"
+    ],
+    [
+      "The straight-line distance is an estimate between two points; an actual road journey can be longer. Use current directions and verify road conditions.",
+      "ចម្ងាយបន្ទាត់ត្រង់ជាការប៉ាន់ស្មានរវាងពីរចំណុច។ ចម្ងាយតាមផ្លូវពិតអាចវែងជាង។ ប្រើទិសដៅបច្ចុប្បន្ន និងផ្ទៀងផ្ទាត់ស្ថានភាពផ្លូវ។"
+    ]
   ]
 }

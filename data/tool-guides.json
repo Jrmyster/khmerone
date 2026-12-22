@@ -1448,5 +1448,15 @@
       "en": "Choose one future-development option and discuss a possible effect on residents.",
       "km": "ជ្រើសជម្រើសអភិវឌ្ឍន៍អនាគតមួយ ហើយពិភាក្សាផលដែលអាចកើតឡើងចំពោះអ្នករស់នៅ។"
     }
+  },
+  "khmer-maps": {
+    "purpose": {
+      "en": "Find a city, explore mapped services and choose a destination on a map of Cambodia.",
+      "km": "រកក្រុង ស្វែងរកសេវាលើផែនទី និងជ្រើសគោលដៅលើផែនទីកម្ពុជា។"
+    },
+    "action": {
+      "en": "Search for Kampong Chhnang, zoom into the town and choose a service category. Tap a place to view its location; use the external directions link if needed.",
+      "km": "រកកំពង់ឆ្នាំង ពង្រីកផែនទីក្រុង និងជ្រើសប្រភេទសេវា។ ចុចទីកន្លែងដើម្បីមើលទីតាំង ហើយប្រើតំណទិសដៅខាងក្រៅបើត្រូវការ។"
+    }
   }
 }

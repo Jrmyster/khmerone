@@ -21,6 +21,7 @@ export const intents = [
   ['sell at market|give change|ប្រាក់អាប់', 'life-market life-count life-shop'],
   ['job search|find work|រកការងារ', 'life-jobs life-cv life-skills'],
   ['phone skills|ស្មាតហ្វូន|ប្រើទូរស័ព្ទ', 'life-phone life-chat life-online'],
+  ['find a map|khmer maps|directions|ផែនទីខ្មែរ|ទិសដៅ', 'khmer-maps life-map cambodia-geography'],
   ['offline|ក្រៅបណ្ដាញ', 'teacher-toolkit life-math virtual-microscope'],
   ['translate|បកប្រែ', 'learning-translation learning-dictionary'],
   ['learn science|teach science|រៀនវិទ្យាសាស្ត្រ', 'learning-labs science-measurement virtual-microscope'],
@@ -43,7 +44,7 @@ export const phones =
   );
 export const schoolTools = new Set([
   ...featuredTeachers,
-  ...'learning-exchange learning-stories learning-dictionary school-connect-cambodia document-scanner image-compressor pdf-tools phet-math learning-labs life-reading life-books life-math life-family life-cpd life-plp life-sisters virtual-microscope codap-evidence-lab vocabulary-review science-measurement cambodia-geography hygiene-learning spreadsheet-practice'.split(
+  ...'learning-exchange learning-stories learning-dictionary school-connect-cambodia document-scanner image-compressor pdf-tools phet-math learning-labs life-reading life-books life-math life-family life-cpd life-plp life-sisters virtual-microscope codap-evidence-lab vocabulary-review science-measurement cambodia-geography khmer-maps hygiene-learning spreadsheet-practice'.split(
     ' ',
   ),
 ]);

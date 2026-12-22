@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Khmer Maps · Khmer One</title>
+<meta name="description" content="Explore Cambodia with a Khmer and English map, search cities, find mapped services, save places and learn to navigate.">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="./map.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/" aria-label="Khmer One home"><span class="brand-mark">✦</span><div><strong>Khmer One</strong><small>ខ្មែរ វ័ន</small></div></a><nav><a href="/?view=tools#directory" data-t="tools">All tools</a><a href="/guide?tool=khmer-maps" data-t="guide">How to use</a></nav><div class="language" aria-label="Language"><button type="button" data-lang="km" lang="km" aria-pressed="false">ខ្មែរ</button><button type="button" data-lang="en" aria-pressed="true">EN</button></div></header>
+<main>
+<section class="intro"><div><div class="eyebrow"><span class="live-dot"></span><span data-t="country">CAMBODIA</span></div><h1><span data-t="title">Khmer Maps</span></h1><p data-t="subtitle">Find places, explore your community and plan your next journey.</p></div><a class="intro-help" href="#help"><span aria-hidden="true">?</span><span data-t="startHelp">First time using a map?</span></a></section>
+<div class="workspace">
+<aside class="panel sidebar" aria-label="Map tools">
+<div class="search-area"><label for="search" data-t="searchLabel">Where would you like to go?</label><form id="search-form"><div class="search-input"><span aria-hidden="true">⌕</span><input id="search" type="search" maxlength="100" autocomplete="off" placeholder="Search cities in Khmer or English"><button class="primary" type="submit" data-t="searchButton">Search</button></div></form><div id="search-status" class="hint" role="status"></div><div id="search-results" class="results" hidden></div><a id="world-search" class="textlink" href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer" data-t="searchOutside">Search other places on OpenStreetMap ↗</a></div>
+<div class="sidebar-section">
+<div class="section-head"><h2 data-t="placesTitle">Find a service</h2><button id="clear-category" class="text-button" data-t="clear">Clear</button></div>
+<p class="hint" data-t="placesHint">Choose a type, then zoom near your destination.</p>
+<div id="categories" class="category-grid"></div>
+<div id="poi-status" class="hint" role="status"></div>
+<div id="poi-results" class="results"></div>
+</div>
+<div class="sidebar-section"><div class="section-head"><h2 data-t="citiesTitle">Explore Cambodia</h2><span class="smallbadge" data-t="citiesBadge">25 areas</span></div><label class="sr" for="city-select" data-t="citiesTitle">Explore Cambodia</label><select id="city-select"></select></div>
+<div class="sidebar-section saved-section"><div class="section-head"><h2 data-t="savedTitle">Saved places</h2><span class="smallbadge" id="saved-count">0</span></div><p class="hint" data-t="savedHint">Stored only on this device; not synced.</p><div id="saved-list" class="results"></div></div>
+</aside>
+<section class="map-panel panel" aria-label="Interactive map">
+<div class="map-toolbar"><div class="map-actions"><button id="locate" class="primary" type="button"><span aria-hidden="true">◎</span> <span data-t="locate">My location</span></button><button id="reset" type="button"><span aria-hidden="true">⌂</span> <span data-t="reset">Cambodia</span></button><button id="theme" type="button" aria-pressed="false"><span aria-hidden="true">◐</span> <span data-t="night">Dark map</span></button></div><button id="retry-map" hidden type="button" data-t="retry">Try again</button><span id="map-state" class="map-state" role="status" data-t="loading">Loading map…</span></div>
+<div class="map-wrap"><div id="map" aria-label="Cambodia map"></div>
+<div id="fallback" class="fallback" hidden><div class="fallback-icon" aria-hidden="true">⌖</div><h2 data-t="unavailable">Map not available</h2><p data-t="fallbackText">Try again when connected. City search, saved places and external links still work.</p><button id="retry" class="primary" type="button" data-t="retry">Try again</button><a href="https://www.openstreetmap.org/#map=7/12.6/105" target="_blank" rel="noopener noreferrer" data-t="osmOpen">Open OpenStreetMap ↗</a></div>
+<div id="selection-label" class="map-chip" hidden></div></div>
+<div class="map-caption"><span data-t="mapHint">Tap the map to drop a destination pin. Pinch or scroll to zoom.</span><div><a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> · <a href="https://openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a> · MapLibre</div></div>
+<div class="selection" id="selection"><div class="section-head"><div><div class="eyebrow" data-t="destination">DESTINATION</div><h2 id="selected-name" data-t="choosePlace">Choose a place</h2></div><button id="save-place" type="button" disabled data-t="save">☆ Save</button></div><p id="selected-coord" class="hint" data-t="selectionHelp">Search a city, select a mapped service or tap the map.</p><div id="distance" class="distance" hidden></div><div class="selection-actions"><button id="set-origin" type="button" disabled data-t="origin">Set as start</button><button id="clear-origin" type="button" hidden data-t="clearOrigin">Clear start</button><button id="share" type="button" disabled data-t="share">Copy map link</button><a id="osm-place" class="button" href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer" aria-disabled="true" data-t="osm">View on OSM ↗</a><a id="directions" class="button accent" href="https://www.google.com/maps/" target="_blank" rel="noopener noreferrer" aria-disabled="true" data-t="directions">Directions ↗</a></div><p id="distance-note" class="hint" data-t="directionNote">Directions open an external service. Straight-line distance is not a road route.</p><div id="action-status" class="hint" role="status"></div></div>
+</section>
+</div>
+<section class="help panel" id="help"><div class="section-head"><div class="help-heading"><span class="rasmey" aria-hidden="true"><span>◉</span><span>◉</span><b>⌣</b></span><div><h2 data-t="helpTitle">Rasmey helps you explore</h2><p class="hint" data-t="helpSubtitle">Three easy steps for your first journey.</p></div></div></div><div class="help-grid"><div><b>1</b><h3 data-t="help1title">Find a place</h3><p data-t="help1">Try Kampong Chhnang or កំពង់ឆ្នាំង in the search box.</p></div><div><b>2</b><h3 data-t="help2title">Explore nearby</h3><p data-t="help2">Choose a service category and zoom into a town. Only mapped places in the current view are shown.</p></div><div><b>3</b><h3 data-t="help3title">Plan your journey</h3><p data-t="help3">Tap a destination, set a starting point or use My location, then open Directions.</p></div></div><p class="disclaimer" data-t="safety">Map data may be incomplete or outdated. Check roads, business hours and medical or government contacts independently. Location stays in the page unless you choose an external directions link. Map providers receive normal map requests. No offline tile downloads.</p><p class="hint"><a href="https://openfreemap.org/privacy/" target="_blank" rel="noopener noreferrer" data-t="privacy">Map provider privacy</a> · <a href="https://schoolconnectcambodia.com/" target="_blank" rel="noopener noreferrer" data-t="schoolsLink">School Connect Cambodia ↗</a></p></section>
+</main><footer>Khmer One · Khmer Maps · <a href="/guide?tool=khmer-maps" data-t="guide">How to use</a></footer>
+<script src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js" defer></script>
+<script type="module" src="./map.mjs"></script>
+</body></html>

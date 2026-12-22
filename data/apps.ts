@@ -367,6 +367,16 @@ export const apps: AppEntry[] = [
   },
   ...recoveredApps, ...learningLabs, microscopeApp, brainScanApp, bodyWorksApp, phetMathApp, codapApp, ...phaseTwoApps, ...phaseSixApps,
   ...lifeApps,
+  {
+    id: "khmer-maps", title: bi("Khmer Maps", "ផែនទីខ្មែរ"), category: AppCategory.SocialStudies,
+    categoryLabel: bi("Everyday navigation", "ការធ្វើដំណើរប្រចាំថ្ងៃ"),
+    tagline: bi("Find cities, mapped services and destinations around Cambodia.", "រកក្រុង សេវាលើផែនទី និងគោលដៅជុំវិញកម្ពុជា។"),
+    description: bi("An interactive OpenStreetMap-based map with Khmer and English controls, city search, mapped services, device-local saved destinations and external directions. Internet is required for live map tiles.", "ផែនទីអន្តរកម្មផ្អែកលើ OpenStreetMap មានឧបករណ៍បញ្ជាខ្មែរ និងអង់គ្លេស រកក្រុង សេវាលើផែនទី រក្សាគោលដៅលើឧបករណ៍ និងតំណទិសដៅខាងក្រៅ។ ផែនទីផ្ទាល់ត្រូវការអ៊ីនធឺណិត។"),
+    audience: bi("Families, learners, teachers and travellers", "គ្រួសារ អ្នកសិក្សា គ្រូ និងអ្នកធ្វើដំណើរ"), grades: ["lower-secondary", "high-school", "vocational-adult"],
+    features: [bi("Interactive MapLibre map", "ផែនទី MapLibre អន្តរកម្ម"), bi("Bilingual city search and service filters", "រកក្រុងពីរភាសា និងតម្រងសេវា"), bi("Saved destinations and external directions", "គោលដៅរក្សាទុក និងទិសដៅខាងក្រៅ")],
+    tags: ["map", "maps", "navigation", "directions", "Cambodia", "locations", "OpenStreetMap", "MapLibre", "ផែនទី", "ទីតាំង", "ទិសដៅ"],
+    icon: "world", url: "/khmer-maps/", offlineReady: false, hasBilingualToggle: true,
+  },
   ...atlasIndex.map((entry):AppEntry=>({
     id:'atlas-'+entry.id, url:'/atlas/'+entry.id+'/', title:entry.title,
     category:AppCategory[entry.category as keyof typeof AppCategory],

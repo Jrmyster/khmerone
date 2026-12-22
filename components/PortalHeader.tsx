@@ -37,7 +37,7 @@ export function PortalHeader({ settings, tool = false, view, saved }: { view?:st
       <details ref={menu} className="portal-menu"><summary aria-label={en ? 'Menu' : 'ម៉ឺនុយ'}><Menu size={23}/><span>{en ? 'Menu' : 'ម៉ឺនុយ'}</span></summary>
         <div className="portal-menu-panel">
           <nav aria-label={en ? 'More navigation' : 'តំណផ្សេងទៀត'}>
-            <a href="/guide">{en?'How to use tools':'របៀបប្រើឧបករណ៍'}</a>
+            <a href="/khmer-maps/">{en?'Khmer Maps':'ផែនទីខ្មែរ'}</a><a href="/guide">{en?'How to use tools':'របៀបប្រើឧបករណ៍'}</a>
             <a href="/classroom">{en?'Prepare a lesson':'រៀបចំមេរៀន'}</a>
             <a href="/classroom?role=student">{en?'Practise a skill':'ហាត់ជំនាញ'}</a>
             <a href="/settings">{en ? "Appearance & accessibility" : "រូបរាង និងមធ្យោបាយងាយស្រួល"}</a><a href="/?view=categories">{en ? 'Categories' : 'ប្រភេទ'}</a><a href="/?view=tools#search-tools">{en ? 'All tools & search' : 'ឧបករណ៍ និងស្វែងរក'}</a><a href="/?saved=1#directory">{en ? 'Saved tools' : 'ឧបករណ៍បានរក្សា'}</a><a href="/everyday">{en ? "Everyday life tools" : "ឧបករណ៍ប្រចាំថ្ងៃ"}</a><a href="/my-learning">{en ? "My learning" : "ការសិក្សារបស់ខ្ញុំ"}</a><a href="/courses">{en ? "Learning pathways" : "ផ្លូវសិក្សា"}</a><a href="/?view=collections#collections">{en ? 'Lesson collections' : 'កម្រងមេរៀន'}</a><a href="/learning">{en ? 'Learning studio' : 'កន្លែងសិក្សា'}</a><a href="/school-connect">School Connect Cambodia</a><a href="/offline-guide">{en ? 'Offline guide' : 'មគ្គុទ្ទេសក៍ក្រៅបណ្ដាញ'}</a><a href="/pathways">{en ? 'Skill pathways' : 'ផ្លូវជំនាញ'}</a><a href="/community">{en ? 'Community' : 'សហគមន៍'}</a><a href="/cambodia-tomorrow">Cambodia Tomorrow</a>

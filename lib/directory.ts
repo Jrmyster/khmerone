@@ -35,7 +35,7 @@ export function directoryMeta(app: AppEntry) {
   const audiences: Audience[] = teaching.has(app.id) || ['life-class','life-cpd'].includes(app.id) ? ['teacher'] : ['student'];
   if(schoolTools.has(app.id)&&!audiences.includes('teacher')) audiences.push('teacher');
 
-  if (everyday.has(app.id) || services.has(app.id) || ['chhouk-baby', 'khmercancer', 'school-connect-cambodia', 'finlitkh', 'learning-stories','hygiene-learning','cambodia-geography'].includes(app.id)) audiences.push('family');
+  if (everyday.has(app.id) || services.has(app.id) || ['chhouk-baby', 'khmercancer', 'school-connect-cambodia', 'finlitkh', 'learning-stories','hygiene-learning','cambodia-geography','khmer-maps'].includes(app.id)) audiences.push('family');
   if (life) audiences.push('family');
   if(['life-phone','life-chat','life-forms','life-payment','life-online','life-storage','life-dictate','life-listen','life-map'].includes(app.id))categories.push('work-money-skills');
   if(['life-fuel','life-tuktuk','life-buyers','life-equipment','life-rent'].includes(app.id))categories.push('work-money-skills');
@@ -49,7 +49,7 @@ export function directoryMeta(app: AppEntry) {
   return { categories:[...new Set(categories)], audiences:[...new Set(audiences)], connection, languages, format: atlas || simulations.has(app.id) ? 'simulation' : 'activity', external,
     provider: external && app.url ? new URL(app.url).hostname : app.guideProvider || 'Khmer One',
     // A source review is not a live service check or endorsement.
-    sourceReviewed: life || atlas || everyday.has(app.id) ? '2026-12-20' : ['vocabulary-review','science-measurement','classroom-tools','spreadsheet-practice','hygiene-learning','cambodia-geography'].includes(app.id) ? '2026-12-19' : packs.has(app.id) || services.has(app.id) || ['typing-garden','phet-math','codap-evidence-lab'].includes(app.id) ? '2026-12-19' : '2026-12-16', lastLiveChecked: null as string | null,
+    sourceReviewed: app.id === 'khmer-maps' ? '2026-12-21' : life || atlas || everyday.has(app.id) ? '2026-12-20' : ['vocabulary-review','science-measurement','classroom-tools','spreadsheet-practice','hygiene-learning','cambodia-geography'].includes(app.id) ? '2026-12-19' : packs.has(app.id) || services.has(app.id) || ['typing-garden','phet-math','codap-evidence-lab'].includes(app.id) ? '2026-12-19' : '2026-12-16', lastLiveChecked: null as string | null,
   };
 }
 export const initialFilters = { q: '', category: 'all' as DirectorySelection, audience: 'all', grade: 'all' as GradeLevel | 'all', language: 'all', connection: 'all', format: 'all', saved: false, shared: [] as string[] };

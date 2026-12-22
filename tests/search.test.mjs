@@ -40,7 +40,7 @@ test('every catalog app, local page and public HTML page has a search destinatio
     if (normalized.includes('[tool]')) { for (const tool of learningTools) assert.ok(destinations.has('/learning/' + tool.id), tool.id); }
     else if (normalized.includes('everyday/[id]')) { for(const app of apps.filter(a=>a.id.startsWith('life-')))assert.ok(destinations.has(app.url),app.id); }
     else if (normalized.includes('courses/[id]')) { for (const course of courses) assert.ok(destinations.has('/courses/' + course.id), course.id); }
-    else if (normalized.includes('practice/[id]')) { for (const app of apps.filter(a=>!a.url.startsWith('/everyday/'))) assert.ok(destinations.has(app.id.startsWith('atlas-') ? app.url : '/practice/' + app.id), app.id); }
+    else if (normalized.includes('practice/[id]')) { for (const app of apps.filter(a=>a.id!=='khmer-maps'&&!a.url.startsWith('/everyday/'))) assert.ok(destinations.has(app.id.startsWith('atlas-') ? app.url : '/practice/' + app.id), app.id); }
     else if (normalized.includes('ministries/[slug]')) {
       for (const name of ['community','economy','people']) {
         const source=await readFile('data/ministry-guides/'+name+'.ts','utf8');
