@@ -49,7 +49,7 @@ test('every catalog app, local page and public HTML page has a search destinatio
     }
     else assert.ok(destinations.has('/' + normalized.replace(/(^|\/)page\.tsx$/, '')), normalized);
   }
-  for (const file of (await readdir('public', { recursive: true })).filter(file => file.endsWith('.html') && !file.includes('/vendor/') && !file.includes('/node_modules/'))) assert.ok(destinations.has('/' + file.replace(/\\/g, '/').replace(/^(atlas\/.*)index\.html$/, '$1')), file);
+  for (const file of (await readdir('public', { recursive: true })).filter(file => file.endsWith('.html') && !file.includes('/vendor/') && !file.includes('/node_modules/'))) assert.ok(destinations.has('/' + file.replace(/\\/g, '/').replace(/^(atlas\/.*|khmer-maps\/)index\.html$/, '$1')), file);
   const generated = JSON.parse(await readFile('data/publicSearch.generated.json', 'utf8'));
   for (const page of generated) {
     const document=documents.find(document=>document.href===page.href);

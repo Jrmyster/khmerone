@@ -143,7 +143,7 @@ for (const file of (await readdir('public', { recursive: true })).filter(file =>
     visit(source);
   }
   const title = decode(/<title[^>]*>([^]*?)<\/title>/i.exec(html)?.[1] || file.replace(/\.html$/, ''));
-  pages.push({ href: '/' + file.replace(/\\/g, '/'), title, fields: [...new Set(fields)].filter(Boolean) });
+  pages.push({ href: file === 'khmer-maps/index.html' ? '/khmer-maps/' : '/' + file.replace(/\\/g, '/'), title, fields: [...new Set(fields)].filter(Boolean) });
 }
 pages.push({href:'/khmer-life.html',title:'Offline daily tools',fields:['Offline HTML kit','កញ្ចប់ឧបករណ៍ក្រៅបណ្ដាញ']});
 await writeFile('data/publicSearch.generated.json', JSON.stringify(pages, null, 2) + '\n', 'utf8');
