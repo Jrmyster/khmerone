@@ -25,6 +25,7 @@ test('map uses pinned MapLibre, on-demand OSM vector tiles and explicit attribut
 
 test('Map language controls explicitly offer both languages and map labels use available translations',async()=>{
  const html=await readFile('public/khmer-maps/index.html','utf8'),js=await readFile('public/khmer-maps/map.mjs','utf8');
+ assert.match(html,/class="map-wrap"[\s\S]*?class="map-locale-bar"[\s\S]*?class="map-chip"/);
  assert.match(html,/class="language map-language-switch"[^>]*>[\s\S]*?data-lang="km"[^>]*>ខ្មែរ<\/button>[\s\S]*?data-lang="en"[^>]*>English<\/button>/);
  assert.deepEqual(mapLabelExpression('km').slice(0,4),['coalesce',['get','name:km'],['get','name:nonlatin'],['get','name']]);
  assert.deepEqual(mapLabelExpression('en').slice(0,4),['coalesce',['get','name:en'],['get','name_en'],['get','name:latin']]);
