@@ -45,3 +45,9 @@ export const safePlace=(p)=>p&&validCoord(p.lng,p.lat)&&typeof p.en==='string'&&
 export function readSaved(raw){try{const items=JSON.parse(raw||'[]');return Array.isArray(items)?items.filter(safePlace).slice(0,40):[]}catch{return []}}
 export function samePlace(a,b){return a&&b&&Math.abs(a.lng-b.lng)<0.00001&&Math.abs(a.lat-b.lat)<0.00001}
 export function links(p,start){if(!safePlace(p))return null;const url=new URL('https://www.google.com/maps/dir/');url.searchParams.set('api','1');url.searchParams.set('destination',p.lat.toFixed(5)+','+p.lng.toFixed(5));if(start&&validCoord(start.lng,start.lat))url.searchParams.set('origin',start.lat.toFixed(5)+','+start.lng.toFixed(5));return {directions:url.href,osm:'https://www.openstreetmap.org/?mlat='+p.lat.toFixed(5)+'&mlon='+p.lng.toFixed(5)+'#map=16/'+p.lat.toFixed(5)+'/'+p.lng.toFixed(5)};}
+
+// Prefer real translated labels; keep the mapped name when no translation exists.
+export function mapLabelExpression(locale){
+ const fields=locale==='km'?['name:km','name:nonlatin','name','name_en','name:en','name:latin']:['name:en','name_en','name:latin','name','name:nonlatin'];
+ return ['coalesce',...fields.map(field=>['get',field]),''];
+}

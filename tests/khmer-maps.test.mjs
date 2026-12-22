@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {cities,categories,searchCities,validCoord,kmBetween,parseShared,readSaved,links,samePlace} from '../public/khmer-maps/data.mjs';
+import {cities,categories,searchCities,validCoord,kmBetween,parseShared,readSaved,links,samePlace,mapLabelExpression} from '../public/khmer-maps/data.mjs';
 test('Khmer Maps has 25 unique Cambodian area references and eight distinct service filters',()=>{
  assert.equal(cities.length,25);assert.equal(new Set(cities.map(c=>c.id)).size,25);assert.equal(categories.length,8);
  for(const p of cities){assert.ok(p.en);assert.match(p.km,/[\u1780-\u17ff]/);assert.ok(validCoord(p.lng,p.lat));assert.ok(p.lng>=102&&p.lng<=108&&p.lat>=10&&p.lat<=15)}
@@ -21,4 +21,13 @@ test('map uses pinned MapLibre, on-demand OSM vector tiles and explicit attribut
  const html=await readFile('public/khmer-maps/index.html','utf8'),js=await readFile('public/khmer-maps/map.mjs','utf8');
  assert.match(html,/maplibre-gl@5\.6\.1\/dist\/maplibre-gl\.js/);assert.match(html,/openstreetmap\.org\/copyright/);assert.match(html,/\/guide\?tool=khmer-maps/);
  assert.match(js,/tiles\.openfreemap\.org\/styles\//);assert.match(js,/queryRenderedFeatures/);assert.match(js,/navigator\.geolocation\.getCurrentPosition/);assert.doesNotMatch(js,/nominatim\.openstreetmap|overpass-api|watchPosition|serviceWorker|caches\.open/);
+});
+
+test('Map language controls explicitly offer both languages and map labels use available translations',async()=>{
+ const html=await readFile('public/khmer-maps/index.html','utf8'),js=await readFile('public/khmer-maps/map.mjs','utf8');
+ assert.match(html,/class="language map-language-switch"[^>]*>[\s\S]*?data-lang="km"[^>]*>ខ្មែរ<\/button>[\s\S]*?data-lang="en"[^>]*>English<\/button>/);
+ assert.deepEqual(mapLabelExpression('km').slice(0,4),['coalesce',['get','name:km'],['get','name:nonlatin'],['get','name']]);
+ assert.deepEqual(mapLabelExpression('en').slice(0,4),['coalesce',['get','name:en'],['get','name_en'],['get','name:latin']]);
+ assert.ok(mapLabelExpression('en').some(x=>Array.isArray(x)&&x[1]==='name'));
+ assert.match(js,/mapLabelExpression\(lang\)/);assert.match(js,/localStorage.setItem\('khmerone-locale',lang\)/);
 });

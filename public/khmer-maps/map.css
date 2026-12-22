@@ -11,3 +11,11 @@
  .workspace .sidebar-section{grid-column:1;grid-row:auto;border:1px solid var(--border);border-radius:14px;background:var(--panel);padding:15px;margin:0}
  .search-input>span{display:none}
 }
+
+/* Keep the map language choice beside the map, even when the header scrolls away. */
+.map-locale-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;background:#13323c;border-bottom:1px solid var(--border)}
+.map-language-label{font-weight:650;font-size:14px;color:var(--ink)}
+.map-language-switch{border:1px solid #477570;border-radius:13px;padding:3px;gap:4px;background:#0b202c}
+.map-language-switch button{min-width:88px;min-height:44px;font-size:15px;font-weight:650;padding:6px 16px;justify-content:center;border-color:transparent;background:transparent}
+.map-language-switch button[aria-pressed=true]{background:var(--teal);color:#082c28;border-color:var(--teal)}
+@media(max-width:520px){.map-locale-bar{padding:9px 10px;gap:8px}.map-language-switch{flex:1;min-width:184px}.map-language-switch button{flex:1;padding:6px 10px;min-width:82px}.map-language-label{font-size:13px}}
