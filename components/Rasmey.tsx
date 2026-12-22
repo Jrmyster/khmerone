@@ -38,7 +38,7 @@ function Portrait({wave=false}:{wave?:boolean}){
   </span>;
 }
 
-export function Rasmey({locale,reduce}:{locale:Locale;reduce:boolean}){
+export function Rasmey({locale,reduce,label}:{locale:Locale;reduce:boolean;label?:string}){
   const en=locale==='en';
   const [wave,setWave]=useState(false);
   const [sleep,setSleep]=useState(false);
@@ -79,9 +79,9 @@ export function Rasmey({locale,reduce}:{locale:Locale;reduce:boolean}){
   const next=()=>setFact(i=>i<0?Math.floor(Math.random()*facts.length):(i+1+Math.floor(Math.random()*(facts.length-1)))%facts.length);
   const title=en?'Ask Rasmey for tools or a fact':'សួររស្មីរកឧបករណ៍ ឬចំណេះដឹង';
   return <>
-    <button ref={button} type="button" className="ras-button" title={title} aria-label={title} aria-haspopup="dialog"
+    <button ref={button} type="button" className="ras-button" title={title} aria-label={label || title} aria-haspopup="dialog"
       data-asleep={sleep} onClick={()=>{next();dialog.current?.showModal()}}>
-      <Portrait wave={wave}/><span className="ras-bulb"><Lightbulb size={17} aria-hidden/></span>
+      <Portrait wave={wave}/>{label ? <span>{label}</span> : <span className="ras-bulb"><Lightbulb size={17} aria-hidden/></span>}
     </button>
     <dialog className="ras-dialog" aria-label={title} ref={dialog} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>
       <div>

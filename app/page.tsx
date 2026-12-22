@@ -1,4 +1,5 @@
 'use client';
+import { WovenHome, landingView, type Landing } from '@/components/WovenHome';
 import {School,BookOpen,Wrench,MapPin} from 'lucide-react';
 import {sharedPhone,pins,updatePins} from '@/lib/class-session';
 import {pack,courseLevels} from '@/lib/classroom';
@@ -37,6 +38,7 @@ function saveFile(filename: string, contents: string) {
 export default function Home() {
   const settings = usePortalSettings(); const { locale } = settings; const en = locale === 'en';
   const cyber = useCyberProgress();
+  const [landing,setLanding]=useState<Landing>('home');
   const [view, setView] = useState<DirectoryView>('home');
   const [compact,setCompact]=useState(false);
   const [preview,setPreview]=useState('');
@@ -53,11 +55,11 @@ export default function Home() {
   const importRef = useRef<HTMLInputElement>(null);
   const [storageReady, setStorageReady] = useState(false);
   useEffect(() => {
-    const readUrl = () => { setFilters(parseDirectoryState(window.location.search, ids)); setView(directoryView(location.pathname, location.search, location.hash)); };
+    const readUrl = () => { setLanding(landingView(location.search,location.hash)); setFilters(parseDirectoryState(window.location.search, ids)); setView(directoryView(location.pathname, location.search, location.hash)); };
     const updateConnection = () => setOffline(!navigator.onLine);
     const frame = requestAnimationFrame(() => {
     readUrl(); updateConnection();
-    if(location.hash==='#search-tools')searchRef.current?.focus();
+    if(location.hash==='#search-tools')requestAnimationFrame(()=>searchRef.current?.focus());
     try{setCompact(localStorage.getItem('khmerone-directory-mode')==='list')}catch{}
     try { anonSet(sharedPhone());if(!sharedPhone())setSaved([...new Set([...pins().filter(id=>ids.includes(id)),...parseSavedTools(localStorage.getItem(savedKey), ids)])]); }
     catch { setNotice('Saved tools could not be read. Your other drafts have not been changed. Export this session before closing it.'); }
@@ -121,6 +123,7 @@ export default function Home() {
   };
   const mode=useMode();
   if(view==='home'&&mode.simple)return <Simple low={settings.lowData||settings.contrast} locale={locale} language={settings.setLocale} advanced={()=>mode.choose(false)}/>;
+  if(view==='home' && landing!=='classic')return <WovenHome page={landing} settings={settings} count={apps.length} shared={anon} simple={()=>mode.choose(true)}/>;
   const showRasmey=settings.ready && !settings.lowData && !settings.contrast;
   return <div className={`site-shell directory-release ${locale === 'km' ? 'khmer' : 'english'}`}>{view==="home" && showRasmey && <RasmeySky/>}<PortalHeader settings={settings} view={view} saved={filters.saved}/>
     <main id="main" data-page={view}>

@@ -15,6 +15,16 @@ try{
  for(const [path,expected] of Object.entries(pages)){
   const response=await mf.dispatchFetch('https://khmerone.test'+path);
   assert.equal(response.status,200,path);const html=await response.text();assert.ok(html.includes(expected),`${path}: expected visible content`);assert.ok(!html.includes('Internal Server Error'),path);console.log(`PASS ${path}`);
+  if(path==='/'){
+   const actions=html.split('class="we-actions"')[1]?.split('</div>')[0] ?? '';
+   assert.deepEqual([...actions.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),[
+    '/?category=english-reading#directory','/?category=science-math-computing#directory',
+    '/?view=workbench','/khmer-maps/','/everyday/document-scanner','/?category=work-money-skills#directory'
+   ],'Six homepage actions must be available before hydration');
+   for(const href of ['/?view=town','/?view=tools#directory','/?view=tools#search-tools','/?saved=1#directory','/?view=classic']){
+    assert.ok(html.includes(`href="${href}"`),`Missing homepage link ${href}`);
+   }
+  }
  }
  const missing=await mf.dispatchFetch('https://khmerone.test/learning/not-a-tool');assert.equal(missing.status,404);await missing.body?.cancel();console.log('PASS unknown tool returns 404');
 }finally{await mf.dispose();}
