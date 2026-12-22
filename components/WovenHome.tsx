@@ -9,6 +9,7 @@ import {rememberDirectoryReturn} from '@/lib/directory-navigation';
 import {AngkorWatIcon} from './AngkorWatIcon';
 import {Rasmey} from './Rasmey';
 import {Speak} from './life/Speech';
+import {Scene} from './woven/Scene';
 import './woven.css';
 
 export type Landing='home'|'town'|'workbench'|'classic';
@@ -62,6 +63,7 @@ function Actions({settings:s}:{settings:Settings}){
   const heading=en?'I want to…':'ខ្ញុំចង់…';
   return <div className="we-start">
     <section className="we-silk">
+      <Scene kind="silk" settings={s}/>
       <div className="we-intro">
         <h1>{heading}</h1>
         <Speak key={s.locale} locale={s.locale} text={heading+' '+tasks.map(t=>t[i]).join(en?'. ':'។ ')}/>
@@ -76,7 +78,7 @@ function Actions({settings:s}:{settings:Settings}){
       </div>
     </section>
     <nav className="we-discover" aria-label={en?'Explore and create':'ស្វែងយល់ និងបង្កើត'}>
-      <a className="we-town-card" href={town}><Compass aria-hidden/><span>{en?'Explore the town':'ស្វែងយល់ពីទីក្រុង'}</span><ArrowRight aria-hidden/></a>
+      <a className="we-town-card" href={town}><Scene kind="preview" settings={s}/><Compass aria-hidden/><span>{en?'Explore the town':'ស្វែងយល់ពីទីក្រុង'}</span><ArrowRight aria-hidden/></a>
       <a className="we-bench-card" href={bench}><PanelsTopLeft aria-hidden/><span>{en?'Workbench':'កន្លែងបង្កើត'}</span><ArrowRight aria-hidden/></a>
     </nav>
   </div>;
@@ -85,6 +87,7 @@ function Riverside({settings:s}:{settings:Settings}){
   const en=s.locale==='en';
   return <section className="we-river">
     <div className="we-map">
+      <Scene kind="town" settings={s}/>
       <div className="we-town-title"><h1>{en?'Explore the town':'ស្វែងយល់ពីទីក្រុង'}</h1>
         <p>{en?'Tap a place to find tools.':'ចុចទីតាំងដើម្បីរកឧបករណ៍។'}</p></div>
       {stops.map(([label,km,Icon,href],index)=>
@@ -187,6 +190,7 @@ export function WovenHome({page,settings:s,count,shared,simple}:{
         <div id="background-audio-controls"/>
         <button onClick={()=>s.setTheme(light?'gateway':'light')}>{light?<Moon size={18}/>:<Sun size={18}/>}{light?(en?'Dark':'ងងឹត'):(en?'Light':'ភ្លឺ')}</button>
         <button aria-pressed={s.lowData} onClick={()=>s.setLowData(!s.lowData)}>{en?'Low data':'សន្សំទិន្នន័យ'} {s.lowData?'✓':''}</button>
+        <button aria-pressed={s.reduce} className="we-reduce" onClick={()=>s.setReduce(!s.reduce)}>{en?'Reduce motion':'បន្ថយចលនា'} {s.reduce?'✓':''}</button>
         <button onClick={simple}>{en?'Simple mode':'របៀបងាយស្រួល'}</button>
       </div>
       {links.map(([href,label,km])=><a key={href} href={href}>{en?label:km}<ChevronRight size={18}/></a>)}
