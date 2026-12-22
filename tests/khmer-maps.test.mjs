@@ -59,3 +59,14 @@ test('GPS watch is started intentionally and released on stop and page exit',asy
  assert.match(code,/pagehide.*stopWatch/);assert.match(code,/\$\('stop-gps'\).onclick=.*stopWatch/);
  assert.equal(code.match(/\.watchPosition\(/g).length,1);
 });
+
+import {mobileText} from '../public/khmer-maps/mobile.mjs';
+test('mobile toolbar, travel mode and accessible controls have both translations',()=>{
+ const keys=Object.keys(mobileText.en).sort();
+ assert.deepEqual(Object.keys(mobileText.km).sort(),keys);
+ for(const k of ['nearby','areas','savedTab','routeTab','mode','closeSearch','closePanel','tips','searchHint','mapView'])assert.ok(keys.includes(k));
+ for(const k of keys){
+  assert.ok(mobileText.en[k].trim());
+  assert.match(mobileText.km[k],/[\u1780-\u17ff]/);
+ }
+});
